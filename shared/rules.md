@@ -59,13 +59,13 @@ over one, say so and why in one line.
 | --- | --- |
 | Questions before the first picture | 3, in one message, each with your guess |
 | Decisions on one page | 12 |
-| `brief.md` | 500 words |
-| `plan.md` | 300 words per phase, file lists not counted |
+| `brief.md` | 800 words |
+| `plan.md` | 500 words per phase, not counting "Files" and "Relies on" |
 | A phase | one sitting, one pull request, product still works |
 | Reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each 60 words or fewer |
-| Re-check | one, blockers only, the changed phase only |
-| Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each |
+| Re-check | one per reviewer at most: after a blocker changed a phase, or after a full list |
+| Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each, 40 pieces of wording |
 | A chat message | about 150 words |
 
 ## Settings
@@ -79,7 +79,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare folder` | Where run folders are created | `docs/pare` |
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
-| `Pare reviewer model` | Model for reviewers | same as the session |
+| `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare budgets` | Overrides, for example `reviewers 2; plan words per phase 400` | table above |
@@ -92,7 +92,7 @@ work gets its own folder, so nothing is overwritten.
 | File | Written by | Holds |
 | --- | --- | --- |
 | `reading-list.md` | look | The files worth reading, one line each on why |
-| `look.html` or `look.md` | look | The picture of how things are today |
+| `look.md`, sometimes `look.html` | look | How things are today: the steps and the numbered problems |
 | `decisions.json`, `decisions.html` | decide | The decision page and its data |
 | `brief.md` | decide | What and why, decisions, what was turned down |
 | `plan.md` | plan | The build plan, in phases |

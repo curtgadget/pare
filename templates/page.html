@@ -99,6 +99,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare .p-change{margin-top:14px}
 .pare .p-change label{display:block;font-weight:500;margin-bottom:6px}
 .pare .p-change textarea{display:block;width:100%;min-height:72px;margin-bottom:10px}
+.pare .p-save{border-top:0;padding:0 0 16px;font-size:14px}
 .pare [hidden]{display:none}
 @media (max-width:480px){.pare .p-act{padding:18px 16px 20px}.pare h1{font-size:23px}}
 </style>
@@ -188,6 +189,14 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     });
     root.appendChild(ol);
 
+    var words=data.wording||[];
+    if(words.length){
+      root.appendChild(h('h2',{text:'Words people will see'}));
+      var wl=h('ul');
+      words.forEach(function(x){wl.appendChild(h('li',null,h('span',{cls:'p-muted',text:(x.where||'')+': '}),h('span',{text:x.text||''})))});
+      root.appendChild(h('details',null,h('summary',{text:'Read all '+count(words.length,'piece','pieces')+' of wording'}),wl));
+    }
+
     root.appendChild(h('h2',{text:'What the independent check found'}));
     var c=data.check;
     if(!c){root.appendChild(h('p',{cls:'p-muted',text:'Nobody outside this conversation has read the plan yet.'}))}
@@ -246,11 +255,15 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     });
   }
 
-  var sum=h('p',{'aria-live':'polite'}),out=h('div',{cls:'p-out'}),changeNote=null,changeErr=null;
+  var sum=h('p',{'aria-live':'polite'}),out=h('div',{cls:'p-out'}),changeNote=null,changeErr=null,saveBox=null;
   if(isPlan){
     if(decisions.length)act.appendChild(h('hr'));
     act.appendChild(h('h2',{text:'Ready to build?'}));
     sum.className='p-recap';act.appendChild(sum);
+    if(data.save){
+      saveBox=h('input',{type:'checkbox'});saveBox.checked=true;
+      act.appendChild(h('label',{cls:'p-row p-save'},saveBox,h('span',{text:data.save})));
+    }
     var go=h('button',{type:'button',cls:'p-big',text:'Go ahead and build'});
     var change=h('button',{type:'button',cls:'p-ghost',text:'Change this first','aria-expanded':'false','aria-controls':'pare-change'});
     changeNote=h('textarea',{id:'pare-change-note',rows:'3',placeholder:'For example: phase 3 can wait until after launch'});
@@ -323,6 +336,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});if(focus)focus.focus({preventScroll:true});return}
     var ids=reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id+' ('+r.m.what+')'});
     if(ids.length)lines.push('Reopen: '+ids.join('; '));
+    if(answer==='go ahead'&&saveBox)lines.push('Save plan files: '+(saveBox.checked?'yes':'no'));
     if(note)lines.push('Note: '+note);
     var text=lines.join('\n');
     out.textContent='';

@@ -37,12 +37,16 @@ At most seven findings, worst first, each in this shape and nothing more:
 - **major**: a phase will be redone, or is much bigger than it needs to be.
 - Anything smaller is not reported.
 
-Then two closing lines:
+Then three closing lines:
 
 ```
 Verdict: ready | ready after fixes | not ready
 Could not check: <what, and why> | nothing
+More: <how many further findings you left out for lack of room> | none
 ```
+
+Be honest on the "More" line. It tells the caller whether another pass is
+worth paying for.
 
 ## Not wanted
 

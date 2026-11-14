@@ -32,8 +32,11 @@ something both of you can point at.
    box with a few words, or the real screenshot. Mark every problem you found
    on the step where it happens, and number the marks.
 
-4. Show the picture (see `<Pare root>/shared/surfaces.md`) and save
-   it in the run folder as `look.html` or `look.md`.
+4. Show the picture (see `<Pare root>/shared/surfaces.md`). Then save the
+   record as `look.md` in the run folder: the steps in order and the numbered
+   problems, in words. A picture already shown in the chat does not need a
+   second, hand-written copy as a file. Write `look.html` only when a file is
+   how the person sees the picture.
 
 5. Under it, write at most five lines: the numbered problems, worst first,
    each with its evidence (a file and line, a number, a screen). Separate what

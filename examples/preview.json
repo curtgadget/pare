@@ -81,6 +81,25 @@
       ]
     }
   ],
+  "wording": [
+    {
+      "where": "Pick a book, heading",
+      "text": "What are you reading first?"
+    },
+    {
+      "where": "Pick a book, after the tap",
+      "text": "Saved. You can change it any time."
+    },
+    {
+      "where": "Reminder, heading",
+      "text": "When should we nudge you?"
+    },
+    {
+      "where": "Reminder on the lock screen",
+      "text": "Ten minutes with your book?"
+    }
+  ],
+  "save": "Also commit the plan files on this branch, so a fresh build session can see them",
   "check": {
     "verdict": "Ready after fixes. One thing is yours to decide.",
     "fixed": [

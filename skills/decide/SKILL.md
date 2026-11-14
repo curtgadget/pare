@@ -43,6 +43,15 @@ and gets better answers.
    - A small visual per option when the choice is about how something looks or
      flows: a before and after, a tiny mock-up, a three-box flow.
 
+   Before an option goes on the page, check the fact it rests on, in the code
+   or the running product. An option that cannot be built as described wastes
+   the person's decision and comes back later as a correction. If you cannot
+   check it, write "not checked" on that option.
+
+   If two decisions depend on each other, say so in the second one's context
+   ("this depends on your answer to the one above"), or merge them. Otherwise
+   the person finds the clash for you.
+
 5. Build the page. Write `decisions.json` in the run folder, following
    `<Pare root>/examples/decisions.json`, then build and show it as
    `<Pare root>/shared/surfaces.md` describes. In chat say only how
@@ -51,8 +60,10 @@ and gets better answers.
 
 6. Stop and wait for the answers.
 
-7. Apply the answers. Read every note. Anything under "Reopen" becomes an
-   ordinary question in chat, with your pick. If a note changes the direction,
+7. Apply the answers. Read every note. If the person replies in chat without
+   using the page ("all your picks", "go ahead"), take your pick for anything
+   they did not answer, and say which picks you took. Anything under "Reopen"
+   becomes an ordinary question in chat, with your pick. If a note changes the direction,
    say what changed in a sentence. Do not issue a second full page for it.
 
 8. Write `brief.md`, within budget:

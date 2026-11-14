@@ -23,9 +23,16 @@ long design conversation. It also proves the plan can stand on its own.
    glance" table and this phase's section of `plan.md`. Follow the project's
    own rules for branches, tests and deploys.
 
-3. Build the phase and write the tests it names.
+3. Before writing anything, find out where the phase before this one
+   stands: merged, open, or not started. Follow the plan's "Shipping" line. If
+   that line expects the earlier phase to be merged and it is not, say so and
+   ask whether to wait or to build on top of it, with the cost of each. Do not
+   stack quietly.
 
-4. When the plan turns out to be wrong, for example a "Relies on" fact is
+4. Build the phase and write the tests it names. Use the plan's "Wording"
+   for any text people will see.
+
+5. When the plan turns out to be wrong, for example a "Relies on" fact is
    false:
 
    - If the fix is obvious and stays inside this phase, make it, and add one
@@ -34,12 +41,12 @@ long design conversation. It also proves the plan can stand on its own.
    - If it changes what people get, another phase, or a decision in
      `brief.md`, stop and ask, with your pick.
 
-5. Decide small questions yourself as they come up. Collect the rest and ask
+6. Decide small questions yourself as they come up. Collect the rest and ask
    them together at the end of the phase, unless one blocks you.
 
-6. Verify every "Done when" line for real: run it and look at it. Report each
+7. Verify every "Done when" line for real: run it and look at it. Report each
    as passed, failed or could not check. Never round up.
 
-7. Report in under 100 words: what works now, the "done when" results,
+8. Report in under 100 words: what works now, the "done when" results,
    anything you changed in the plan, and the next phase's start prompt. Then
    stop. The next phase starts fresh.

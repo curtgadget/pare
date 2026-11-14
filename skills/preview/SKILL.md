@@ -36,6 +36,13 @@ open. This stage gives them that as a picture, and asks once.
      from it, a rough size, and the top "Done when" checks. The page shows the
      first three and tucks the checks behind a click, because they are for
      the builder more than for the person deciding.
+   - **wording**: the plan's "Wording" table, as it is. The page tucks it
+     behind a click so the person can read the words before agreeing.
+   - **save**: one line saying what saving the plan files means here, for
+     example "Also commit the plan files on this branch, so a fresh build
+     session can see them". The page shows it as a ticked box beside the
+     go-ahead. Leave it out if the files are already saved where a fresh
+     session will find them.
    - **check**: the verdict, what was fixed, what is not being done and why,
      and each "your call" item as a decision with your pick. If no fresh
      reviewer read the plan, set it to `null`; the page will say so.
@@ -58,8 +65,16 @@ open. This stage gives them that as a picture, and asks once.
 7. Act on the answer.
 
    - **Go ahead**: apply the answers to any "your call" items in `plan.md`,
-     and record them in the Decisions table of `brief.md`. Give the phase 1
-     start prompt and end the run. Building starts in a fresh session.
+     and record them in the Decisions table of `brief.md`. If the go-ahead
+     came as a chat reply and not from the page, take your pick for any
+     "your call" item left unanswered, and say so. If the answer
+     says "Save plan files: yes", that is the person's go-ahead to save them
+     as the box described, so do it, following the project's rules. If it
+     says "no", or there was no box, say in one line that a fresh session
+     started somewhere else may not see the plan. Give the phase 1 start
+     prompt and end the run. Building starts in a fresh session, and say once
+     that it can run on a cheaper model than the planning did: a clear plan is
+     what a cheaper model needs.
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
      stage's one targeted re-check applies. Then rebuild the page and show it

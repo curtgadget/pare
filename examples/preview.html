@@ -99,11 +99,12 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare .p-change{margin-top:14px}
 .pare .p-change label{display:block;font-weight:500;margin-bottom:6px}
 .pare .p-change textarea{display:block;width:100%;min-height:72px;margin-bottom:10px}
+.pare .p-save{border-top:0;padding:0 0 16px;font-size:14px}
 .pare [hidden]{display:none}
 @media (max-width:480px){.pare .p-act{padding:18px 16px 20px}.pare h1{font-size:23px}}
 </style>
 <div class="pare" id="pare"></div>
-<script type="application/json" id="pare-data">{"title": "Reading list app: shorter first-run setup", "summary": "Setup drops from five screens to two, and a new person's first book is saved the moment they pick it. Nobody who quits early loses their work.", "change": "Setup goes from five screens to two.", "today": [{"label": "Welcome"}, {"label": "Pick a book", "note": "Nothing saved yet"}, {"label": "Reading goal", "problem": "Most people quit here"}, {"label": "Feature tour"}, {"label": "Reminder", "note": "Everything saved here", "problem": "Quit earlier and it is all lost"}], "after": [{"label": "Welcome", "change": "removed"}, {"label": "Pick a book", "note": "Saved on the tap", "change": "changed"}, {"label": "Reading goal", "note": "Now in Settings", "change": "moved"}, {"label": "Feature tour", "change": "removed"}, {"label": "Reminder", "note": "Defaults to 8pm", "change": "changed"}], "phases": [{"id": "p1", "name": "Save the first book on the tap", "gets": "Quitting setup early no longer loses the book.", "size": "small", "done": ["Pick a book, force-quit, reopen: the book is there", "Picking a second book replaces the first, with no duplicate"], "relies": "The save call the library screen already uses"}, {"id": "p2", "name": "Cut setup to two screens", "gets": "A new person reaches their reading list in two taps.", "size": "medium", "done": ["A new account sees exactly two screens", "The reading goal can be set from Settings", "People already part-way through setup are not sent back to the start"]}, {"id": "p3", "name": "Count who finishes", "gets": "You can see whether more people now complete setup.", "size": "small", "done": ["One saved query shows finished setups per week, before and after"]}], "check": {"verdict": "Ready after fixes. One thing is yours to decide.", "fixed": ["Phase 1 listed the wrong save call; it now names the one the library screen uses.", "Phase 2 missed the test that walks all five screens; it is now in the file list."], "notDoing": [{"what": "Bringing the feature tour back as an optional link.", "why": "Nobody asked for it, and it can be added later without touching this work."}], "calls": [{"id": "c1", "question": "People who are part-way through the old five-screen setup when this ships: what happens to them?", "context": "A reviewer found that the plan did not say. It affects a small number of people, once.", "options": [{"id": "a", "label": "Finish them on the new flow", "detail": "They land on the reminder screen next. A little extra work in phase 2.", "recommended": true, "why": "Nobody is sent backwards, and it is the behaviour you would expect as a user."}, {"id": "b", "label": "Let them finish the old flow", "detail": "The old screens stay in the app for one more release."}]}]}, "risks": ["The 8pm default is a guess from current choices; phase 3 will show whether it holds."]}</script>
+<script type="application/json" id="pare-data">{"title": "Reading list app: shorter first-run setup", "summary": "Setup drops from five screens to two, and a new person's first book is saved the moment they pick it. Nobody who quits early loses their work.", "change": "Setup goes from five screens to two.", "today": [{"label": "Welcome"}, {"label": "Pick a book", "note": "Nothing saved yet"}, {"label": "Reading goal", "problem": "Most people quit here"}, {"label": "Feature tour"}, {"label": "Reminder", "note": "Everything saved here", "problem": "Quit earlier and it is all lost"}], "after": [{"label": "Welcome", "change": "removed"}, {"label": "Pick a book", "note": "Saved on the tap", "change": "changed"}, {"label": "Reading goal", "note": "Now in Settings", "change": "moved"}, {"label": "Feature tour", "change": "removed"}, {"label": "Reminder", "note": "Defaults to 8pm", "change": "changed"}], "phases": [{"id": "p1", "name": "Save the first book on the tap", "gets": "Quitting setup early no longer loses the book.", "size": "small", "done": ["Pick a book, force-quit, reopen: the book is there", "Picking a second book replaces the first, with no duplicate"], "relies": "The save call the library screen already uses"}, {"id": "p2", "name": "Cut setup to two screens", "gets": "A new person reaches their reading list in two taps.", "size": "medium", "done": ["A new account sees exactly two screens", "The reading goal can be set from Settings", "People already part-way through setup are not sent back to the start"]}, {"id": "p3", "name": "Count who finishes", "gets": "You can see whether more people now complete setup.", "size": "small", "done": ["One saved query shows finished setups per week, before and after"]}], "wording": [{"where": "Pick a book, heading", "text": "What are you reading first?"}, {"where": "Pick a book, after the tap", "text": "Saved. You can change it any time."}, {"where": "Reminder, heading", "text": "When should we nudge you?"}, {"where": "Reminder on the lock screen", "text": "Ten minutes with your book?"}], "save": "Also commit the plan files on this branch, so a fresh build session can see them", "check": {"verdict": "Ready after fixes. One thing is yours to decide.", "fixed": ["Phase 1 listed the wrong save call; it now names the one the library screen uses.", "Phase 2 missed the test that walks all five screens; it is now in the file list."], "notDoing": [{"what": "Bringing the feature tour back as an optional link.", "why": "Nobody asked for it, and it can be added later without touching this work."}], "calls": [{"id": "c1", "question": "People who are part-way through the old five-screen setup when this ships: what happens to them?", "context": "A reviewer found that the plan did not say. It affects a small number of people, once.", "options": [{"id": "a", "label": "Finish them on the new flow", "detail": "They land on the reminder screen next. A little extra work in phase 2.", "recommended": true, "why": "Nobody is sent backwards, and it is the behaviour you would expect as a user."}, {"id": "b", "label": "Let them finish the old flow", "detail": "The old screens stay in the app for one more release."}]}]}, "risks": ["The 8pm default is a guess from current choices; phase 3 will show whether it holds."]}</script>
 <script>
 (function(){
   var root=document.getElementById('pare'),data;
@@ -188,6 +189,14 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     });
     root.appendChild(ol);
 
+    var words=data.wording||[];
+    if(words.length){
+      root.appendChild(h('h2',{text:'Words people will see'}));
+      var wl=h('ul');
+      words.forEach(function(x){wl.appendChild(h('li',null,h('span',{cls:'p-muted',text:(x.where||'')+': '}),h('span',{text:x.text||''})))});
+      root.appendChild(h('details',null,h('summary',{text:'Read all '+count(words.length,'piece','pieces')+' of wording'}),wl));
+    }
+
     root.appendChild(h('h2',{text:'What the independent check found'}));
     var c=data.check;
     if(!c){root.appendChild(h('p',{cls:'p-muted',text:'Nobody outside this conversation has read the plan yet.'}))}
@@ -246,11 +255,15 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     });
   }
 
-  var sum=h('p',{'aria-live':'polite'}),out=h('div',{cls:'p-out'}),changeNote=null,changeErr=null;
+  var sum=h('p',{'aria-live':'polite'}),out=h('div',{cls:'p-out'}),changeNote=null,changeErr=null,saveBox=null;
   if(isPlan){
     if(decisions.length)act.appendChild(h('hr'));
     act.appendChild(h('h2',{text:'Ready to build?'}));
     sum.className='p-recap';act.appendChild(sum);
+    if(data.save){
+      saveBox=h('input',{type:'checkbox'});saveBox.checked=true;
+      act.appendChild(h('label',{cls:'p-row p-save'},saveBox,h('span',{text:data.save})));
+    }
     var go=h('button',{type:'button',cls:'p-big',text:'Go ahead and build'});
     var change=h('button',{type:'button',cls:'p-ghost',text:'Change this first','aria-expanded':'false','aria-controls':'pare-change'});
     changeNote=h('textarea',{id:'pare-change-note',rows:'3',placeholder:'For example: phase 3 can wait until after launch'});
@@ -323,6 +336,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});if(focus)focus.focus({preventScroll:true});return}
     var ids=reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id+' ('+r.m.what+')'});
     if(ids.length)lines.push('Reopen: '+ids.join('; '));
+    if(answer==='go ahead'&&saveBox)lines.push('Save plan files: '+(saveBox.checked?'yes':'no'));
     if(note)lines.push('Note: '+note);
     var text=lines.join('\n');
     out.textContent='';

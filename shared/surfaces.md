@@ -34,8 +34,12 @@ such as "all yours except 3b and 7c".
 
 ```
 python3 <Pare root>/scripts/build_page.py <run>/decisions.json <run>/decisions.html
-python3 <Pare root>/scripts/build_page.py <run>/decisions.json <run>/decisions.fragment.html --fragment
+python3 <Pare root>/scripts/build_page.py <run>/decisions.json <temp>/decisions.fragment.html --fragment
 ```
+
+The fragment is a throwaway copy made only for showing inside the chat. Write
+it to a temporary folder, never the run folder, or it ends up committed beside
+the page it duplicates.
 
 The preview page is built the same way from `preview.json`. One template,
 `templates/page.html`, serves both; the script tells them apart by what is in
@@ -43,6 +47,13 @@ the data, checks it, and fills the template. Always
 write the full page to the run folder as well, whichever surface you use, so
 the record outlives the session. If Python is not available, copy the template
 and replace the `/*PARE_DATA*/` marker with the JSON by hand.
+
+## While a page is waiting
+
+The page is where the person answers. Do not offer a shortcut in chat that
+skips it. If your harness makes you end the turn with a question or a button,
+make it point at the page ("Answer on the page above"), never a "go ahead"
+that would bypass the questions on it.
 
 ## Pictures
 
@@ -69,6 +80,7 @@ person's answer first:
 Pare plan: <title>
 Answer: go ahead | change first
 c1 = a · <option label> (your pick)
+Save plan files: yes | no
 Note: <what they typed>
 ```
 

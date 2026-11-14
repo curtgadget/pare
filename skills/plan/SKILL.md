@@ -31,6 +31,7 @@ between the two: every decision made, and no prose that repeats the brief.
    ```
    # Plan: <name>
    Brief: ./brief.md
+   Shipping: how the phases reach the main branch.
 
    ## Phases at a glance
    | # | What people get | Depends on |
@@ -42,13 +43,30 @@ between the two: every decision made, and no prose that repeats the brief.
      with path:line.
    - Tests: the cases to add or change, by name.
    - Done when: checks someone can actually perform, including one in the
-     running product.
+     running product. Name the check, not today's number: "the full check
+     passes", not "14 of 14 pass".
    - Start prompt: one line that begins this phase in a fresh session,
      for example "Build phase 2 of docs/pare/<name>/plan.md".
+
+   ## Wording
+   | Where | Words |
+   Every piece of text people will see, exactly as it will appear. Leave the
+   section out if the work adds none.
 
    ## Risks we accepted
    Five lines at most.
    ```
+
+   **Shipping.** Follow the project's own rules. Where it has none, the
+   default is one pull request per phase, each opened after the one before it
+   has merged. If phases will be stacked on each other's branches, say what
+   that costs here, for example checks that only run on pull requests into
+   the main branch.
+
+   **Wording.** Words are a decision the person cares about, and they are
+   cheap to change before the build and annoying after. Write them once, here,
+   following the project's copy rules, so the preview page can show them and
+   the builder does not invent them.
 
 5. Put no code in the plan. Names, shapes of data and rules are fine.
 

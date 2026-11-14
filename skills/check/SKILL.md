@@ -20,7 +20,7 @@ returns more findings without making the build any safer.
 2. Choose the reviewers. Use the project's `Pare reviewers` setting if there
    is one. Otherwise go by size:
 
-   - Medium: `code-truth`
+   - Medium: `code-truth`, `build-ready`
    - Large: `code-truth`, `build-ready`, `smaller`
 
    The built-in ones are subagents named `pare:<name>`, or `pare-<name>` where
@@ -40,8 +40,14 @@ returns more findings without making the build any safer.
    Give them nothing from the conversation: no summary of what was discussed
    and no hint of what you expect them to find. If the subagent tool has a
    setting for inheriting the conversation, turn it off (in Codex,
-   `fork_context: false` or `fork_turns: "none"`). Use the `Pare reviewer model`
-   if one is set.
+   `fork_context: false` or `fork_turns: "none"`).
+
+   Reviewers are the safety net, so run them on the strongest model you can.
+   Use the `Pare reviewer model` if one is set. Otherwise, if your harness
+   lets you choose a model for each subagent, choose the strongest one it
+   offers, even when this session is running on a cheaper one. A cheaper
+   model follows this process well but is wrong about the code more often,
+   and the reviewers are what catches that.
 
    If the harness has no subagents, say so and skip this stage. Reviewing your
    own plan in the same context is not a fresh read, and calling it one would
@@ -49,7 +55,9 @@ returns more findings without making the build any safer.
 
 4. When they are all back, verify before you believe. Open the file each
    finding cites and confirm it. Reviewers sound just as sure when they are
-   wrong. Drop what does not hold and merge duplicates.
+   wrong. Drop what does not hold and merge duplicates. Then follow up each
+   reviewer's "Could not check" line yourself. Those are suspicions the
+   reviewer could not settle, and some of them are real.
 
 5. Sort what is left into three piles and act on each.
 
@@ -61,10 +69,17 @@ returns more findings without making the build any safer.
 6. Write `check.md`: the three piles, one line per item, with which reviewer
    raised it. Keep the reviewers' raw reports out of chat.
 
-7. Re-check only when a blocker was fixed by changing how a phase works. Send
-   only the reviewer who raised it, only that phase, once. Never run the full
-   set again. Whatever is still open after that is written into `plan.md`
-   under "Risks we accepted".
+7. Re-check in two cases only, and once at most for each reviewer.
+
+   - A blocker was fixed by changing how a phase works. Send the reviewer who
+     raised it back over that phase.
+   - A reviewer returned a full list, or said on its "More" line that it left
+     findings out. A full list means it ran out of room, not out of faults.
+     After fixing what it reported, send that reviewer back over the whole
+     plan.
+
+   Never run the full set again. Whatever is still open after that is written
+   into `plan.md` under "Risks we accepted".
 
 8. Inside a Pare run, go on to Preview. It shows the person the verdict, the
    three piles and the "your call" items on one page, so do not report them in

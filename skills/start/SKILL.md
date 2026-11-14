@@ -29,16 +29,19 @@ skill, so any one can be used alone, skipped or replaced.
    the run folder.
 
 2. Find the project's settings, choose a short name for this piece of work and
-   create the run folder. Tell the person where it is in one line.
+   create the run folder.
 
-3. Size the job. Say which size you chose and why in one sentence. The person
-   can answer "bigger" or "smaller".
+3. Size the job. Then, before you look at anything else, tell the person two
+   things in two lines: where the run folder is, and which size you chose and
+   why. They can answer "bigger" or "smaller". Do not skip this because the
+   work looks obvious; it is their only chance to resize the run before it
+   spends anything.
 
    - **Small**: fits one sitting, touches a few files, involves no choice a
      user of the product would notice. Do not run Pare. Say so and do the
      work, using plan mode if the harness has it.
    - **Medium**: a feature with real choices on familiar ground. Run all six
-     stages, with one reviewer in Check.
+     stages, with two reviewers in Check.
    - **Large**: several phases, or it touches stored data, money, sign-in, a
      release, or anything the project marks as risky. Run all six stages,
      with every reviewer in Check.

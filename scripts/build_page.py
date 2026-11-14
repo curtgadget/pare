@@ -27,6 +27,7 @@ MAX_PHASES = 8
 MAX_STEPS = 8
 MAX_DONE = 3
 MAX_SUMMARY_WORDS = 60
+MAX_WORDING = 40
 CHANGES = ("new", "changed", "moved", "removed", "same")
 SIZES = ("small", "medium", "large")
 DEFAULT_TEMPLATE = pathlib.Path(__file__).resolve().parent.parent / "templates" / "page.html"
@@ -152,6 +153,17 @@ def check_preview_page(data, r):
             r.warnings.append(f"{where}: no 'done' checks")
         elif len(done) > MAX_DONE:
             r.warnings.append(f"{where}: {len(done)} 'done' lines; keep the top {MAX_DONE} here and the rest in plan.md")
+    wording = data.get("wording", [])
+    if not isinstance(wording, list):
+        r.errors.append("wording must be a list")
+        wording = []
+    for n, x in enumerate(wording, 1):
+        if not isinstance(x, dict) or not text(x.get("where")) or not text(x.get("text")):
+            r.errors.append(f"wording item {n}: needs 'where' and 'text'")
+    if len(wording) > MAX_WORDING:
+        r.warnings.append(f"{len(wording)} pieces of wording is over the budget of {MAX_WORDING}; show the ones people meet first")
+    if "save" in data and not text(data.get("save")):
+        r.errors.append("save must be a line of text saying what saving the plan files means, or be left out")
     calls = []
     check = data.get("check")
     if check is None:

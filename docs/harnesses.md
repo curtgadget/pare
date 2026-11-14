@@ -22,12 +22,13 @@ are started, and where the decision page is shown.
 
 | | Loads | Reviewers | Decision page | Runs |
 | --- | --- | --- | --- | --- |
-| Claude Code 2.1 | yes | named reviewers listed; not yet run | built, shown inside the chat, answers sent back | not yet |
+| Claude Code 2.1 | yes | one reviewer (`code-truth`) run in a real plan; its four findings held | both pages shown inside the chat and answered there | yes: one whole run on a four-phase feature, all phases merged |
 | Codex CLI 0.166 (bundled with ChatGPT desktop) | yes, skills listed as `pare:<stage>` | a subagent tool with `fork_turns: "none"` is present; not yet run | the decide stage ran unattended up to the built page and chose the inside-the-chat surface; Send not yet pressed in the app | not yet |
 | OpenCode 1.19 (loading also checked on 1.2) | yes, six skills listed as `pare-<stage>` | three read-only subagents listed; the `task` tool starts them with no conversation; not yet run | the decide stage ran unattended up to the built page, chose the file surface and opened it with `open`; answers not yet pasted back | not yet |
 
-Last checked 2026-11-13. The Codex and OpenCode tests were one unattended run
-of the decide stage each, on OpenAI models, in a throwaway project.
+Last checked 2026-11-14. The Claude Code row is a whole run with a person, on
+real work. The Codex and OpenCode tests were one unattended run of the decide
+stage each, on OpenAI models, in a throwaway project.
 
 Update this table when a run is done. A harness counts as supported only
 after a whole run.
@@ -94,6 +95,24 @@ pass `--config-dir`, to install somewhere other than the default.
 
 The names carry a `pare-` prefix here because OpenCode has one flat list of
 skills and agents, and already ships agents called `build` and `plan`.
+
+## Cheaper models
+
+Tested once, on 14 November 2026, with a mid-tier model doing each stage of a
+real four-phase feature that the strongest model had already taken through
+Pare. The reviewers stayed on the strongest model.
+
+| Stage | Result |
+| --- | --- |
+| Build one phase from the existing plan | Passed. Full check and tests green, wording identical to the original because both took it from the plan. No browser was available, so checks in the running product were reported as not done. |
+| Look and decide | Followed the procedure and produced a valid page with picks, reasons and "not checked" marks. Shallower: it missed the main insight the stronger model led with. |
+| Plan | Followed the template exactly. Two reviewers each returned a full list of seven, 11 distinct findings, against four for the stronger model's plan. |
+
+What to take from it: a cheaper model follows the process, and is wrong about
+the code more often. Use the strongest model for Decide and Plan, keep the
+reviewers on the strongest model whatever the session runs on, and build on
+whatever model you like. One sample of each stage, so this is a pattern and
+not a rate.
 
 ## Adding another harness
 
