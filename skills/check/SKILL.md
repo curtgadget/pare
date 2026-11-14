@@ -1,0 +1,64 @@
+---
+name: check
+description: Pare stage 4 of 5. Has a few fresh reviewers, who have not seen the conversation, read the plan against the code once. Then fixes what is clear-cut and brings only real judgment calls back to the user. Use inside a Pare run, or alone to sanity-check an existing plan or design document before building.
+---
+
+# Check: fresh eyes, once
+
+The author of a plan cannot see its gaps, because memory fills them in. A
+reviewer with no memory of the conversation reads what the builder will read.
+That is worth paying for once. It is not worth paying for again and again:
+fresh readers never declare a long document finished, so every extra pass
+returns more findings without making the build any safer.
+
+1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+
+2. Choose the reviewers. Use the project's `Pare reviewers` setting if there
+   is one. Otherwise go by size:
+
+   - Medium: `code-truth`
+   - Large: `code-truth`, `build-ready`, `smaller`
+
+   The built-in ones are subagents named `pare:<name>`. A project can list its
+   own as well. They only need to follow
+   `${CLAUDE_PLUGIN_ROOT}/shared/reviewer-contract.md`.
+
+3. Start them all at once, in parallel. Give each only:
+
+   - the full paths to `plan.md` and `brief.md`
+   - the reading list: `reading-list.md`, the files the plan names, and
+     anything in `Pare reviewer reading`
+   - the full path to the reviewer contract
+
+   Give them nothing from the conversation: no summary of what was discussed
+   and no hint of what you expect them to find. Use the `Pare reviewer model`
+   if one is set.
+
+   If the harness has no subagents, say so and skip this stage. Reviewing your
+   own plan in the same context is not a fresh read, and calling it one would
+   mislead the person.
+
+4. When they are all back, verify before you believe. Open the file each
+   finding cites and confirm it. Reviewers sound just as sure when they are
+   wrong. Drop what does not hold and merge duplicates.
+
+5. Sort what is left into three piles and act on each.
+
+   - **Fixed**: there is one right answer. Change `plan.md` now.
+   - **Your call**: a real trade-off in scope, cost or what people will see,
+     or it reopens a decision the person made.
+   - **Not doing**: true, but not worth it now. Say why in a line.
+
+6. Write `check.md`: the three piles, one line per item, with which reviewer
+   raised it. Keep the reviewers' raw reports out of chat.
+
+7. Tell the person, in this order: the verdict in one sentence, the count in
+   each pile, then the "your call" items. One or two go in chat with your
+   pick. More than two go on a second decision page (the decide stage).
+
+8. Re-check only when a blocker was fixed by changing how a phase works. Send
+   only the reviewer who raised it, only that phase, once. Never run the full
+   set again. Whatever is still open after that is written into `plan.md`
+   under "Risks we accepted".
+
+9. Tell the person the plan is ready, give the phase 1 start prompt, and stop.

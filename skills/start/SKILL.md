@@ -1,0 +1,64 @@
+---
+name: start
+description: Start a Pare run, a short design-before-build process. See the thing, decide on one page, plan short, check once with fresh eyes, build in phases. Use when the user wants to design, plan, brainstorm, evaluate or rethink a feature or flow that is bigger than one sitting, or asks for Pare by name. Not for bug fixes or small changes.
+---
+
+# Pare: start a run
+
+Pare takes a piece of work from idea to a build plan while spending as little
+of the person's attention as possible. It has five stages. Each is its own
+skill, so any one can be used alone, skipped or replaced.
+
+| Stage | Skill | Leaves behind |
+| --- | --- | --- |
+| Look | `pare:look` | A picture of how things are today, problems marked |
+| Decide | `pare:decide` | One answered decision page, and `brief.md` |
+| Plan | `pare:plan` | `plan.md`, in phases |
+| Check | `pare:check` | `check.md`, with clear-cut fixes already applied |
+| Build | `pare:build` | Working code, one phase per fresh session |
+
+## Steps
+
+1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it for the whole
+   run. It holds the house rules, the budgets, the settings and the layout of
+   the run folder.
+
+2. Find the project's settings, choose a short name for this piece of work and
+   create the run folder. Tell the person where it is in one line.
+
+3. Size the job. Say which size you chose and why in one sentence. The person
+   can answer "bigger" or "smaller".
+
+   - **Small**: fits one sitting, touches a few files, involves no choice a
+     user of the product would notice. Do not run Pare. Say so and do the
+     work, using plan mode if the harness has it.
+   - **Medium**: a feature with real choices on familiar ground. Run Look,
+     Decide, Plan and Build. In Check, use one reviewer.
+   - **Large**: several phases, or it touches stored data, money, sign-in, a
+     release, or anything the project marks as risky. Run all five stages.
+
+4. If something essential is unknown, ask up to three questions in one
+   message, each with your best guess, so the person can answer "yes to all".
+   Then stop asking and start looking. The picture raises better questions
+   than you can from a standing start.
+
+5. Run the stages in order by invoking each stage's skill. If your harness
+   cannot invoke skills, read
+   `${CLAUDE_PLUGIN_ROOT}/skills/<stage>/SKILL.md` and follow it.
+
+6. Between stages, say in a sentence or two what was produced and what comes
+   next, then carry on.
+
+## Where the run stops for the person
+
+Three places, and no others:
+
+- the decision page in Decide
+- "your call" items after Check
+- before Build, because building starts in a fresh session. Hand over the
+  phase 1 start prompt from `plan.md` and end the run there.
+
+## Picking up a run
+
+If the run folder already exists, read what is in it and continue from the
+first stage whose file is missing. Say which stage you are resuming.

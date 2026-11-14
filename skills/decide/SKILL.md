@@ -1,0 +1,76 @@
+---
+name: decide
+description: Pare stage 2 of 5. Turns the open questions into one interactive decision page with a recommended answer already selected for each, collects all the answers in one go, and records them in brief.md. Use inside a Pare run, or alone whenever several decisions need the user's answer at once.
+---
+
+# Decide: one page, your picks marked
+
+Asked one at a time with no recommendation, people click the first option.
+Asked on one page with your pick selected and a reason beside it, they read
+the reasons and change the ones they disagree with. The second way is faster
+and gets better answers.
+
+1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+
+2. Work out the direction you would take, from the picture and the person's
+   goal. Then try to break it before showing it: what is the strongest reason
+   not to do this, what smaller version gets most of the value, what already
+   exists that does the job. Keep what survives.
+
+3. Sort every open choice into two piles.
+
+   - **Decided for you**: one sensible answer, or cheap to change later. You
+     decide. One line each: what, and why.
+   - **Their call**: a reasonable person could go either way, and being wrong
+     costs something.
+
+   If "their call" is over budget, the direction is not settled enough.
+   Decide more yourself, or split the work in two.
+
+4. Write each "their call" decision.
+
+   - The question, in words a non-specialist would use, about what people will
+     see or what it will cost. Ask about internals only when the internals are
+     the cost.
+   - Two or three options. Each has a label of a few words and one line saying
+     what it means, including its price.
+   - Your pick and a one-line reason.
+   - `previously`, if this reopens something already decided.
+   - A small visual per option when the choice is about how something looks or
+     flows: a before and after, a tiny mock-up, a three-box flow.
+
+5. Build the page. Write `decisions.json` in the run folder, following
+   `${CLAUDE_PLUGIN_ROOT}/examples/decisions.json`, then build and show it as
+   `${CLAUDE_PLUGIN_ROOT}/shared/surfaces.md` describes. In chat say only how
+   many decisions there are, that your picks are already selected, and that
+   they need to change only what they disagree with.
+
+6. Stop and wait for the answers.
+
+7. Apply the answers. Read every note. Anything under "Reopen" becomes an
+   ordinary question in chat, with your pick. If a note changes the direction,
+   say what changed in a sentence. Do not issue a second full page for it.
+
+8. Write `brief.md`, within budget:
+
+   ```
+   # <name>
+
+   ## What and why
+   Three to five sentences.
+
+   ## Decisions
+   | Decision | Answer | Decided by |
+
+   ## Turned down
+   Each option not taken and one line on why. Later stages and reviewers
+   read this so they do not propose it again.
+
+   ## Not doing
+   What is out of scope.
+
+   ## How we will know it worked
+   ```
+
+A later round, for example after the check, uses `decisions-2.json` and adds
+its rows to the same `brief.md`.

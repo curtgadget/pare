@@ -1,0 +1,16 @@
+{
+  "name": "pare",
+  "owner": {
+    "name": "Ian Dunn"
+  },
+  "plugins": [
+    {
+      "name": "pare",
+      "source": "./",
+      "description": "Design before you build, without the paperwork: see it, decide on one page, plan short, check once with fresh eyes, build in phases."
+    }
+  ],
+  "metadata": {
+    "description": "Pare: a short design-before-build process for agent harnesses."
+  }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisions</title>
+<style>
+html{color-scheme:light dark}
+body{margin:0;padding:28px 16px 72px;background:#faf9f7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#161615}}
+</style>
+</head>
+<body>
+<!-- PARE:BEGIN -->
+<style>
+.pare{--p-card:var(--surface-2,#fff);--p-soft:var(--surface-1,#f2f0ea);--p-ink:var(--text-primary,#1d1c1a);--p-ink2:var(--text-secondary,#5d5b55);--p-line:var(--border,rgba(0,0,0,.14));--p-line2:var(--border-strong,rgba(0,0,0,.32));--p-pick:var(--text-accent,#1f5fbf);--p-pickbg:var(--bg-accent,#e8f0fc);--p-warn:var(--text-danger,#b3261e);max-width:720px;margin:0 auto;color:var(--p-ink);font-size:15px;line-height:1.5}
+@media (prefers-color-scheme:dark){.pare{--p-card:var(--surface-2,#232321);--p-soft:var(--surface-1,#1c1c1b);--p-ink:var(--text-primary,#f0efec);--p-ink2:var(--text-secondary,#c0beb6);--p-line:var(--border,rgba(255,255,255,.14));--p-line2:var(--border-strong,rgba(255,255,255,.34));--p-pick:var(--text-accent,#8db8f5);--p-pickbg:var(--bg-accent,#1c2b44);--p-warn:var(--text-danger,#f28b82)}}
+.pare *{box-sizing:border-box}
+.pare h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.pare h2{font-size:16px;font-weight:500;margin:0 0 4px}
+.pare p{margin:0}
+.pare .p-muted{color:var(--p-ink2);font-size:14px}
+.pare fieldset{border:0.5px solid var(--p-line);border-radius:12px;background:var(--p-card);padding:16px 18px;margin:16px 0 0;min-width:0}
+.pare legend{float:left;width:100%;padding:0;font-size:16px;font-weight:500;display:flex;gap:10px;margin-bottom:6px}
+.pare legend+*{clear:both}
+.pare .p-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--p-soft);color:var(--p-ink2);font-size:13px;display:flex;align-items:center;justify-content:center}
+.pare .p-prev{margin-top:8px;padding:8px 10px;border-left:2px solid var(--p-line2);background:var(--p-soft);font-size:14px;color:var(--p-ink2)}
+.pare .p-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.pare .p-opt{display:block;position:relative;border:1px solid var(--p-line);border-radius:10px;padding:12px 12px 12px 38px;cursor:pointer;background:var(--p-card)}
+.pare .p-opt:hover{border-color:var(--p-line2)}
+.pare .p-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pare .p-opt::before{content:"";position:absolute;left:12px;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--p-line2);background:var(--p-card)}
+.pare .p-opt:has(input:checked){border-color:var(--p-pick);background:var(--p-pickbg);box-shadow:0 0 0 1px var(--p-pick)}
+.pare .p-opt:has(input:checked)::before{border-color:var(--p-pick);background:radial-gradient(circle,var(--p-pick) 0 4px,var(--p-card) 5px)}
+.pare .p-opt:has(input:focus-visible){outline:2px solid var(--p-pick);outline-offset:2px}
+.pare .p-label{font-weight:500}
+.pare .p-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--p-pick);color:var(--p-pick);font-size:12px;font-weight:500;white-space:nowrap}
+.pare .p-detail{font-size:14px;color:var(--p-ink2);margin-top:2px}
+.pare .p-why{font-size:14px;margin-top:6px}
+.pare .p-visual{margin:8px 0 2px;color:var(--p-ink2);max-width:100%;overflow:hidden}
+.pare .p-visual img,.pare .p-visual svg{max-width:100%;height:auto}
+.pare .p-else{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.pare .p-else .p-opt{flex:none;padding-top:8px;padding-bottom:8px}
+.pare .p-else .p-opt::before{top:10px}
+.pare textarea{flex:1;min-width:0;min-height:38px;padding:8px 10px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-card);color:var(--p-ink);font:inherit;font-size:14px;resize:vertical}
+.pare textarea:focus{outline:2px solid var(--p-pick);outline-offset:1px}
+.pare .p-err{color:var(--p-warn);font-size:13px;margin-top:8px}
+.pare .p-tag{font-size:13px;color:var(--p-ink2);margin-top:10px}
+.pare .p-decided{margin-top:28px}
+.pare .p-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:0.5px solid var(--p-line);cursor:pointer}
+.pare .p-row input{margin:4px 0 0;width:16px;height:16px;flex:none;accent-color:var(--p-pick)}
+.pare .p-foot{margin-top:28px;padding-top:16px;border-top:0.5px solid var(--p-line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pare button{font:inherit;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--p-pick);background:var(--p-pick);color:var(--p-card);cursor:pointer}
+.pare button:focus-visible{outline:2px solid var(--p-pick);outline-offset:2px}
+.pare .p-out{width:100%;margin-top:12px}
+.pare .p-out textarea{width:100%;min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+</style>
+<div class="pare" id="pare"></div>
+<script type="application/json" id="pare-data">/*PARE_DATA*/</script>
+<script>
+(function(){
+  var root=document.getElementById('pare'),data;
+  try{data=JSON.parse(document.getElementById('pare-data').textContent)}catch(e){data=null}
+  function h(tag,props){
+    var el=document.createElement(tag),i,k;
+    if(props)for(k in props){if(k==='html')el.innerHTML=props[k];else if(k==='text')el.textContent=props[k];else if(k==='cls')el.className=props[k];else el.setAttribute(k,props[k])}
+    for(i=2;i<arguments.length;i++)if(arguments[i])el.appendChild(arguments[i]);
+    return el;
+  }
+  if(!data||!data.decisions){root.appendChild(h('p',{cls:'p-muted',text:'No decisions were loaded into this page.'}));return}
+  if(document.title==='Decisions'&&data.title)document.title=data.title;
+  var cards=[];
+  root.appendChild(h('h1',{text:data.title||'Decisions'}));
+  if(data.intro)root.appendChild(h('p',{cls:'p-muted',text:data.intro}));
+
+  data.decisions.forEach(function(d,n){
+    var pick=null;(d.options||[]).forEach(function(o){if(o.recommended)pick=o});
+    var fs=h('fieldset',{id:'pare-'+d.id});
+    fs.appendChild(h('legend',null,h('span',{cls:'p-num',text:String(n+1)}),h('span',{text:d.question})));
+    if(d.context)fs.appendChild(h('p',{cls:'p-muted',text:d.context}));
+    if(d.previously)fs.appendChild(h('p',{cls:'p-prev',text:'Decided before: '+d.previously}));
+    if(d.visual)fs.appendChild(h('div',{cls:'p-visual',html:d.visual}));
+    var opts=h('div',{cls:'p-opts'});
+    (d.options||[]).forEach(function(o){
+      var input=h('input',{type:'radio',name:'pare-'+d.id,value:o.id});
+      if(o.recommended)input.checked=true;
+      var head=h('span',{cls:'p-label',text:o.label});
+      var lab=h('label',{cls:'p-opt'},input,head,o.recommended?h('span',{cls:'p-badge',text:'My pick'}):null);
+      if(o.visual)lab.appendChild(h('div',{cls:'p-visual',html:o.visual}));
+      if(o.detail)lab.appendChild(h('p',{cls:'p-detail',text:o.detail}));
+      if(o.recommended&&o.why)lab.appendChild(h('p',{cls:'p-why',text:'Why: '+o.why}));
+      opts.appendChild(lab);
+    });
+    fs.appendChild(opts);
+    var note=h('textarea',{rows:'1','aria-label':'Something else, or a note for decision '+(n+1),placeholder:'Say what instead, or add a note to your choice'});
+    var other=h('input',{type:'radio',name:'pare-'+d.id,value:'other'});
+    fs.appendChild(h('div',{cls:'p-else'},h('label',{cls:'p-opt'},other,h('span',{cls:'p-label',text:'Something else'})),note));
+    var tag=h('p',{cls:'p-tag'}),err=h('p',{cls:'p-err',role:'alert'});
+    fs.appendChild(tag);fs.appendChild(err);
+    root.appendChild(fs);
+    cards.push({d:d,pick:pick,fs:fs,note:note,tag:tag,err:err});
+  });
+
+  var reopen=[];
+  if(data.decided&&data.decided.length){
+    var sec=h('section',{cls:'p-decided'},h('h2',{text:'Decided for you'}),h('p',{cls:'p-muted',text:'Small choices I made so you would not have to. Tick any you want brought back to you.'}));
+    sec.lastChild.style.marginBottom='10px';
+    data.decided.forEach(function(m){
+      var box=h('input',{type:'checkbox',value:m.id});
+      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null);
+      sec.appendChild(h('label',{cls:'p-row'},box,body));
+      reopen.push({m:m,box:box});
+    });
+    root.appendChild(sec);
+  }
+
+  var sum=h('p',{cls:'p-muted','aria-live':'polite'}),btn=h('button',{type:'button',text:'Send my answers'});
+  var out=h('div',{cls:'p-out'});
+  root.appendChild(h('div',{cls:'p-foot'},sum,btn,out));
+
+  function chosen(c){var el=c.fs.querySelector('input[type=radio]:checked');return el?el.value:null}
+  function label(c,id){var r='';c.d.options.forEach(function(o){if(o.id===id)r=o.label});return r}
+  function refresh(){
+    var same=0,changed=0,open=0;
+    cards.forEach(function(c){
+      var v=chosen(c);c.err.textContent='';
+      if(!v){open++;c.tag.textContent=c.pick?'':'No pick from me on this one. It is yours to call.'}
+      else if(c.pick&&v===c.pick.id){same++;c.tag.textContent=''}
+      else{changed++;c.tag.textContent=c.pick?'Changed from my pick ('+c.pick.label+').':''}
+    });
+    var parts=[cards.length+(cards.length===1?' decision':' decisions')];
+    if(same)parts.push(same+' on my pick');
+    if(changed)parts.push(changed+' yours');
+    if(open)parts.push(open+' still to answer');
+    sum.textContent=parts.join(' · ');
+  }
+  root.addEventListener('change',refresh);root.addEventListener('input',refresh);refresh();
+
+  btn.addEventListener('click',function(){
+    var bad=null,lines=['Pare answers: '+(data.title||'')];
+    cards.forEach(function(c){
+      var v=chosen(c),n=c.note.value.trim(),line;
+      if(!v){c.err.textContent='Choose an option first.';bad=bad||c;return}
+      if(v==='other'){
+        if(!n){c.err.textContent='Say what you want instead.';bad=bad||c;return}
+        line=c.d.id+' = other · note: '+n;
+      }else{
+        line=c.d.id+' = '+v+' · '+label(c,v);
+        line+=!c.pick?' (no pick given)':v===c.pick.id?' (your pick)':' (changed from: '+c.pick.label+')';
+        if(n)line+=' · note: '+n;
+      }
+      lines.push(line);
+    });
+    if(bad){bad.fs.scrollIntoView({behavior:'smooth',block:'center'});return}
+    var ids=reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id+' ('+r.m.what+')'});
+    if(ids.length)lines.push('Reopen: '+ids.join('; '));
+    var text=lines.join('\n');
+    out.textContent='';
+    if(typeof window.sendPrompt==='function'){
+      window.sendPrompt(text);
+      out.appendChild(h('p',{cls:'p-muted',text:'Sent to the chat.'}));
+      return;
+    }
+    var status=h('p',{cls:'p-muted',text:'Copy this and paste it into the chat.'}),box=h('textarea',{readonly:'readonly','aria-label':'Your answers'});
+    box.value=text;out.appendChild(status);out.appendChild(box);box.focus();box.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){status.textContent='Copied. Paste it into the chat.'},function(){});
+    }
+  });
+})();
+</script>
+<!-- PARE:END -->
+</body>
+</html>

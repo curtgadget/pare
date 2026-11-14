@@ -1,0 +1,16 @@
+{
+  "name": "pare",
+  "displayName": "Pare",
+  "version": "0.1.0",
+  "description": "Design before you build, without the paperwork: see it, decide on one page, plan short, check once with fresh eyes, build in phases.",
+  "author": {
+    "name": "Ian Dunn"
+  },
+  "keywords": [
+    "design-review",
+    "planning",
+    "decisions",
+    "spec-driven-development"
+  ],
+  "license": "Apache-2.0"
+}
