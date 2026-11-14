@@ -3,9 +3,15 @@
 Design before you build, without the paperwork.
 
 Pare is a small set of agent skills that takes a piece of work from idea to a
-build plan while spending as little of your attention, and as few tokens, as
-it can. It is for people who want a recommendation and a picture, not a
-60-page design document and 140 questions.
+checked build plan while spending as little of your attention, and as few
+tokens, as it can. It is for people who want a recommendation and a picture,
+not a 60-page design document and 140 questions.
+
+You answer on one page. Every decision arrives with a recommended answer
+already selected and a reason beside it, so you change only what you disagree
+with.
+
+<img src="docs/images/decision-page.png" width="700" alt="A Pare decision page: two decisions, each with a recommended option already selected and a one-line reason, a list of small choices made for you, and one button to send your answers.">
 
 ## How it works
 
@@ -15,43 +21,83 @@ stage alone, skip one, or replace one.
 | Stage | Command | What you get |
 | --- | --- | --- |
 | Look | `/pare:look` | One picture of how things are today, with the problems marked on it |
-| Decide | `/pare:decide` | One page with every decision, a recommended answer already selected for each. Change what you disagree with and send once. |
-| Plan | `/pare:plan` | A short build plan in phases |
-| Check | `/pare:check` | A few fresh reviewers read the plan against the code, once. Clear-cut fixes are applied. Only real judgment calls come back to you. |
-| Preview | `/pare:preview` | One page showing today and after side by side, the phases, what the reviewers found and anything still yours to decide, which is the one part of the page drawn to stand out. Nothing is built until you say so. |
+| Decide | `/pare:decide` | The decision page above. The small choices are made for you and listed, so you can object. |
+| Plan | `/pare:plan` | A short build plan in phases, with the exact words people will see and how the phases ship |
+| Check | `/pare:check` | Fresh reviewers, who have not seen the conversation, read the plan against the code once. Clear-cut fixes are applied. Only real judgment calls come back to you. |
+| Preview | `/pare:preview` | One page showing what will change, before anything is built |
 | Build | `/pare:build` | One phase per fresh session, verified against its "done when" list |
 
 `/pare:start` sizes the job and runs the stages in order. For small jobs it
 tells you to skip Pare and just build.
 
-It stops for you in two places only: the decision page, and the preview page
-before building starts.
+It stops for you twice: at the decision page, and at the preview page. The
+preview shows today and after side by side, then the phases:
 
-To see both pages without installing anything, open
+<img src="docs/images/preview-what-changes.png" width="700" alt="A Pare preview page: a summary, a button saying one question needs your answer, today and after paired row by row with problems marked and each step tagged changed, moved or removed, and the build listed as three phases.">
+
+It ends with the one part of the page drawn to stand out: anything still yours
+to decide, and the go-ahead.
+
+<img src="docs/images/preview-go-ahead.png" width="700" alt="The end of a Pare preview page: one question left by the reviewers with a recommended answer selected, a one-line recap, a ticked box to save the plan files, and two buttons, Go ahead and build, and Change this first.">
+
+To try both pages without installing anything, open
 [`examples/decisions.html`](examples/decisions.html) and
 [`examples/preview.html`](examples/preview.html) in a browser.
 
-Prefer text to pages? Set `Pare plan view: text` and the plan is summarised in
-the chat with the same go-ahead question.
+## What happened when we used it
 
-## The rules it works by
+Pare's first real run was a four-phase feature in a web and phone app: an
+interactive walkthrough for a complex editor.
 
-All of them are in [`shared/rules.md`](shared/rules.md). The short version:
+- **46 minutes** from `/pare:start` to the go-ahead. About half of that was
+  the person reading the two pages.
+- **Three messages typed.** One was the decision page's answers and one was
+  "go ahead".
+- **One reviewer, four real faults**, one of which would have wiped a user's
+  work. Three more things it could not confirm also turned out to be real.
+- **The plan survived the build.** The builders hit 12 places where it was
+  wrong or incomplete, fixed and recorded each one, and needed the person
+  once.
 
-- Plain words, picture first, short turns.
-- Every question comes with a recommended answer and a reason.
-- Small choices are made for you and listed, so you can object.
-- Decisions are batched on one page, never asked one at a time.
-- Fresh reviewers run once. More passes find more, but do not make the build
-  safer.
-- Everything a later session needs is in the run folder.
+For scale, here is the design stage of that run beside the design stage of a
+similar feature in the same codebase, done earlier with the heavier process
+Pare grew out of (see [Where it comes from](#where-it-comes-from)).
+
+| Design stage | Heavier process | Pare |
+| --- | --- | --- |
+| Working time | 7.3 hours | 0.5 hours |
+| Times stopped to decide | 45 prompts | 2 pages |
+| Reviewer runs | 28 | 1 |
+| Words written to files | 39,000 | 5,900 |
+| Tokens | 16 times as many | 1 |
+
+This is one run of each, on different features, so read it as a direction and
+not a benchmark. The build stages are not compared.
+
+## The rules, and what is behind them
+
+All of them are in [`shared/rules.md`](shared/rules.md). Each one comes from
+something we measured or something that went wrong.
+
+| Rule | Where it comes from |
+| --- | --- |
+| Every question comes with a recommended answer and a reason | Asked one at a time with no recommendation, 134 of 144 prompts were answered with the first option, usually within a minute |
+| Decisions are batched on one page | Every single prompt makes the model re-read the whole conversation |
+| Small choices are made for you and listed | Most of those 144 prompts had one sensible answer |
+| Picture first, plain words, short turns | The person nearly gave up twice on walls of text |
+| Fresh reviewers run once | Re-checking one plan found 12, then 19, then 22 problems. More passes find more; they do not converge. |
+| Reviewers' hunches get followed up | Three of seven fixes in the first run came from things a reviewer could not confirm |
+| Options are checked against the code before they are offered | One option on the first decision page could not be built as described |
+| The words people will see are decided in the plan | Wording took 17 rounds of approval under the old process, and a cheaper model reproduced the plan's wording exactly |
+| The plan says how phases ship | Phases stacked on each other's branches hid a failing check until late |
+| A chat reply that skips the page takes the recommended answers, and says so | The app's own "go ahead" button bypassed the page's question |
 
 ## Install
 
 Claude Code:
 
 ```
-claude plugin marketplace add <path or repository of this folder>
+claude plugin marketplace add curtgadget/pare
 claude plugin install pare@pare
 ```
 
@@ -67,8 +113,54 @@ been tested in each.
 /pare:start rethink the first-run setup; too many people quit on screen three
 ```
 
+1. Pare tells you where it will keep its files and how big it thinks the job
+   is. Say "bigger" or "smaller" if you disagree.
+2. It looks, then shows you the decision page. Change what you disagree with
+   and send.
+3. It plans, has the plan checked, and shows you the preview page. Press "Go
+   ahead and build", or "Change this first" and say what.
+4. It hands you a one-line prompt for each phase, such as
+   `Build phase 1 of docs/pare/first-run/plan.md`. Start each phase in a fresh
+   session.
+
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default,
-holding the picture, the decision page, `brief.md`, `plan.md` and `check.md`.
+holding the record: what was decided and why, what was turned down, the plan,
+and what the check found. To pick a run up again, run `/pare:start` on the
+same work.
+
+Any stage also works alone. `/pare:decide` is useful whenever several
+decisions need your answer at once, and `/pare:check` will read any plan.
+
+## Which model to use where
+
+Planning is a small part of a run's cost and most of its judgment. Building is
+most of the cost and, with a clear plan, the least judgment. In the first run,
+planning was about a tenth of the tokens.
+
+| Stage | Model | Why |
+| --- | --- | --- |
+| Look | Any capable model | It gathers and draws |
+| Decide, Plan | The strongest you have | What to recommend, and being right about the existing code |
+| Check | The strongest you have, for the reviewers | They are the safety net |
+| Build | A cheaper model is fine | Each phase starts fresh from a plan that has been checked |
+
+We tested this once. A mid-tier model built a phase from an existing plan as
+well as the strongest model did. Given the planning, it followed every step of
+the process, but its plan drew about three times as many reviewer findings.
+The reviewers caught them, which is why they stay on the strongest model
+whatever the session runs on. [`docs/harnesses.md`](docs/harnesses.md) has the
+detail.
+
+## When not to use it
+
+- **Small jobs.** If it fits one sitting and involves no choice a user would
+  notice, just build it. `/pare:start` will say so.
+- **Emergencies.** Fix first, design after.
+- **Work judged by looking at it**, such as a video or an illustration. Use
+  Look and Decide to settle the direction, then make a rough version and
+  react to it. A plan and reviewers add little there.
+- **Harnesses without subagents.** The check needs a reviewer that has not
+  seen the conversation. Without one, Pare skips the check and says so.
 
 ## Settings
 
@@ -80,13 +172,15 @@ the run.
 Pare folder: docs/design
 Pare reviewers: code-truth, build-ready, smaller, release-safety
 Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
-Pare reviewer model: sonnet
+Pare reviewer model: opus
 Pare surface: file
 Pare plan view: text
 Pare budgets: reviewers 2; plan words per phase 400
 ```
 
 The full list and the defaults are in [`shared/rules.md`](shared/rules.md).
+Prefer text to pages? `Pare plan view: text` summarises the plan in the chat
+with the same go-ahead question.
 
 ## Making it yours
 
@@ -114,12 +208,12 @@ Pare is meant to be taken apart.
 .codex-plugin/    ChatGPT and Codex manifest (.agents/plugins/ is its catalog)
 plugin.json       the portable manifest
 adapters/         installers for harnesses with no plugin format (OpenCode)
-docs/             how Pare runs in each harness
+docs/             how Pare runs in each harness, and this page's images
 skills/           start, look, decide, plan, check, preview, build
 agents/           the three built-in reviewers
 shared/           house rules, reviewer contract, surfaces
 templates/        the page behind the decision page and the preview page
-scripts/          build_page.py and pack.py (Python standard library only)
+scripts/          build_page.py, pack.py, screenshots.py (Python standard library only)
 examples/         sample data for both pages, and the pages built from it
 ```
 
@@ -128,19 +222,23 @@ examples/         sample data for both pages, and the pages built from it
 ```
 python3 scripts/build_page.py examples/decisions.json examples/decisions.html
 python3 scripts/build_page.py examples/preview.json examples/preview.html
+python3 scripts/screenshots.py
 claude plugin validate .
 ```
 
-An installed copy is a snapshot. After changing files here, raise the version
-in `.claude-plugin/plugin.json` and run `claude plugin update pare@pare`.
+`screenshots.py` remakes the images on this page from the example data, and
+needs Chrome or Chromium. An installed copy of Pare is a snapshot: after
+changing files here, raise the version in the three manifests and run
+`claude plugin update pare@pare`.
 
 ## Where it comes from
 
 Pare grew out of using Google's
 [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)
 (EGM), which builds on Dave Rensin's article "Elephants, Goldfish, and the New
-Golden Age of Software Engineering". Pare contains no text from EGM. It keeps
-these ideas from it:
+Golden Age of Software Engineering". It is the "heavier process" in the
+comparison above. Pare contains no text from EGM. It keeps these ideas from
+it:
 
 - reviewers that start with no memory of the conversation
 - a design settled before code is written
@@ -152,8 +250,8 @@ And it changes these:
 
 - it recommends an answer every time, where EGM forbids ranking options
 - it batches decisions on one visual page, where EGM asks one per turn
-- it runs three reviewers once, where a full EGM review runs about ten across
-  five stages
+- it runs two or three reviewers once, where a full EGM review runs about ten
+  across five stages
 - it writes a short brief and a short plan, with word budgets
 - it shows the finished plan as a picture before anything is built
 - it stops for the person twice, not after every stage
@@ -163,9 +261,17 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.1.0. Not yet proven on a full piece of work. The first real run
-will be measured for time, tokens and prompts, and what goes wrong will be
-fed back in here.
+Version 0.4.1.
+
+- **Proven:** one whole run on real work in Claude Code, four phases, all
+  merged. A cheaper model building from a Pare plan.
+- **Loads and runs one stage:** ChatGPT desktop with Codex, and OpenCode.
+- **Not yet proven:** the changes made after that first run, which are two
+  reviewers on medium jobs, the wording section, the shipping line and saving
+  the plan on go-ahead. Large jobs with all three reviewers. The `smaller`
+  reviewer has never run on real work.
+
+What goes wrong on each real run is fed back in here.
 
 ## Licence
 
