@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pare</title>
+<style>
+html{color-scheme:light dark}
+body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#161615}}
+</style>
+</head>
+<body>
+<!-- PARE:BEGIN -->
+<style>
+.pare{--p-card:var(--surface-2,#fff);--p-soft:var(--surface-1,#f0eee8);--p-ink:var(--text-primary,#1d1c1a);--p-ink2:var(--text-secondary,#5d5b55);--p-line:var(--border,rgba(0,0,0,.14));--p-ctl:var(--border-stronger,rgba(0,0,0,.5));--p-pick:var(--text-accent,#1f5fbf);--p-pickbg:var(--bg-accent,#e8f0fc);--p-warn:var(--text-danger,#b3261e);max-width:720px;margin:0 auto;color:var(--p-ink);font-size:15px;line-height:1.5;caret-color:var(--p-pick);accent-color:var(--p-pick)}
+@media (prefers-color-scheme:dark){.pare{--p-card:var(--surface-2,#232321);--p-soft:var(--surface-1,#2b2b29);--p-ink:var(--text-primary,#f0efec);--p-ink2:var(--text-secondary,#c0beb6);--p-line:var(--border,rgba(255,255,255,.16));--p-ctl:var(--border-stronger,rgba(255,255,255,.5));--p-pick:var(--text-accent,#8db8f5);--p-pickbg:var(--bg-accent,#1c2b44);--p-warn:var(--text-danger,#f28b82)}}
+.pare *{box-sizing:border-box}
+.pare ::selection{background:var(--p-pick);color:var(--p-card)}
+.pare h1{font-size:26px;line-height:1.2;font-weight:500;margin:0 0 10px;text-wrap:balance}
+.pare h2{font-size:15px;font-weight:500;margin:32px 0 8px}
+.pare p{margin:0}
+.pare ul{margin:6px 0 0;padding-left:18px}
+.pare li,.pare .p-ctx,.pare .p-detail,.pare .p-why{max-width:38em}
+.pare .p-lead{font-size:16px;max-width:35em}
+.pare .p-muted,.pare .p-ctx{color:var(--p-ink2);font-size:14px}
+.pare .p-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 16px;border-radius:999px;background:var(--p-pickbg);color:var(--p-pick);font-weight:500;text-decoration:none;border:0;cursor:pointer}
+.pare .p-jump:hover{text-decoration:underline;text-underline-offset:3px}
+.pare .p-jump svg,.pare .p-arrow svg{display:block}
+.pare a:focus-visible,.pare button:focus-visible,.pare summary:focus-visible{outline:2px solid var(--p-pick);outline-offset:2px;border-radius:6px}
+.pare .p-headline{font-size:18px;margin-bottom:10px;max-width:40ch}
+.pare table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.pare th{text-align:left;font-weight:500;font-size:13px;color:var(--p-ink2);padding:0 0 6px}
+.pare td{vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--p-line)}
+.pare td.p-arrow{width:28px;padding-right:0;color:var(--p-ink2)}
+.pare th.p-arrow{width:28px}
+.pare .p-label{font-weight:500}
+.pare .p-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.pare .p-gone{color:var(--p-ink2)}
+.pare .p-gone .p-label{font-weight:400;text-decoration:line-through}
+.pare .p-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--p-soft);color:var(--p-ink);white-space:nowrap}
+.pare .p-gone .p-chip{color:var(--p-ink2)}
+.pare .p-problem{color:var(--p-warn)}
+.pare ol.p-phases{list-style:none;margin:0;padding:0}
+.pare ol.p-phases>li{border-top:1px solid var(--p-line);max-width:none}
+.pare .p-ph{display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;column-gap:10px;align-items:start;padding:11px 0;min-height:44px;color:inherit}
+.pare summary.p-ph::before{display:none}
+.pare summary.p-ph::after{content:"";width:6px;height:6px;margin-top:8px;border-right:1.5px solid var(--p-ink2);border-bottom:1.5px solid var(--p-ink2);transform:rotate(45deg)}
+.pare details[open]>summary.p-ph::after{transform:rotate(-135deg);margin-top:11px}
+.pare .p-phmore{padding:0 24px 12px 38px}
+.pare .p-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--p-soft);color:var(--p-ink);font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.pare details{font-size:14px}
+.pare summary{cursor:pointer;color:var(--p-ink2);min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+.pare summary::-webkit-details-marker{display:none}
+.pare summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 2px}
+.pare details[open]>summary::before{transform:rotate(45deg)}
+.pare details>ul,.pare details>p{margin:0 0 8px}
+.pare fieldset{border:1px solid var(--p-line);border-radius:12px;background:var(--p-card);padding:16px 18px;margin:16px 0 0;min-width:0}
+.pare legend{float:left;width:100%;padding:0;font-size:16px;font-weight:500;display:flex;gap:10px;margin-bottom:6px}
+.pare legend+*{clear:both}
+.pare .p-prev{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--p-soft);font-size:14px}
+.pare .p-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.pare .p-opt{display:block;position:relative;border:1px solid var(--p-ctl);border-radius:10px;padding:12px 12px 12px 38px;cursor:pointer;background:var(--p-card)}
+.pare .p-opt:hover{border-color:var(--p-pick)}
+.pare .p-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pare .p-opt::before{content:"";position:absolute;left:12px;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--p-ctl);background:var(--p-card)}
+.pare .p-opt:has(input:checked){border-color:var(--p-pick);background:var(--p-pickbg);box-shadow:0 0 0 1px var(--p-pick)}
+.pare .p-opt:has(input:checked)::before{border-color:var(--p-pick);background:radial-gradient(circle,var(--p-pick) 0 4px,var(--p-card) 5px)}
+.pare .p-opt:has(input:checked) .p-detail{color:var(--p-ink)}
+.pare .p-opt:has(input:focus-visible){outline:2px solid var(--p-pick);outline-offset:2px}
+.pare .p-badge{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--p-pick);color:var(--p-pick);font-size:12px;font-weight:500;white-space:nowrap}
+.pare .p-detail{font-size:14px;color:var(--p-ink2);margin-top:2px}
+.pare .p-why{font-size:14px;margin-top:6px}
+.pare .p-visual{margin:8px 0 2px;color:var(--p-ink2);max-width:100%;overflow:hidden}
+.pare .p-visual img,.pare .p-visual svg{max-width:100%;height:auto}
+.pare .p-else{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:10px}
+.pare .p-else .p-opt{flex:none;min-height:44px;padding-top:10px;padding-bottom:10px}
+.pare .p-else .p-opt::before{top:13px}
+.pare textarea{flex:1 1 240px;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--p-ctl);border-radius:10px;background:var(--p-card);color:var(--p-ink);font:inherit;font-size:14px;resize:vertical}
+.pare textarea::placeholder{color:var(--p-ink2);opacity:1}
+.pare textarea:focus{outline:2px solid var(--p-pick);outline-offset:1px}
+.pare .p-err{color:var(--p-warn);font-size:14px;margin-top:8px}
+.pare .p-tag{font-size:14px;color:var(--p-ink2);margin-top:10px}
+.pare .p-row{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--p-line);cursor:pointer}
+.pare .p-row input{margin:4px 0 0;width:16px;height:16px;flex:none}
+.pare .p-foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--p-line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pare button{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--p-pick);background:var(--p-pick);color:var(--p-card);cursor:pointer}
+.pare button.p-ghost{background:transparent;color:var(--p-pick)}
+.pare button.p-big{width:100%;min-height:52px;font-size:16px}
+.pare .p-out{width:100%;margin-top:12px}
+.pare .p-out textarea{width:100%;min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.pare .p-act{margin-top:36px;padding:22px 22px 24px;border:2px solid var(--p-pick);border-radius:16px;background:var(--p-card);scroll-margin-top:16px}
+.pare .p-act h2{font-size:20px;line-height:1.25;margin:0 0 4px}
+.pare .p-act fieldset{border:0;padding:0;background:none;margin-top:18px}
+.pare .p-act legend{font-size:17px}
+.pare .p-act hr{border:0;border-top:1px solid var(--p-line);margin:24px 0 20px}
+.pare .p-recap{font-size:16px;margin-bottom:16px}
+.pare .p-act .p-ghost{width:100%;margin-top:10px}
+.pare .p-change{margin-top:14px}
+.pare .p-change label{display:block;font-weight:500;margin-bottom:6px}
+.pare .p-change textarea{display:block;width:100%;min-height:72px;margin-bottom:10px}
+.pare [hidden]{display:none}
+@media (max-width:480px){.pare .p-act{padding:18px 16px 20px}.pare h1{font-size:23px}}
+</style>
+<div class="pare" id="pare"></div>
+<script type="application/json" id="pare-data">{"title": "Reading list app: shorter first-run setup", "summary": "Setup drops from five screens to two, and a new person's first book is saved the moment they pick it. Nobody who quits early loses their work.", "change": "Setup goes from five screens to two.", "today": [{"label": "Welcome"}, {"label": "Pick a book", "note": "Nothing saved yet"}, {"label": "Reading goal", "problem": "Most people quit here"}, {"label": "Feature tour"}, {"label": "Reminder", "note": "Everything saved here", "problem": "Quit earlier and it is all lost"}], "after": [{"label": "Welcome", "change": "removed"}, {"label": "Pick a book", "note": "Saved on the tap", "change": "changed"}, {"label": "Reading goal", "note": "Now in Settings", "change": "moved"}, {"label": "Feature tour", "change": "removed"}, {"label": "Reminder", "note": "Defaults to 8pm", "change": "changed"}], "phases": [{"id": "p1", "name": "Save the first book on the tap", "gets": "Quitting setup early no longer loses the book.", "size": "small", "done": ["Pick a book, force-quit, reopen: the book is there", "Picking a second book replaces the first, with no duplicate"], "relies": "The save call the library screen already uses"}, {"id": "p2", "name": "Cut setup to two screens", "gets": "A new person reaches their reading list in two taps.", "size": "medium", "done": ["A new account sees exactly two screens", "The reading goal can be set from Settings", "People already part-way through setup are not sent back to the start"]}, {"id": "p3", "name": "Count who finishes", "gets": "You can see whether more people now complete setup.", "size": "small", "done": ["One saved query shows finished setups per week, before and after"]}], "check": {"verdict": "Ready after fixes. One thing is yours to decide.", "fixed": ["Phase 1 listed the wrong save call; it now names the one the library screen uses.", "Phase 2 missed the test that walks all five screens; it is now in the file list."], "notDoing": [{"what": "Bringing the feature tour back as an optional link.", "why": "Nobody asked for it, and it can be added later without touching this work."}], "calls": [{"id": "c1", "question": "People who are part-way through the old five-screen setup when this ships: what happens to them?", "context": "A reviewer found that the plan did not say. It affects a small number of people, once.", "options": [{"id": "a", "label": "Finish them on the new flow", "detail": "They land on the reminder screen next. A little extra work in phase 2.", "recommended": true, "why": "Nobody is sent backwards, and it is the behaviour you would expect as a user."}, {"id": "b", "label": "Let them finish the old flow", "detail": "The old screens stay in the app for one more release."}]}]}, "risks": ["The 8pm default is a guess from current choices; phase 3 will show whether it holds."]}</script>
+<script>
+(function(){
+  var root=document.getElementById('pare'),data;
+  try{data=JSON.parse(document.getElementById('pare-data').textContent)}catch(e){data=null}
+  function h(tag,props){
+    var el=document.createElement(tag),i,k;
+    if(props)for(k in props){if(k==='html')el.innerHTML=props[k];else if(k==='text')el.textContent=props[k];else if(k==='cls')el.className=props[k];else el.setAttribute(k,props[k])}
+    for(i=2;i<arguments.length;i++)if(arguments[i])el.appendChild(arguments[i]);
+    return el;
+  }
+  function list(items,fn){var ul=h('ul');items.forEach(function(x){ul.appendChild(h('li',{text:fn?fn(x):x}))});return ul}
+  function count(n,one,many){return n+' '+(n===1?one:many)}
+  function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
+  var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
+  if(!data||(!data.decisions&&!data.phases)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
+  var isPlan=!!data.phases;
+  var decisions=data.decisions||(data.check&&data.check.calls)||[];
+  if(document.title==='Pare'&&data.title)document.title=data.title;
+  root.appendChild(h('h1',{text:data.title||'Pare'}));
+  var lead=data.intro||data.summary;
+  if(lead)root.appendChild(h('p',{cls:isPlan?'p-lead':'p-muted',text:lead}));
+  var act=null;
+
+  if(isPlan){
+    act=h('section',{cls:'p-act',id:'pare-act'});
+    if(decisions.length){
+      var jump=h('button',{type:'button',cls:'p-jump'},h('span',{text:count(decisions.length,'question needs','questions need')+' your answer'}),h('span',{html:icon(DOWN)}));
+      jump.addEventListener('click',function(){
+        act.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        var first=act.querySelector('input[type=radio]:checked')||act.querySelector('input[type=radio]');
+        if(first)first.focus({preventScroll:true});
+      });
+      root.appendChild(jump);
+    }
+
+    var TAG={new:'New',changed:'Changed',moved:'Moved',removed:'Removed'};
+    var today=data.today||[],after=data.after||[],rows=Math.max(today.length,after.length);
+    if(rows){
+      root.appendChild(h('h2',{text:'What changes'}));
+      if(data.change)root.appendChild(h('p',{cls:'p-headline',text:data.change}));
+      var both=today.length&&after.length,head=h('tr');
+      if(today.length)head.appendChild(h('th',{scope:'col',text:'Today'}));
+      if(both)head.appendChild(h('th',{cls:'p-arrow'}));
+      if(after.length)head.appendChild(h('th',{scope:'col',text:'After this build'}));
+      var body=h('tbody');
+      function cell(s){
+        var td=h('td',{cls:s&&(s.change==='removed'||s.change==='moved')?'p-gone':''});
+        if(!s)return td;
+        td.appendChild(h('div',{cls:'p-name'},h('span',{cls:'p-label',text:s.label}),TAG[s.change]?h('span',{cls:'p-chip',text:TAG[s.change]}):null));
+        if(s.visual)td.appendChild(h('div',{cls:'p-visual',html:s.visual}));
+        if(s.note)td.appendChild(h('p',{cls:'p-detail',text:s.note}));
+        if(s.problem)td.appendChild(h('p',{cls:'p-problem',text:'Problem: '+s.problem}));
+        return td;
+      }
+      for(var i=0;i<rows;i++){
+        var tr=h('tr');
+        if(today.length)tr.appendChild(cell(today[i]));
+        if(both)tr.appendChild(h('td',{cls:'p-arrow',html:icon(RIGHT)}));
+        if(after.length)tr.appendChild(cell(after[i]));
+        body.appendChild(tr);
+      }
+      root.appendChild(h('table',null,h('thead',null,head),body));
+    }
+
+    var SIZE={small:'Small',medium:'Medium',large:'Large'};
+    root.appendChild(h('h2',{text:'The build, in '+count(data.phases.length,'phase','phases')}));
+    var ol=h('ol',{cls:'p-phases'});
+    data.phases.forEach(function(p,n){
+      var more=(p.done&&p.done.length)||p.relies;
+      var main=h('span',null,h('span',{cls:'p-label',text:p.name}));
+      if(p.visual)main.appendChild(h('div',{cls:'p-visual',html:p.visual}));
+      if(p.gets)main.appendChild(h('p',{cls:'p-detail',text:p.gets}));
+      var row=h(more?'summary':'div',{cls:'p-ph'},h('span',{cls:'p-num',text:String(n+1)}),main,SIZE[p.size]?h('span',{cls:'p-chip',text:SIZE[p.size]}):h('span'));
+      var li=h('li');
+      if(more){
+        var box=h('div',{cls:'p-phmore'});
+        if(p.done&&p.done.length){box.appendChild(h('p',{cls:'p-detail',text:'Done when'}));box.appendChild(list(p.done))}
+        if(p.relies)box.appendChild(h('p',{cls:'p-detail',text:'Relies on: '+p.relies}));
+        li.appendChild(h('details',null,row,box));
+      }else li.appendChild(row);
+      ol.appendChild(li);
+    });
+    root.appendChild(ol);
+
+    root.appendChild(h('h2',{text:'What the independent check found'}));
+    var c=data.check;
+    if(!c){root.appendChild(h('p',{cls:'p-muted',text:'Nobody outside this conversation has read the plan yet.'}))}
+    else{
+      if(c.verdict)root.appendChild(h('p',{text:c.verdict}));
+      var fixed=c.fixed||[],skip=c.notDoing||[];
+      if(fixed.length)root.appendChild(h('details',null,h('summary',{text:count(fixed.length,'thing','things')+' fixed in the plan'}),list(fixed)));
+      if(skip.length)root.appendChild(h('details',null,h('summary',{text:count(skip.length,'thing','things')+' not being done, and why'}),list(skip,function(x){return x.what+(x.why?' '+x.why:'')})));
+    }
+    if(data.risks&&data.risks.length){root.appendChild(h('h2',{text:'Risks we are accepting'}));root.appendChild(list(data.risks))}
+
+    if(decisions.length){
+      act.appendChild(h('h2',{text:'Your call'}));
+      act.appendChild(h('p',{cls:'p-muted',text:decisions.length===1?'One thing is left for you to decide. My pick is selected.':'These are left for you to decide. My picks are selected.'}));
+    }
+  }
+
+  var cards=[],home=act||root;
+  decisions.forEach(function(d,n){
+    var pick=null;(d.options||[]).forEach(function(o){if(o.recommended)pick=o});
+    var fs=h('fieldset',{id:'pare-'+d.id});
+    fs.appendChild(h('legend',null,decisions.length>1?h('span',{cls:'p-num',text:String(n+1)}):null,h('span',{text:d.question})));
+    if(d.context)fs.appendChild(h('p',{cls:'p-ctx',text:d.context}));
+    if(d.previously)fs.appendChild(h('p',{cls:'p-prev',text:'Decided before: '+d.previously}));
+    if(d.visual)fs.appendChild(h('div',{cls:'p-visual',html:d.visual}));
+    var opts=h('div',{cls:'p-opts'});
+    (d.options||[]).forEach(function(o){
+      var input=h('input',{type:'radio',name:'pare-'+d.id,value:o.id});
+      if(o.recommended)input.checked=true;
+      var lab=h('label',{cls:'p-opt'},input,h('span',{cls:'p-name'},h('span',{cls:'p-label',text:o.label}),o.recommended?h('span',{cls:'p-badge',text:'My pick'}):null));
+      if(o.visual)lab.appendChild(h('div',{cls:'p-visual',html:o.visual}));
+      if(o.detail)lab.appendChild(h('p',{cls:'p-detail',text:o.detail}));
+      if(o.recommended&&o.why)lab.appendChild(h('p',{cls:'p-why',text:'Why: '+o.why}));
+      opts.appendChild(lab);
+    });
+    fs.appendChild(opts);
+    var note=h('textarea',{rows:'1','aria-label':'Something else, or a note for: '+d.question,placeholder:'Say what instead, or add a note'});
+    var other=h('input',{type:'radio',name:'pare-'+d.id,value:'other'});
+    fs.appendChild(h('div',{cls:'p-else'},h('label',{cls:'p-opt'},other,h('span',{cls:'p-label',text:'Something else'})),note));
+    var tag=h('p',{cls:'p-tag'}),err=h('p',{cls:'p-err',role:'alert'});
+    fs.appendChild(tag);fs.appendChild(err);
+    home.appendChild(fs);
+    cards.push({d:d,pick:pick,fs:fs,note:note,tag:tag,err:err});
+  });
+
+  var reopen=[];
+  if(data.decided&&data.decided.length){
+    root.appendChild(h('h2',{text:'Decided for you'}));
+    var hint=h('p',{cls:'p-muted',text:'Small choices I made so you would not have to. Tick any you want brought back to you.'});
+    hint.style.marginBottom='10px';root.appendChild(hint);
+    data.decided.forEach(function(m){
+      var box=h('input',{type:'checkbox',value:m.id});
+      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null);
+      root.appendChild(h('label',{cls:'p-row'},box,body));
+      reopen.push({m:m,box:box});
+    });
+  }
+
+  var sum=h('p',{'aria-live':'polite'}),out=h('div',{cls:'p-out'}),changeNote=null,changeErr=null;
+  if(isPlan){
+    if(decisions.length)act.appendChild(h('hr'));
+    act.appendChild(h('h2',{text:'Ready to build?'}));
+    sum.className='p-recap';act.appendChild(sum);
+    var go=h('button',{type:'button',cls:'p-big',text:'Go ahead and build'});
+    var change=h('button',{type:'button',cls:'p-ghost',text:'Change this first','aria-expanded':'false','aria-controls':'pare-change'});
+    changeNote=h('textarea',{id:'pare-change-note',rows:'3',placeholder:'For example: phase 3 can wait until after launch'});
+    changeErr=h('p',{cls:'p-err',role:'alert'});
+    var send=h('button',{type:'button',text:'Send this change'});
+    var panel=h('div',{cls:'p-change',id:'pare-change',hidden:'hidden'},h('label',{for:'pare-change-note',text:'What should change before building?'}),changeNote,send,changeErr);
+    go.addEventListener('click',function(){submit('go ahead')});
+    change.addEventListener('click',function(){
+      var open=panel.hasAttribute('hidden');
+      if(open)panel.removeAttribute('hidden');else panel.setAttribute('hidden','hidden');
+      change.setAttribute('aria-expanded',String(open));
+      if(open)changeNote.focus();
+    });
+    send.addEventListener('click',function(){submit('change first')});
+    act.appendChild(go);act.appendChild(change);act.appendChild(panel);act.appendChild(out);
+    root.appendChild(act);
+  }else{
+    sum.className='p-muted';
+    var one=h('button',{type:'button',text:'Send my answers'});
+    one.addEventListener('click',function(){submit(null)});
+    root.appendChild(h('div',{cls:'p-foot'},sum,one,out));
+  }
+
+  function chosen(c){var el=c.fs.querySelector('input[type=radio]:checked');return el?el.value:null}
+  function label(c,id){var r='';c.d.options.forEach(function(o){if(o.id===id)r=o.label});return r}
+  function refresh(){
+    var same=0,changed=0,open=0,picks=[];
+    cards.forEach(function(c){
+      var v=chosen(c);c.err.textContent='';
+      if(!v){open++;c.tag.textContent=c.pick?'':'No pick from me on this one. It is yours to call.'}
+      else if(c.pick&&v===c.pick.id){same++;c.tag.textContent=''}
+      else{changed++;c.tag.textContent=c.pick?'You changed this from my pick ('+c.pick.label+').':''}
+      if(v)picks.push(v==='other'?'something else, as in your note':label(c,v));
+    });
+    if(changeErr)changeErr.textContent='';
+    var text;
+    if(isPlan){
+      text=count(data.phases.length,'phase','phases')+'.';
+      if(picks.length)text+=' '+(picks.length===1?'Your call: ':'Your calls: ')+picks.join('; ')+'.';
+      if(open)text+=' '+count(open,'question still needs','questions still need')+' your answer.';
+    }else{
+      var parts=[];
+      if(same)parts.push(same+' as I suggested');
+      if(changed)parts.push(changed+' decided by you');
+      if(open)parts.push(open+' still to answer');
+      text=count(cards.length,'decision','decisions')+(parts.length?': '+parts.join(', '):'')+'.';
+    }
+    sum.textContent=text;
+  }
+  root.addEventListener('change',refresh);root.addEventListener('input',refresh);refresh();
+
+  function submit(answer){
+    var bad=null,focus=null,lines=[(isPlan?'Pare plan: ':'Pare answers: ')+(data.title||'')];
+    var note=answer==='change first'?changeNote.value.trim():'';
+    if(answer)lines.push('Answer: '+answer);
+    cards.forEach(function(c){
+      var v=chosen(c),n=c.note.value.trim(),line;
+      if(!v){c.err.textContent='Choose an option first.';if(!bad){bad=c.fs;focus=c.fs.querySelector('input[type=radio]')}return}
+      if(v==='other'){
+        if(!n){c.err.textContent='Say what you want instead.';if(!bad){bad=c.fs;focus=c.note}return}
+        line=c.d.id+' = other · note: '+n;
+      }else{
+        line=c.d.id+' = '+v+' · '+label(c,v);
+        line+=!c.pick?' (no pick given)':v===c.pick.id?' (your pick)':' (changed from: '+c.pick.label+')';
+        if(n)line+=' · note: '+n;
+      }
+      lines.push(line);
+    });
+    if(answer==='change first'&&!note){changeErr.textContent='Say what you want changed.';if(!bad){bad=changeNote;focus=changeNote}}
+    if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});if(focus)focus.focus({preventScroll:true});return}
+    var ids=reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id+' ('+r.m.what+')'});
+    if(ids.length)lines.push('Reopen: '+ids.join('; '));
+    if(note)lines.push('Note: '+note);
+    var text=lines.join('\n');
+    out.textContent='';
+    var host=window.openai&&typeof window.openai.sendFollowUpMessage==='function'?window.openai:null;
+    if(typeof window.sendPrompt==='function'||host){
+      if(host)host.sendFollowUpMessage({prompt:text});else window.sendPrompt(text);
+      out.appendChild(h('p',{cls:'p-muted',text:'Sent to the chat.'}));
+      return;
+    }
+    var status=h('p',{cls:'p-muted',text:'Copy this and paste it into the chat.'}),box=h('textarea',{readonly:'readonly','aria-label':'Your answers'});
+    box.value=text;out.appendChild(status);out.appendChild(box);box.focus();box.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){status.textContent='Copied. Paste it into the chat.'},function(){});
+    }
+  }
+})();
+</script>
+<!-- PARE:END -->
+</body>
+</html>

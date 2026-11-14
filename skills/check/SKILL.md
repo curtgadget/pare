@@ -1,6 +1,6 @@
 ---
 name: check
-description: Pare stage 4 of 5. Has a few fresh reviewers, who have not seen the conversation, read the plan against the code once. Then fixes what is clear-cut and brings only real judgment calls back to the user. Use inside a Pare run, or alone to sanity-check an existing plan or design document before building.
+description: Pare stage 4 of 6. Has a few fresh reviewers, who have not seen the conversation, read the plan against the code once. Then fixes what is clear-cut and brings only real judgment calls back to the user. Use inside a Pare run, or alone to sanity-check an existing plan or design document before building.
 ---
 
 # Check: fresh eyes, once
@@ -61,13 +61,13 @@ returns more findings without making the build any safer.
 6. Write `check.md`: the three piles, one line per item, with which reviewer
    raised it. Keep the reviewers' raw reports out of chat.
 
-7. Tell the person, in this order: the verdict in one sentence, the count in
-   each pile, then the "your call" items. One or two go in chat with your
-   pick. More than two go on a second decision page (the decide stage).
-
-8. Re-check only when a blocker was fixed by changing how a phase works. Send
+7. Re-check only when a blocker was fixed by changing how a phase works. Send
    only the reviewer who raised it, only that phase, once. Never run the full
    set again. Whatever is still open after that is written into `plan.md`
    under "Risks we accepted".
 
-9. Tell the person the plan is ready, give the phase 1 start prompt, and stop.
+8. Inside a Pare run, go on to Preview. It shows the person the verdict, the
+   three piles and the "your call" items on one page, so do not report them in
+   chat first. If you are running alone, tell the person the verdict in one
+   sentence, the count in each pile, and the "your call" items with your pick,
+   then stop.

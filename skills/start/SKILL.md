@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start a Pare run, a short design-before-build process. See the thing, decide on one page, plan short, check once with fresh eyes, build in phases. Use when the user wants to design, plan, brainstorm, evaluate or rethink a feature or flow that is bigger than one sitting, or asks for Pare by name. Not for bug fixes or small changes.
+description: Start a Pare run, a short design-before-build process. See the thing, decide on one page, plan short, check once with fresh eyes, preview the result, build in phases. Use when the user wants to design, plan, brainstorm, evaluate or rethink a feature or flow that is bigger than one sitting, or asks for Pare by name. Not for bug fixes or small changes.
 ---
 
 # Pare: start a run
@@ -10,7 +10,7 @@ folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
 Pare takes a piece of work from idea to a build plan while spending as little
-of the person's attention as possible. It has five stages. Each is its own
+of the person's attention as possible. It has six stages. Each is its own
 skill, so any one can be used alone, skipped or replaced.
 
 | Stage | Skill | Leaves behind |
@@ -19,6 +19,7 @@ skill, so any one can be used alone, skipped or replaced.
 | Decide | `pare:decide` | One answered decision page, and `brief.md` |
 | Plan | `pare:plan` | `plan.md`, in phases |
 | Check | `pare:check` | `check.md`, with clear-cut fixes already applied |
+| Preview | `pare:preview` | One page showing what will change, and the go-ahead |
 | Build | `pare:build` | Working code, one phase per fresh session |
 
 ## Steps
@@ -36,10 +37,11 @@ skill, so any one can be used alone, skipped or replaced.
    - **Small**: fits one sitting, touches a few files, involves no choice a
      user of the product would notice. Do not run Pare. Say so and do the
      work, using plan mode if the harness has it.
-   - **Medium**: a feature with real choices on familiar ground. Run Look,
-     Decide, Plan and Build. In Check, use one reviewer.
+   - **Medium**: a feature with real choices on familiar ground. Run all six
+     stages, with one reviewer in Check.
    - **Large**: several phases, or it touches stored data, money, sign-in, a
-     release, or anything the project marks as risky. Run all five stages.
+     release, or anything the project marks as risky. Run all six stages,
+     with every reviewer in Check.
 
 4. If something essential is unknown, ask up to three questions in one
    message, each with your best guess, so the person can answer "yes to all".
@@ -56,12 +58,14 @@ skill, so any one can be used alone, skipped or replaced.
 
 ## Where the run stops for the person
 
-Three places, and no others:
+Two places, and no others:
 
 - the decision page in Decide
-- "your call" items after Check
-- before Build, because building starts in a fresh session. Hand over the
-  phase 1 start prompt from `plan.md` and end the run there.
+- the preview page in Preview, which also carries any "your call" items from
+  the check
+
+After the go-ahead, hand over the phase 1 start prompt from `plan.md` and end
+the run there. Building starts in a fresh session.
 
 ## Picking up a run
 

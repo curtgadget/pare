@@ -1,4 +1,4 @@
-# Surfaces: where pictures and decision pages are shown
+# Surfaces: where pictures and pages are shown
 
 Harnesses differ in what they can show. Use the first of these that yours
 offers, unless the project's `Pare surface` setting names one.
@@ -33,11 +33,13 @@ such as "all yours except 3b and 7c".
 ## Building the page
 
 ```
-python3 <plugin>/scripts/build_page.py <run>/decisions.json <run>/decisions.html
-python3 <plugin>/scripts/build_page.py <run>/decisions.json <run>/decisions.fragment.html --fragment
+python3 <Pare root>/scripts/build_page.py <run>/decisions.json <run>/decisions.html
+python3 <Pare root>/scripts/build_page.py <run>/decisions.json <run>/decisions.fragment.html --fragment
 ```
 
-The script checks the data and fills `templates/decision-page.html`. Always
+The preview page is built the same way from `preview.json`. One template,
+`templates/page.html`, serves both; the script tells them apart by what is in
+the data, checks it, and fills the template. Always
 write the full page to the run folder as well, whichever surface you use, so
 the record outlives the session. If Python is not available, copy the template
 and replace the `/*PARE_DATA*/` marker with the JSON by hand.
@@ -58,6 +60,16 @@ d1 = a · <option label> (your pick)
 d2 = b · <option label> (changed from: <label of your pick>)
 d3 = other · note: <what they typed>
 Reopen: <decided-for-you id>, <id>
+```
+
+The preview page returns the same lines under a different heading, with the
+person's answer first:
+
+```
+Pare plan: <title>
+Answer: go ahead | change first
+c1 = a · <option label> (your pick)
+Note: <what they typed>
 ```
 
 A note on any line is the person talking to you: read it before acting.

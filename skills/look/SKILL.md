@@ -1,6 +1,6 @@
 ---
 name: look
-description: Pare stage 1 of 5. Looks at how the thing works today (screens, flow, code, numbers) and shows it as one picture with the problems marked on it. Use inside a Pare run, or alone when the user wants to see or map how something currently works before changing it.
+description: Pare stage 1 of 6. Looks at how the thing works today (screens, flow, code, numbers) and shows it as one picture with the problems marked on it. Use inside a Pare run, or alone when the user wants to see or map how something currently works before changing it.
 ---
 
 # Look: see it before discussing it

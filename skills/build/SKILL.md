@@ -1,6 +1,6 @@
 ---
 name: build
-description: Pare stage 5 of 5. Builds one phase of a Pare plan.md in a fresh session, verifies it against that phase's "done when" list, and reports briefly. Use when the user says "build phase N of <path>/plan.md" or asks to build from a Pare plan.
+description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh session, verifies it against that phase's "done when" list, and reports briefly. Use when the user says "build phase N of <path>/plan.md" or asks to build from a Pare plan.
 ---
 
 # Build: one phase, one fresh session

@@ -1,6 +1,6 @@
 ---
 name: decide
-description: Pare stage 2 of 5. Turns the open questions into one interactive decision page with a recommended answer already selected for each, collects all the answers in one go, and records them in brief.md. Use inside a Pare run, or alone whenever several decisions need the user's answer at once.
+description: Pare stage 2 of 6. Turns the open questions into one interactive decision page with a recommended answer already selected for each, collects all the answers in one go, and records them in brief.md. Use inside a Pare run, or alone whenever several decisions need the user's answer at once.
 ---
 
 # Decide: one page, your picks marked

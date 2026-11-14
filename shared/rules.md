@@ -39,10 +39,9 @@ out of problems. Each rule protects their attention or their budget.
     more findings, not more safety.
 11. **Read narrowly.** Work from a reading list, and hand reviewers the same
     list. Do not survey the repository.
-12. **Do not stop for a yes.** Pare stops for the person in three places only:
-    the decision page, "your call" items after the check, and before building
-    starts. A "shall I continue?" that is always answered yes only adds
-    waiting.
+12. **Do not stop for a yes.** Pare stops for the person in two places only:
+    the decision page, and the preview page before building starts. A "shall
+    I continue?" that is always answered yes only adds waiting.
 
 ## The record
 
@@ -66,6 +65,7 @@ over one, say so and why in one line.
 | Reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each 60 words or fewer |
 | Re-check | one, blockers only, the changed phase only |
+| Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each |
 | A chat message | about 150 words |
 
 ## Settings
@@ -81,6 +81,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
 | `Pare reviewer model` | Model for reviewers | same as the session |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
+| `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare budgets` | Overrides, for example `reviewers 2; plan words per phase 400` | table above |
 
 ## The run folder
@@ -96,3 +97,4 @@ work gets its own folder, so nothing is overwritten.
 | `brief.md` | decide | What and why, decisions, what was turned down |
 | `plan.md` | plan | The build plan, in phases |
 | `check.md` | check | What the reviewers found and what was done about it |
+| `preview.json`, `preview.html` | preview | The page shown before building, and its data |

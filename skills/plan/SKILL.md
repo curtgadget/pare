@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Pare stage 3 of 5. Writes a short build plan in phases from brief.md, saying what each phase changes, which files it touches, what it relies on in the existing code, and how to tell it is done. Use inside a Pare run, or alone when the user has a settled design and wants a phased build plan.
+description: Pare stage 3 of 6. Writes a short build plan in phases from brief.md, saying what each phase changes, which files it touches, what it relies on in the existing code, and how to tell it is done. Use inside a Pare run, or alone when the user has a settled design and wants a phased build plan.
 ---
 
 # Plan: short enough to read, exact enough to build from
@@ -56,7 +56,7 @@ between the two: every decision made, and no prose that repeats the brief.
    phase, and nothing under "Turned down" or "Not doing" should have crept
    back in. Fix quietly. Raise only a real conflict.
 
-7. Show the "Phases at a glance" table in chat, as a small picture if you can,
-   and go on to Check. Do not ask for approval section by section. The person
-   approved the decisions, and the check is about to test the plan harder than
-   a skim would.
+7. Go on to Check without presenting the plan. The check may change it, and
+   the Preview stage shows the person the result once it has settled. If you
+   are running alone, outside a Pare run, show the "Phases at a glance" table
+   and stop.

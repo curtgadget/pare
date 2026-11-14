@@ -9,7 +9,7 @@ it can. It is for people who want a recommendation and a picture, not a
 
 ## How it works
 
-Five stages. Each is its own skill, so you can run the whole thing, run one
+Six stages. Each is its own skill, so you can run the whole thing, run one
 stage alone, skip one, or replace one.
 
 | Stage | Command | What you get |
@@ -18,16 +18,21 @@ stage alone, skip one, or replace one.
 | Decide | `/pare:decide` | One page with every decision, a recommended answer already selected for each. Change what you disagree with and send once. |
 | Plan | `/pare:plan` | A short build plan in phases |
 | Check | `/pare:check` | A few fresh reviewers read the plan against the code, once. Clear-cut fixes are applied. Only real judgment calls come back to you. |
+| Preview | `/pare:preview` | One page showing today and after side by side, the phases, what the reviewers found and anything still yours to decide, which is the one part of the page drawn to stand out. Nothing is built until you say so. |
 | Build | `/pare:build` | One phase per fresh session, verified against its "done when" list |
 
 `/pare:start` sizes the job and runs the stages in order. For small jobs it
 tells you to skip Pare and just build.
 
-It stops for you in three places only: the decision page, any judgment calls
-after the check, and before building starts.
+It stops for you in two places only: the decision page, and the preview page
+before building starts.
 
-To see the decision page without installing anything, open
-[`examples/decisions.html`](examples/decisions.html) in a browser.
+To see both pages without installing anything, open
+[`examples/decisions.html`](examples/decisions.html) and
+[`examples/preview.html`](examples/preview.html) in a browser.
+
+Prefer text to pages? Set `Pare plan view: text` and the plan is summarised in
+the chat with the same go-ahead question.
 
 ## The rules it works by
 
@@ -77,6 +82,7 @@ Pare reviewers: code-truth, build-ready, smaller, release-safety
 Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
 Pare reviewer model: sonnet
 Pare surface: file
+Pare plan view: text
 Pare budgets: reviewers 2; plan words per phase 400
 ```
 
@@ -93,10 +99,10 @@ Pare is meant to be taken apart.
 - **Replace a stage.** Each stage reads and writes plain files in the run
   folder (listed in `shared/rules.md`). Any skill that leaves the same files
   behind can stand in for it.
-- **Change the decision page.** The page is one self-contained file,
-  [`templates/decision-page.html`](templates/decision-page.html), filled from
-  a small JSON file by [`scripts/build_page.py`](scripts/build_page.py). Pass
-  `--template` to use your own.
+- **Change the pages.** The decision page and the preview page are one
+  self-contained file, [`templates/page.html`](templates/page.html), filled
+  from a small JSON file by [`scripts/build_page.py`](scripts/build_page.py).
+  Pass `--template` to use your own.
 - **Run somewhere else.** What differs between harnesses (how a page is shown,
   how answers come back) is kept in
   [`shared/surfaces.md`](shared/surfaces.md).
@@ -109,18 +115,19 @@ Pare is meant to be taken apart.
 plugin.json       the portable manifest
 adapters/         installers for harnesses with no plugin format (OpenCode)
 docs/             how Pare runs in each harness
-skills/           start, look, decide, plan, check, build
+skills/           start, look, decide, plan, check, preview, build
 agents/           the three built-in reviewers
 shared/           house rules, reviewer contract, surfaces
-templates/        the decision page
+templates/        the page behind the decision page and the preview page
 scripts/          build_page.py and pack.py (Python standard library only)
-examples/         a sample decisions file and the page built from it
+examples/         sample data for both pages, and the pages built from it
 ```
 
 ## Working on Pare
 
 ```
 python3 scripts/build_page.py examples/decisions.json examples/decisions.html
+python3 scripts/build_page.py examples/preview.json examples/preview.html
 claude plugin validate .
 ```
 
@@ -148,7 +155,8 @@ And it changes these:
 - it runs three reviewers once, where a full EGM review runs about ten across
   five stages
 - it writes a short brief and a short plan, with word budgets
-- it stops for the person three times, not after every stage
+- it shows the finished plan as a picture before anything is built
+- it stops for the person twice, not after every stage
 
 EGM is the better fit for a team that reviews design documents together. Pare
 is for one or two people who need to get to a good plan quickly.
