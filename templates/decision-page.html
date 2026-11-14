@@ -156,8 +156,9 @@ body{margin:0;padding:28px 16px 72px;background:#faf9f7;font-family:system-ui,-a
     if(ids.length)lines.push('Reopen: '+ids.join('; '));
     var text=lines.join('\n');
     out.textContent='';
-    if(typeof window.sendPrompt==='function'){
-      window.sendPrompt(text);
+    var host=window.openai&&typeof window.openai.sendFollowUpMessage==='function'?window.openai:null;
+    if(typeof window.sendPrompt==='function'||host){
+      if(host)host.sendFollowUpMessage({prompt:text});else window.sendPrompt(text);
       out.appendChild(h('p',{cls:'p-muted',text:'Sent to the chat.'}));
       return;
     }

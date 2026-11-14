@@ -7,7 +7,9 @@ offers, unless the project's `Pare surface` setting names one.
 
 The harness can render HTML inside the conversation and gives the page a
 function that sends text back to the chat. In the Claude desktop app this is
-the visualize widget tool and its `sendPrompt` function.
+the visualize widget tool and its `sendPrompt` function. In the ChatGPT
+desktop app it is the bundled visualize skill and
+`window.openai.sendFollowUpMessage`. The page tries both.
 
 This is the best surface: the person answers on the page and one click returns
 everything.

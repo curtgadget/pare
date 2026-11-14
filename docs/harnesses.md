@@ -1,0 +1,104 @@
+# Pare in each harness
+
+Pare is one set of skills and reviewers. Nothing is forked per harness. What
+differs is how it is installed, what the commands are called, how reviewers
+are started, and where the decision page is shown.
+
+## At a glance
+
+| | Claude Code | ChatGPT desktop and Codex | OpenCode |
+| --- | --- | --- | --- |
+| Install | plugin marketplace | plugin marketplace, or an uploaded archive | `adapters/opencode/install.py` |
+| Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` |
+| Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... |
+| Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... |
+| Decision page | inside the chat; Send returns the answers | a file opened in the browser, answers pasted back. Inside the chat may work through ChatGPT's own visualize skill. | a file opened in the browser, answers pasted back |
+| Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer |
+
+## What has been tested
+
+"Loads" means the harness accepted the package and listed what it should.
+"Runs" means a whole run, from start to a checked plan, with a person.
+
+| | Loads | Reviewers | Decision page | Runs |
+| --- | --- | --- | --- | --- |
+| Claude Code 2.1 | yes | named reviewers listed; not yet run | built, shown inside the chat, answers sent back | not yet |
+| Codex CLI 0.166 (bundled with ChatGPT desktop) | yes, skills listed as `pare:<stage>` | a subagent tool with `fork_turns: "none"` is present; not yet run | the decide stage ran unattended up to the built page and chose the inside-the-chat surface; Send not yet pressed in the app | not yet |
+| OpenCode 1.19 (loading also checked on 1.2) | yes, six skills listed as `pare-<stage>` | three read-only subagents listed; the `task` tool starts them with no conversation; not yet run | the decide stage ran unattended up to the built page, chose the file surface and opened it with `open`; answers not yet pasted back | not yet |
+
+Last checked 2026-11-13. The Codex and OpenCode tests were one unattended run
+of the decide stage each, on OpenAI models, in a throwaway project.
+
+Update this table when a run is done. A harness counts as supported only
+after a whole run.
+
+## Claude Code
+
+```
+claude plugin marketplace add <path or repository>
+claude plugin install pare@pare
+```
+
+Start a new session. Commands are `/pare:start`, `/pare:look` and so on.
+
+## ChatGPT desktop and Codex
+
+From a folder or repository, with the Codex command line:
+
+```
+codex plugin marketplace add <path or repository>
+codex plugin add pare@pare
+```
+
+The ChatGPT desktop app carries its own copy of that command, at
+`ChatGPT.app/Contents/Resources/codex-cli/bin/codex` on macOS.
+
+Or upload an archive in ChatGPT under Plugins, Add, Upload plugin archive:
+
+```
+python3 scripts/pack.py --target openai --output /tmp/pare-pack
+```
+
+Use a thread that runs locally. Pare reads project files and runs a small
+Python script, so cloud-only sessions cannot run it.
+
+Notes for the agent running Pare here:
+
+- `${CLAUDE_PLUGIN_ROOT}` is not filled in. Each skill says how to find the
+  Pare root without it: two folders above the skill's own folder.
+- There are no named Pare reviewers. Start a general-purpose subagent with no
+  conversation history (`fork_context: false`, or `fork_turns: "none"`) and
+  have it read `agents/<name>.md` first. If no such tool is available in the
+  session, skip the check and say so.
+- The decision page tries `window.openai.sendFollowUpMessage` when it is shown
+  inside the chat. Otherwise use the file surface.
+
+## OpenCode
+
+OpenCode has no plugin bundles, so an installer places the pieces:
+
+```
+python3 adapters/opencode/install.py            # into ~/.config/opencode
+python3 adapters/opencode/install.py --force    # replace an earlier install
+python3 adapters/opencode/install.py --uninstall
+```
+
+It writes one skill per stage to `<config>/skills/pare-<stage>/`, a copy of
+Pare's shared files to `<config>/skills/pare-start/pare/`, and the reviewers
+to `<config>/agents/pare-<name>.md` as subagents that cannot edit, run
+commands or fetch from the web. It changes nothing else, including your
+permission settings. The shared files sit inside a skill folder because
+OpenCode reads skill folders without asking and asks, or refuses when nobody
+is there to answer, for any other folder outside the project. Set `OPENCODE_CONFIG_DIR`, or
+pass `--config-dir`, to install somewhere other than the default.
+
+The names carry a `pare-` prefix here because OpenCode has one flat list of
+skills and agents, and already ships agents called `build` and `plan`.
+
+## Adding another harness
+
+1. Add its manifest, or an installer under `adapters/<harness>/`.
+2. Check the three things that vary: how the Pare root is found, how a
+   subagent is started with no conversation history, and which surface in
+   `shared/surfaces.md` it can use.
+3. Do a whole run and add a row to the table above.

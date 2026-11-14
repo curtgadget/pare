@@ -5,6 +5,10 @@ description: Pare stage 5 of 5. Builds one phase of a Pare plan.md in a fresh se
 
 # Build: one phase, one fresh session
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 Long sessions cost more than they appear to, because every turn re-reads
 everything before it. A phase built in a fresh session that reads only the
 brief and the plan costs a fraction of the same phase built at the end of a
@@ -15,7 +19,7 @@ long design conversation. It also proves the plan can stand on its own.
    in a new session or after clearing the context. Carry on here only if the
    person prefers that.
 
-2. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md`, `brief.md`, the "Phases at a
+2. Read `<Pare root>/shared/rules.md`, `brief.md`, the "Phases at a
    glance" table and this phase's section of `plan.md`. Follow the project's
    own rules for branches, tests and deploys.
 

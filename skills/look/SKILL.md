@@ -5,11 +5,15 @@ description: Pare stage 1 of 5. Looks at how the thing works today (screens, flo
 
 # Look: see it before discussing it
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 People judge a picture in seconds and a page of prose in minutes. Before any
 proposal, show the thing as it is today, so the conversation starts from
 something both of you can point at.
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
 2. Gather narrowly. Use the cheapest source that shows the real thing:
 
@@ -28,7 +32,7 @@ something both of you can point at.
    box with a few words, or the real screenshot. Mark every problem you found
    on the step where it happens, and number the marks.
 
-4. Show the picture (see `${CLAUDE_PLUGIN_ROOT}/shared/surfaces.md`) and save
+4. Show the picture (see `<Pare root>/shared/surfaces.md`) and save
    it in the run folder as `look.html` or `look.md`.
 
 5. Under it, write at most five lines: the numbered problems, worst first,

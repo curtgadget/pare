@@ -1,0 +1,17 @@
+{
+  "name": "pare",
+  "interface": {
+    "displayName": "Pare"
+  },
+  "plugins": [
+    {
+      "name": "pare",
+      "source": "./",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

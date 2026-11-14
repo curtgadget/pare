@@ -5,11 +5,15 @@ description: Pare stage 3 of 5. Writes a short build plan in phases from brief.m
 
 # Plan: short enough to read, exact enough to build from
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 A plan fails in two ways. Too thin, and the builder has to make decisions. Too
 long, and nobody can hold it in their head, including the reviewers. Aim
 between the two: every decision made, and no prose that repeats the brief.
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+1. Read `<Pare root>/shared/rules.md` if you have not this session.
    Read `brief.md` and `reading-list.md`.
 
 2. Read the code the plan will touch. Every statement about how the code works

@@ -5,6 +5,10 @@ description: Start a Pare run, a short design-before-build process. See the thin
 
 # Pare: start a run
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 Pare takes a piece of work from idea to a build plan while spending as little
 of the person's attention as possible. It has five stages. Each is its own
 skill, so any one can be used alone, skipped or replaced.
@@ -19,7 +23,7 @@ skill, so any one can be used alone, skipped or replaced.
 
 ## Steps
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` and follow it for the whole
+1. Read `<Pare root>/shared/rules.md` and follow it for the whole
    run. It holds the house rules, the budgets, the settings and the layout of
    the run folder.
 
@@ -42,9 +46,10 @@ skill, so any one can be used alone, skipped or replaced.
    Then stop asking and start looking. The picture raises better questions
    than you can from a standing start.
 
-5. Run the stages in order by invoking each stage's skill. If your harness
-   cannot invoke skills, read
-   `${CLAUDE_PLUGIN_ROOT}/skills/<stage>/SKILL.md` and follow it.
+5. Run the stages in order by invoking each stage's skill. Where skills carry
+   no plugin prefix, the names are `pare-look`, `pare-decide` and so on. If
+   your harness cannot invoke skills, read
+   `<Pare root>/skills/<stage>/SKILL.md` and follow it.
 
 6. Between stages, say in a sentence or two what was produced and what comes
    next, then carry on.

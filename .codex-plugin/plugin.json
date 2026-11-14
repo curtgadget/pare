@@ -1,0 +1,28 @@
+{
+  "name": "pare",
+  "version": "0.2.1",
+  "description": "Design before you build, without the paperwork: see it, decide on one page, plan short, check once with fresh eyes, build in phases.",
+  "author": {
+    "name": "Ian Dunn"
+  },
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Pare",
+    "shortDescription": "Decide on one page, plan short, check once",
+    "longDescription": "Pare takes a piece of work from idea to a build plan while spending as little of your attention as it can. It shows how things work today as one picture, puts every decision on one page with a recommended answer already selected, writes a short build plan in phases, and has a few fresh reviewers check the plan against the code once. It needs a local executor, because it reads your project files and builds a small HTML page.",
+    "developerName": "Ian Dunn",
+    "category": "Productivity",
+    "capabilities": [
+      "Map how something works today",
+      "Collect decisions on one page",
+      "Plan and check a build"
+    ],
+    "defaultPrompt": [
+      "Start a Pare run for this feature.",
+      "Put these open decisions on one page with your picks.",
+      "Check this build plan against the code before we build."
+    ]
+  }
+}

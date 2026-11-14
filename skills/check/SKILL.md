@@ -5,13 +5,17 @@ description: Pare stage 4 of 5. Has a few fresh reviewers, who have not seen the
 
 # Check: fresh eyes, once
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 The author of a plan cannot see its gaps, because memory fills them in. A
 reviewer with no memory of the conversation reads what the builder will read.
 That is worth paying for once. It is not worth paying for again and again:
 fresh readers never declare a long document finished, so every extra pass
 returns more findings without making the build any safer.
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
 2. Choose the reviewers. Use the project's `Pare reviewers` setting if there
    is one. Otherwise go by size:
@@ -19,9 +23,12 @@ returns more findings without making the build any safer.
    - Medium: `code-truth`
    - Large: `code-truth`, `build-ready`, `smaller`
 
-   The built-in ones are subagents named `pare:<name>`. A project can list its
-   own as well. They only need to follow
-   `${CLAUDE_PLUGIN_ROOT}/shared/reviewer-contract.md`.
+   The built-in ones are subagents named `pare:<name>`, or `pare-<name>` where
+   agents carry no plugin prefix. If your harness has no named Pare reviewers,
+   start a general-purpose subagent instead and tell it to read
+   `<Pare root>/agents/<name>.md` before anything else. A project can list its
+   own reviewers as well. They only need to follow
+   `<Pare root>/shared/reviewer-contract.md`.
 
 3. Start them all at once, in parallel. Give each only:
 
@@ -31,7 +38,9 @@ returns more findings without making the build any safer.
    - the full path to the reviewer contract
 
    Give them nothing from the conversation: no summary of what was discussed
-   and no hint of what you expect them to find. Use the `Pare reviewer model`
+   and no hint of what you expect them to find. If the subagent tool has a
+   setting for inheriting the conversation, turn it off (in Codex,
+   `fork_context: false` or `fork_turns: "none"`). Use the `Pare reviewer model`
    if one is set.
 
    If the harness has no subagents, say so and skip this stage. Reviewing your

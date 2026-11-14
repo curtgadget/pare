@@ -52,6 +52,10 @@ claude plugin install pare@pare
 
 Start a new session afterwards so the commands load.
 
+ChatGPT desktop, Codex and OpenCode are covered in
+[`docs/harnesses.md`](docs/harnesses.md), along with what has and has not
+been tested in each.
+
 ## Use
 
 ```
@@ -100,12 +104,16 @@ Pare is meant to be taken apart.
 ## Layout
 
 ```
-.claude-plugin/   plugin and marketplace manifests
+.claude-plugin/   Claude Code plugin and marketplace manifests
+.codex-plugin/    ChatGPT and Codex manifest (.agents/plugins/ is its catalog)
+plugin.json       the portable manifest
+adapters/         installers for harnesses with no plugin format (OpenCode)
+docs/             how Pare runs in each harness
 skills/           start, look, decide, plan, check, build
 agents/           the three built-in reviewers
 shared/           house rules, reviewer contract, surfaces
 templates/        the decision page
-scripts/          build_page.py (Python standard library only)
+scripts/          build_page.py and pack.py (Python standard library only)
 examples/         a sample decisions file and the page built from it
 ```
 

@@ -5,12 +5,16 @@ description: Pare stage 2 of 5. Turns the open questions into one interactive de
 
 # Decide: one page, your picks marked
 
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
 Asked one at a time with no recommendation, people click the first option.
 Asked on one page with your pick selected and a reason beside it, they read
 the reasons and change the ones they disagree with. The second way is faster
 and gets better answers.
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md` if you have not this session.
+1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
 2. Work out the direction you would take, from the picture and the person's
    goal. Then try to break it before showing it: what is the strongest reason
@@ -40,8 +44,8 @@ and gets better answers.
      flows: a before and after, a tiny mock-up, a three-box flow.
 
 5. Build the page. Write `decisions.json` in the run folder, following
-   `${CLAUDE_PLUGIN_ROOT}/examples/decisions.json`, then build and show it as
-   `${CLAUDE_PLUGIN_ROOT}/shared/surfaces.md` describes. In chat say only how
+   `<Pare root>/examples/decisions.json`, then build and show it as
+   `<Pare root>/shared/surfaces.md` describes. In chat say only how
    many decisions there are, that your picks are already selected, and that
    they need to change only what they disagree with.
 
