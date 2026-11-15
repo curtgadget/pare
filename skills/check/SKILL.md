@@ -42,12 +42,14 @@ returns more findings without making the build any safer.
    setting for inheriting the conversation, turn it off (in Codex,
    `fork_context: false` or `fork_turns: "none"`).
 
-   Reviewers are the safety net, so run them on the strongest model you can.
-   Use the `Pare reviewer model` if one is set. Otherwise, if your harness
-   lets you choose a model for each subagent, choose the strongest one it
-   offers, even when this session is running on a cheaper one. A cheaper
-   model follows this process well but is wrong about the code more often,
-   and the reviewers are what catches that.
+   Reviewers are the safety net, so run them on the strongest model you can,
+   and name that model in every reviewer call. A reviewer left to inherit
+   runs on whatever this session runs on, which is a cheaper model more often
+   than you would think: a run started from a build session inherits the
+   builder's. Use the `Pare reviewer model` if one is set. Otherwise, if your
+   harness lets you choose a model for each subagent, choose the strongest
+   one it offers. A cheaper model follows this process well but is wrong
+   about the code more often, and the reviewers are what catches that.
 
    If the harness has no subagents, say so and skip this stage. Reviewing your
    own plan in the same context is not a fresh read, and calling it one would
@@ -67,7 +69,9 @@ returns more findings without making the build any safer.
    - **Not doing**: true, but not worth it now. Say why in a line.
 
 6. Write `check.md`: the three piles, one line per item, with which reviewer
-   raised it. Keep the reviewers' raw reports out of chat.
+   raised it, and which model the reviewers ran on. If that was not the
+   strongest the harness offers, say so in the verdict, so the preview page
+   carries it. Keep the reviewers' raw reports out of chat.
 
 7. Re-check in two cases only, and once at most for each reviewer.
 

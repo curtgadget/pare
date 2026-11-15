@@ -31,11 +31,13 @@ skill, so any one can be used alone, skipped or replaced.
 2. Find the project's settings, choose a short name for this piece of work and
    create the run folder.
 
-3. Size the job. Then, before you look at anything else, tell the person two
-   things in two lines: where the run folder is, and which size you chose and
-   why. They can answer "bigger" or "smaller". Do not skip this because the
-   work looks obvious; it is their only chance to resize the run before it
-   spends anything.
+3. Size the job. Say the size and the run folder in one line as you begin,
+   and pass both to Decide. Decide puts the size first under "decided for
+   you" on the decision page, where the person can reopen it. The size
+   mostly decides how many reviewers read the plan, and that page is the
+   last stop before they run. If you know this session is on a cheaper model
+   than the harness offers, say so in the same line: planning is where the
+   strongest model pays for itself.
 
    - **Small**: fits one sitting, touches a few files, involves no choice a
      user of the product would notice. Do not run Pare. Say so and do the
@@ -69,6 +71,20 @@ Two places, and no others:
 
 After the go-ahead, hand over the phase 1 start prompt from `plan.md` and end
 the run there. Building starts in a fresh session.
+
+## A run started from inside another
+
+A build sometimes turns up a question big enough to need its own design. Give
+it its own run folder and its own session, and:
+
+- Start that session on the strongest model the harness offers. A session
+  started by another usually inherits its model, and a build session is often
+  on a cheaper one.
+- Hand it what the person has already decided. Those go under "decided for
+  you", not back on the page as questions.
+- Record in its `brief.md` which run it came from and what the two share:
+  files, pull requests, a release. Two plans that each move the same file
+  meet at the end.
 
 ## Picking up a run
 

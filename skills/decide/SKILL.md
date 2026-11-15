@@ -31,6 +31,15 @@ and gets better answers.
    If "their call" is over budget, the direction is not settled enough.
    Decide more yourself, or split the work in two.
 
+   Two things have a fixed place:
+
+   - **The size of the job** is always the first "decided for you" item:
+     the size, why, and what follows from it ("Large: three reviewers will
+     read the plan once"). Inside a Pare run, Start has chosen it.
+   - **How the work reaches the people who use it** is always their call when
+     there is more than one route: a release that is being held, an update
+     channel, a switch. It looks like a detail, and it reorders the build.
+
 4. Write each "their call" decision.
 
    - The question, in words a non-specialist would use, about what people will

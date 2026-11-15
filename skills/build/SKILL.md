@@ -39,7 +39,10 @@ long design conversation. It also proves the plan can stand on its own.
      line to the phase in `plan.md`: "Changed while building: <what>, because
      <why>".
    - If it changes what people get, another phase, or a decision in
-     `brief.md`, stop and ask, with your pick.
+     `brief.md`, stop and ask, with your pick. When the answer changes later
+     phases, rewrite those phases in `plan.md` now, in this phase's change.
+     A note on this phase alone leaves the next fresh session building the
+     old plan.
 
 6. Decide small questions yourself as they come up. Collect the rest and ask
    them together at the end of the phase, unless one blocks you.
@@ -48,8 +51,17 @@ long design conversation. It also proves the plan can stand on its own.
    as passed, failed or could not check. Never round up.
 
 8. If this was the last phase, close the run as "Closing a run" in
-   `<Pare root>/shared/rules.md` describes, in this phase's own change.
+   `<Pare root>/shared/rules.md` describes, in this phase's own change. Close
+   it even if what it built is waiting on something outside the run.
 
 9. Report in under 100 words: what works now, the "done when" results,
    anything you changed in the plan, and the next phase's start prompt, or
    that the run is closed. Then stop. The next phase starts fresh.
+
+10. Handing on. If your harness can start a fresh session, offer once to
+    start the next phase when the plan's "Shipping" line allows it, and do
+    it when the person says so. Give the new session the plan's start prompt
+    and at most three lines the plan does not hold: where this phase stands
+    (merged, open, held) and anything the person has just decided. Better
+    still, write that into `plan.md` first. Do not retell the plan. The new
+    session reads it, and a retelling from memory is where a plan drifts.

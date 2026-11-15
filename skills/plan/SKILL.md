@@ -70,6 +70,20 @@ between the two: every decision made, and no prose that repeats the brief.
    following the project's copy rules, so the preview page can show them and
    the builder does not invent them.
 
+   **Waiting on someone.** If a phase needs an answer from a person who will
+   not be in the build session (a reviewer, a client, a colleague), say who,
+   where their answer will be written down, and what the builder does until
+   it is there. A form whose starting value already reads as "yes" cannot
+   tell an answer from silence, so say how the builder tells the two apart.
+
+   **Repeating work.** When most of the work is one step done many times,
+   such as hundreds of items to convert, do not make each batch a phase. Plan
+   the machinery, one batch small enough to learn from, and a last phase that
+   writes the recipe down: the steps, the checks, and a start prompt for one
+   batch. Each later batch then starts in a fresh session from the recipe,
+   the way a phase does. The recipe outlives the run, so it is a project
+   document, not one of Pare's files.
+
 5. Put no code in the plan. Names, shapes of data and rules are fine.
 
 6. Compare the plan with `brief.md`. Every decision should appear in some

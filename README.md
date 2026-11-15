@@ -63,7 +63,7 @@ interactive walkthrough for a complex editor.
   wrong or incomplete, fixed and recorded each one, and needed the person
   once.
 
-For scale, here is the design stage of that run beside the design stage of a
+For scale, here is the design stage of that first run beside the design stage of a
 similar feature in the same codebase, done earlier with the heavier process
 Pare grew out of (see [Where it comes from](#where-it-comes-from)).
 
@@ -77,6 +77,25 @@ Pare grew out of (see [Where it comes from](#where-it-comes-from)).
 
 This is one run of each, on different features, so read it as a direction and
 not a benchmark. The build stages are not compared.
+
+The second run was bigger: reworking a library of several hundred guided
+exercises in a phone and web app. It became two designs, because the build
+turned up a question large enough for a run of its own, started from inside
+the first.
+
+- **42 and 21 minutes** to the go-ahead, three messages typed each time.
+- **Three reviewers found a fault that mattered.** Draft wording would have
+  gone live to real users the next time the server restarted.
+- **16 phases built in about eight hours**, each in a fresh session on a
+  cheaper model. The builders recorded 15 places where the plan was off.
+- **Planning was about a sixth of the tokens** for the planned work.
+
+It also showed where Pare was thin. The person typed about 80 messages during
+the build, and some 35 of them only moved the work along: merge this, it is
+merged, start the next phase. Pare had chosen how the work would ship as a
+small detail, and the person reversed it six phases later. The second design
+ran its reviewers on the cheaper model without saying so. Each of those is
+now a rule below.
 
 ## The rules, and what is behind them
 
@@ -95,6 +114,12 @@ something we measured or something that went wrong.
 | The words people will see are decided in the plan | Wording took 17 rounds of approval under the old process, and a cheaper model reproduced the plan's wording exactly |
 | The plan says how phases ship | Phases stacked on each other's branches hid a failing check until late |
 | A chat reply that skips the page takes the recommended answers, and says so | The app's own "go ahead" button bypassed the page's question |
+| How the work reaches people is always the person's decision | Pare picked an update route as a small choice. Six phases later the person reversed it, after work had gone into making that route possible. |
+| The size of the job is on the decision page | Told to announce it in chat, the model skipped it in three runs out of three |
+| Reviewers' model is named in every call | A design started from a build session ran its reviewers on the builder's cheaper model |
+| A phase that waits on someone says where their answer is written down | A review form whose starting value read "approved" could not tell an answer from silence |
+| Handing a phase on is the start prompt, not a retelling | Seventeen hand-over notes averaged 390 words each, retelling the plan from memory |
+| Work done many times over gets a recipe, not phases | Converting the rest of the library ran in one ever-growing session and cost almost as much as all 16 phases |
 | Once the build is done, only the brief is kept | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
 
 ## Install
@@ -118,15 +143,16 @@ been tested in each.
 /pare:start rethink the first-run setup; too many people quit on screen three
 ```
 
-1. Pare tells you where it will keep its files and how big it thinks the job
-   is. Say "bigger" or "smaller" if you disagree.
-2. It looks, then shows you the decision page. Change what you disagree with
-   and send.
-3. It plans, has the plan checked, and shows you the preview page. Press "Go
+1. It looks, then shows you the decision page. Change what you disagree with
+   and send. The first small choice listed is how big Pare thinks the job
+   is, which sets how many reviewers read the plan. Reopen it if you
+   disagree.
+2. It plans, has the plan checked, and shows you the preview page. Press "Go
    ahead and build", or "Change this first" and say what.
-4. It hands you a one-line prompt for each phase, such as
+3. It hands you a one-line prompt for each phase, such as
    `Build phase 1 of docs/pare/first-run/plan.md`. Start each phase in a fresh
-   session.
+   session. Where the tool can start sessions itself, a finished phase offers
+   to start the next one.
 
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
@@ -142,8 +168,8 @@ decisions need your answer at once, and `/pare:check` will read any plan.
 ## Which model to use where
 
 Planning is a small part of a run's cost and most of its judgment. Building is
-most of the cost and, with a clear plan, the least judgment. In the first run,
-planning was about a tenth of the tokens.
+most of the cost and, with a clear plan, the least judgment. In the first run
+planning was about a tenth of the tokens, and in the second about a sixth.
 
 | Stage | Model | Why |
 | --- | --- | --- |
@@ -158,6 +184,11 @@ the process, but its plan drew about three times as many reviewer findings.
 The reviewers caught them, which is why they stay on the strongest model
 whatever the session runs on. [`docs/harnesses.md`](docs/harnesses.md) has the
 detail.
+
+The second run did the same thing for real: 16 phases built on a mid-tier
+model from plans checked by reviewers. One catch: a session started by another
+session usually inherits its model, so a design started from inside a build
+runs on the builder's model unless you choose otherwise.
 
 ## When not to use it
 
@@ -270,15 +301,17 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.5.0.
+Version 0.6.0.
 
-- **Proven:** one whole run on real work in Claude Code, four phases, all
-  merged. A cheaper model building from a Pare plan.
+- **Proven:** two whole runs on real work in Claude Code, 20 phases in all,
+  built on a cheaper model. A large job with all three reviewers. The wording
+  section and the shipping line. Closing a run when the build is done. A run
+  started from inside another run's build.
 - **Loads and runs one stage:** ChatGPT desktop with Codex, and OpenCode.
-- **Not yet proven:** the changes made after that first run, which are two
-  reviewers on medium jobs, the wording section, the shipping line, saving
-  the plan on go-ahead, and closing a run when the build is done. Large jobs with all three reviewers. The `smaller`
-  reviewer has never run on real work.
+- **Not yet proven:** the changes made after the second run, which are the
+  six newest rows in the rules table. Medium jobs with two reviewers. Saving
+  the plan files with the first phase and not as a pull request of their own.
+  A whole run in a terminal.
 
 What goes wrong on each real run is fed back in here.
 

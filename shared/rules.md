@@ -24,7 +24,8 @@ out of problems. Each rule protects their attention or their budget.
 7. **Decide the small stuff yourself.** A choice with one sensible answer, or
    one that is cheap to change later, is yours. Make it and list it under
    "decided for you". Ask only where a reasonable person could go either way
-   and being wrong costs something.
+   and being wrong costs something. How the work reaches the people who use
+   it is never small when there is more than one route.
 8. **Batch.** More than two decisions at once go on one decision page (the
    decide stage), never a chain of single prompts. Each prompt costs a full
    re-read of the conversation and teaches the person to click the first
@@ -59,7 +60,7 @@ over one, say so and why in one line.
 | --- | --- |
 | Questions before the first picture | 3, in one message, each with your guess |
 | Decisions on one page | 12 |
-| `brief.md` | 800 words |
+| `brief.md` | 800 words; 1,200 on a large job |
 | `plan.md` | 500 words per phase, not counting "Files" and "Relies on" |
 | A phase | one sitting, one pull request, product still works |
 | Reviewers | 3 at most, run once, in parallel |
@@ -124,3 +125,8 @@ phase's own change:
    still in version control history.
 
 If the project sets `Pare keep: all`, add the outcome and remove nothing.
+
+Close the run when the last phase is built, even if what it built is waiting
+on something outside the run: a release, someone's approval, more batches
+from a recipe. Say what is waiting in the outcome. A run left open because
+the work around it goes on never closes.

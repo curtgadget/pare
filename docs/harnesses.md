@@ -118,6 +118,16 @@ reviewers on the strongest model whatever the session runs on, and build on
 whatever model you like. One sample of each stage, so this is a pattern and
 not a rate.
 
+Seen again on real work, 14 and 15 November 2026. Sixteen phases of two plans
+were built on a mid-tier model, one fresh session each, and all were merged
+or parked for release. The second of those plans was also designed on the
+mid-tier model, because its session was started by a build session and
+inherited the model, and its three reviewers inherited it too. They still
+found 11 gaps, and the plan built cleanly. But nobody chose that, which is
+the point: the Check stage now names the reviewers' model in every call and
+records it, and a run started from inside another is started on the strongest
+model.
+
 ## Adding another harness
 
 1. Add its manifest, or an installer under `adapters/<harness>/`.

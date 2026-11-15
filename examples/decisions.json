@@ -53,12 +53,25 @@
       "question": "What should the reminder say on the lock screen?",
       "context": "This one is taste. I have no strong view.",
       "options": [
-        { "id": "a", "label": "\"Ten minutes with your book?\"", "detail": "A question. Softer." },
-        { "id": "b", "label": "\"Time to read\"", "detail": "Shorter. More like an alarm." }
+        {
+          "id": "a",
+          "label": "\"Ten minutes with your book?\"",
+          "detail": "A question. Softer."
+        },
+        {
+          "id": "b",
+          "label": "\"Time to read\"",
+          "detail": "Shorter. More like an alarm."
+        }
       ]
     }
   ],
   "decided": [
+    {
+      "id": "m0",
+      "what": "This is a medium job: two reviewers will read the plan once.",
+      "why": "It has real choices, but it is on familiar ground and touches no stored data or sign-in. Files are kept in docs/pare/first-run."
+    },
     {
       "id": "m1",
       "what": "The reminder defaults to 8pm.",
