@@ -52,8 +52,9 @@ open. This stage gives them that as a picture, and asks once.
    page is a view of the plan, never a second source. If you find yourself
    writing something that is not in those files, fix the files first.
 
-4. Build and show the page as `<Pare root>/shared/surfaces.md` describes, and
-   save it as `preview.html`. In chat say one line: that the plan is ready to
+4. Build and show the page as `<Pare root>/shared/surfaces.md` describes. The
+   built page is a throwaway; only `preview.json` stays in the run folder. In
+   chat say one line: that the plan is ready to
    look at, and that nothing is built until they say so.
 
 5. Stop and wait for the answer.
@@ -69,7 +70,9 @@ open. This stage gives them that as a picture, and asks once.
      came as a chat reply and not from the page, take your pick for any
      "your call" item left unanswered, and say so. If the answer
      says "Save plan files: yes", that is the person's go-ahead to save them
-     as the box described, so do it, following the project's rules. If it
+     as the box described, so do it, following the project's rules. Save them
+     on the branch phase 1 will build on, so they travel with its pull
+     request; do not open a pull request for the plan files alone. If it
      says "no", or there was no box, say in one line that a fresh session
      started somewhere else may not see the plan. Give the phase 1 start
      prompt and end the run. Building starts in a fresh session, and say once

@@ -47,6 +47,9 @@ long design conversation. It also proves the plan can stand on its own.
 7. Verify every "Done when" line for real: run it and look at it. Report each
    as passed, failed or could not check. Never round up.
 
-8. Report in under 100 words: what works now, the "done when" results,
-   anything you changed in the plan, and the next phase's start prompt. Then
-   stop. The next phase starts fresh.
+8. If this was the last phase, close the run as "Closing a run" in
+   `<Pare root>/shared/rules.md` describes, in this phase's own change.
+
+9. Report in under 100 words: what works now, the "done when" results,
+   anything you changed in the plan, and the next phase's start prompt, or
+   that the run is closed. Then stop. The next phase starts fresh.

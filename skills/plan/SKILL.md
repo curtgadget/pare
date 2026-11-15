@@ -61,7 +61,9 @@ between the two: every decision made, and no prose that repeats the brief.
    default is one pull request per phase, each opened after the one before it
    has merged. If phases will be stacked on each other's branches, say what
    that costs here, for example checks that only run on pull requests into
-   the main branch.
+   the main branch. The plan files travel with the first phase's pull
+   request, not one of their own: where every merge deploys, a pull request
+   that holds only documents still costs a deploy.
 
    **Wording.** Words are a decision the person cares about, and they are
    cheap to change before the build and annoying after. Write them once, here,

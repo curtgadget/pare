@@ -82,6 +82,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
+| `Pare keep` | `brief` or `all`: what stays in the run folder once the build is done | `brief` |
 | `Pare budgets` | Overrides, for example `reviewers 2; plan words per phase 400` | table above |
 
 ## The run folder
@@ -89,12 +90,37 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 One folder per piece of work: `<Pare folder>/<short-name>/`. A second piece of
 work gets its own folder, so nothing is overwritten.
 
-| File | Written by | Holds |
-| --- | --- | --- |
-| `reading-list.md` | look | The files worth reading, one line each on why |
-| `look.md`, sometimes `look.html` | look | How things are today: the steps and the numbered problems |
-| `decisions.json`, `decisions.html` | decide | The decision page and its data |
-| `brief.md` | decide | What and why, decisions, what was turned down |
-| `plan.md` | plan | The build plan, in phases |
-| `check.md` | check | What the reviewers found and what was done about it |
-| `preview.json`, `preview.html` | preview | The page shown before building, and its data |
+| File | Written by | Holds | After the build |
+| --- | --- | --- | --- |
+| `brief.md` | decide | What and why, decisions, what was turned down | Kept, with an outcome added |
+| `reading-list.md` | look | The files worth reading, one line each on why | Removed |
+| `look.md`, sometimes `look.html` | look | How things are today: the steps and the numbered problems | Removed |
+| `decisions.json` | decide | The decision page's data | Removed |
+| `plan.md` | plan | The build plan, in phases | Removed |
+| `check.md` | check | What the reviewers found and what was done about it | Removed |
+| `preview.json` | preview | The preview page's data | Removed |
+
+Built pages are never saved here; see `surfaces.md`.
+
+## Closing a run
+
+A run folder is working material. While the build is going, a fresh session
+needs the plan. Once the last phase is built, the code is the truth, and a
+plan left lying in the repository will sooner or later be read as current by
+someone, or by a model. The brief is different: what was decided and what was
+turned down only gets more useful.
+
+When the last phase has been built and verified, close the run in that
+phase's own change:
+
+1. Add an `## Outcome` section to `brief.md`: the date, what was built in one
+   or two sentences, where to find it (the pull requests or commits), and any
+   decision that changed during the build, with why.
+2. Remove the files marked "Removed" above, and any built pages or fragments
+   left in the folder from earlier versions of Pare. Remove only those named
+   files. Anything else in the folder belongs to the person or the project:
+   leave it.
+3. Say in one line that the run is closed and that the removed files are
+   still in version control history.
+
+If the project sets `Pare keep: all`, add the outcome and remove nothing.

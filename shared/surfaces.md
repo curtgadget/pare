@@ -53,20 +53,20 @@ whether to go ahead.
 ## Building the page
 
 ```
-python3 <Pare root>/scripts/build_page.py <run>/decisions.json <run>/decisions.html
+python3 <Pare root>/scripts/build_page.py <run>/decisions.json <temp>/decisions.html
 python3 <Pare root>/scripts/build_page.py <run>/decisions.json <temp>/decisions.fragment.html --fragment
 ```
 
-The fragment is a throwaway copy made only for showing inside the chat. Write
-it to a temporary folder, never the run folder, or it ends up committed beside
-the page it duplicates.
+Only the data file belongs in the run folder. The built page and the fragment
+are throwaway copies made for showing: write them to a temporary folder (your
+harness's scratch folder if it has one), never the run folder, or they end up
+committed beside the data they duplicate. To see a page again later, build it
+again from its data.
 
 The preview page is built the same way from `preview.json`. One template,
 `templates/page.html`, serves both; the script tells them apart by what is in
-the data, checks it, and fills the template. Always
-write the full page to the run folder as well, whichever surface you use, so
-the record outlives the session. If Python is not available, copy the template
-and replace the `/*PARE_DATA*/` marker with the JSON by hand.
+the data, checks it, and fills the template. If Python is not available, copy
+the template and replace the `/*PARE_DATA*/` marker with the JSON by hand.
 
 ## While a page is waiting
 

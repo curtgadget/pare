@@ -72,5 +72,8 @@ the run there. Building starts in a fresh session.
 
 ## Picking up a run
 
-If the run folder already exists, read what is in it and continue from the
-first stage whose file is missing. Say which stage you are resuming.
+If the run folder already exists, read what is in it. If `brief.md` has an
+"Outcome" section, the run is closed: say so, say what was built, and stop.
+Otherwise continue from the first stage whose file is missing, and say which
+stage you are resuming. If every phase of the plan is built but the run was
+never closed, close it as `<Pare root>/shared/rules.md` describes.

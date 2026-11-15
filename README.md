@@ -95,6 +95,7 @@ something we measured or something that went wrong.
 | The words people will see are decided in the plan | Wording took 17 rounds of approval under the old process, and a cheaper model reproduced the plan's wording exactly |
 | The plan says how phases ship | Phases stacked on each other's branches hid a failing check until late |
 | A chat reply that skips the page takes the recommended answers, and says so | The app's own "go ahead" button bypassed the page's question |
+| Once the build is done, only the brief is kept | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
 
 ## Install
 
@@ -127,9 +128,12 @@ been tested in each.
    `Build phase 1 of docs/pare/first-run/plan.md`. Start each phase in a fresh
    session.
 
-Each piece of work gets its own folder, `docs/pare/<short-name>/` by default,
-holding the record: what was decided and why, what was turned down, the plan,
-and what the check found. To pick a run up again, run `/pare:start` on the
+Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
+While the build is going it holds the plan and the notes a fresh session
+needs. When the last phase is built, Pare closes the run: it adds the outcome
+to `brief.md`, the record of what was decided and what was turned down, and
+removes the rest, which is by then out of date. Everything removed is still
+in version control history. To pick a run up again, run `/pare:start` on the
 same work.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
@@ -179,6 +183,7 @@ Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
 Pare reviewer model: opus
 Pare surface: file
 Pare plan view: text
+Pare keep: all
 Pare budgets: reviewers 2; plan words per phase 400
 ```
 
@@ -265,14 +270,14 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.4.2.
+Version 0.5.0.
 
 - **Proven:** one whole run on real work in Claude Code, four phases, all
   merged. A cheaper model building from a Pare plan.
 - **Loads and runs one stage:** ChatGPT desktop with Codex, and OpenCode.
 - **Not yet proven:** the changes made after that first run, which are two
-  reviewers on medium jobs, the wording section, the shipping line and saving
-  the plan on go-ahead. Large jobs with all three reviewers. The `smaller`
+  reviewers on medium jobs, the wording section, the shipping line, saving
+  the plan on go-ahead, and closing a run when the build is done. Large jobs with all three reviewers. The `smaller`
   reviewer has never run on real work.
 
 What goes wrong on each real run is fed back in here.
