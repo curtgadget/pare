@@ -19,16 +19,36 @@ tool. The fragment has no document wrapper and picks up the host's colours.
 
 ## 2. File
 
-Write the page into the run folder and open it for the person: a browser or
-preview pane, a file-sending tool, or the system `open` command. On submit the
-page copies the answers to the clipboard and shows them, and the person pastes
-them into the chat.
+This is the surface for a terminal. Write the page into the run folder and
+open it for the person: a browser or preview pane if the harness has one, a
+file-sending tool, or the system's own command for opening a file.
+
+| System | Command |
+| --- | --- |
+| macOS | `open <file>` |
+| Linux | `xdg-open <file>` |
+| Windows | `start "" <file>` |
+
+On submit the page copies the answers to the clipboard and shows them in a
+box, and the person pastes them into the chat. Some browsers do not let a
+page opened from a file use the clipboard; the box is there so the answers
+can be copied by hand.
+
+Tell the person three things in one or two lines: that the page has opened in
+their browser, the path to it in case it has not, and that the button copies
+their answers for pasting back here.
+
+If the command fails, or the session is on a remote machine with no browser
+(a shell over SSH, a container, a server), do not keep trying. Give the path
+to the page in case they can open it another way, and use the chat surface.
 
 ## 3. Chat
 
-No HTML is available. List the decisions as a numbered list with your pick
+No page can be shown. List the decisions as a numbered list with your pick
 first and marked, then "decided for you" as a short list, and ask for a reply
-such as "all yours except 3b and 7c".
+such as "all yours except 3b and 7c". For the preview, give the summary, the
+phases, the check's counts and each "your call" item with your pick, then ask
+whether to go ahead.
 
 ## Building the page
 

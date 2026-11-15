@@ -40,6 +40,10 @@ to decide, and the go-ahead.
 
 <img src="docs/images/preview-go-ahead.png" width="700" alt="The end of a Pare preview page: one question left by the reviewers with a recommended answer selected, a one-line recap, a ticked box to save the plan files, and two buttons, Go ahead and build, and Change this first.">
 
+In a terminal the pages open in your web browser, and the button copies
+your answers for you to paste back. On a remote machine with no browser, Pare
+asks the same questions as a short numbered list.
+
 To try both pages without installing anything, open
 [`examples/decisions.html`](examples/decisions.html) and
 [`examples/preview.html`](examples/preview.html) in a browser.
@@ -261,7 +265,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.4.1.
+Version 0.4.2.
 
 - **Proven:** one whole run on real work in Claude Code, four phases, all
   merged. A cheaper model building from a Pare plan.

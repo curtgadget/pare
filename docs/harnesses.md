@@ -12,8 +12,12 @@ are started, and where the decision page is shown.
 | Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` |
 | Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... |
 | Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... |
-| Decision page | inside the chat; Send returns the answers | a file opened in the browser, answers pasted back. Inside the chat may work through ChatGPT's own visualize skill. | a file opened in the browser, answers pasted back |
+| Decision page | in the desktop app, inside the chat, and Send returns the answers. In a terminal, a file opened in the browser, answers pasted back. | a file opened in the browser, answers pasted back. Inside the chat may work through ChatGPT's own visualize skill. | a file opened in the browser, answers pasted back |
 | Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer |
+
+In any terminal harness, a session with no browser to open (over SSH, in a
+container) falls back to a numbered list in the chat. See
+`shared/surfaces.md`.
 
 ## What has been tested
 
