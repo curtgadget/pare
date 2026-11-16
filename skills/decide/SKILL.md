@@ -39,6 +39,23 @@ and gets better answers.
    - **How the work reaches the people who use it** is always their call when
      there is more than one route: a release that is being held, an update
      channel, a switch. It looks like a detail, and it reorders the build.
+   - **The look**, when the work is judged by looking, is always the first
+     "their call" decision, marked `"look": true` in `decisions.json`. Its
+     options are two or three directions, and each is a picture of the first
+     screen made from the person's real content: their photo, their headline,
+     their product. Build each as a rough page and capture it, or draw it,
+     and embed it in the option's `visual`. Recommend one and say why. A
+     direction you cannot picture is not offered. The page carries its
+     pictures inside itself, so keep each one small: drawn as SVG, or an
+     image about 800 pixels wide. `<Pare root>/examples/look.json` shows the
+     shape, and the page builder refuses a look decision with a missing
+     picture.
+
+   Never offer an option that hands the choice to chance or to another tool,
+   such as "let the generator pick". If a skill or tool the person asked for
+   will make choices they would notice, read how it chooses, run it if you
+   have to, and put what it would choose on the page as options beside
+   others.
 
 4. Write each "their call" decision.
 
@@ -56,6 +73,9 @@ and gets better answers.
    or the running product. An option that cannot be built as described wastes
    the person's decision and comes back later as a correction. If you cannot
    check it, write "not checked" on that option.
+
+   Order the decisions by how much each shapes the result, the biggest
+   first. A question at the bottom of a long page is answered on trust.
 
    If two decisions depend on each other, say so in the second one's context
    ("this depends on your answer to the one above"), or merge them. Otherwise

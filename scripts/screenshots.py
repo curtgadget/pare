@@ -3,12 +3,13 @@
 
 usage: screenshots.py [--chrome PATH]
 
-Builds the example pages, opens them in headless Chrome and writes three
+Builds the example pages, opens them in headless Chrome and writes four
 images to docs/images/:
 
   decision-page.png         the decision page
   preview-what-changes.png  the preview page, from the top to the phases
   preview-go-ahead.png      the preview page's "your call" and go-ahead region
+  look-decision.png         a decision about a look, each option a picture
 
 Run it after changing templates/page.html or the example data. It needs
 Chrome or Chromium; pass --chrome, set CHROME, or have one on the PATH.
@@ -46,6 +47,10 @@ TRIM = {
         var root=document.getElementById('pare'),act=document.getElementById('pare-act');
         Array.prototype.slice.call(root.children).forEach(function(c){if(c!==act)c.remove()});
         act.style.marginTop='0';
+    """,
+    "look-decision": """
+        var keep=document.querySelector('fieldset'),n=keep.nextSibling;
+        while(n){var next=n.nextSibling;n.remove();n=next}
     """,
 }
 
@@ -92,6 +97,7 @@ def main(argv):
             "decision-page": tmp / "decisions.json",
             "preview-what-changes": ROOT / "examples" / "preview.json",
             "preview-go-ahead": ROOT / "examples" / "preview.json",
+            "look-decision": ROOT / "examples" / "look.json",
         }
         for name, data in sources.items():
             page = tmp / (name + ".html")

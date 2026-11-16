@@ -40,12 +40,19 @@ to decide, and the go-ahead.
 
 <img src="docs/images/preview-go-ahead.png" width="700" alt="The end of a Pare preview page: one question left by the reviewers with a recommended answer selected, a one-line recap, a ticked box to save the plan files, and two buttons, Go ahead and build, and Change this first.">
 
+When the work is judged by how it looks, such as a redesign, the look is the
+first question and every option is a picture. Pare then builds one real
+screen and stops a third time for your reaction, before it builds the rest.
+
+<img src="docs/images/look-decision.png" width="700" alt="A Pare decision about a look: three directions for a home screen, each shown as a wide picture of the real first screen, with the recommended one selected and a reason under it.">
+
 In a terminal the pages open in your web browser, and the button copies
 your answers for you to paste back. On a remote machine with no browser, Pare
 asks the same questions as a short numbered list.
 
-To try both pages without installing anything, open
-[`examples/decisions.html`](examples/decisions.html) and
+To try the pages without installing anything, open
+[`examples/decisions.html`](examples/decisions.html),
+[`examples/look.html`](examples/look.html) and
 [`examples/preview.html`](examples/preview.html) in a browser.
 
 ## What happened when we used it
@@ -90,7 +97,20 @@ the first.
   cheaper model. The builders recorded 15 places where the plan was off.
 - **Planning was about a sixth of the tokens** for the planned work.
 
-It also showed where Pare was thin. The person typed about 80 messages during
+The third run, a five-phase feature for a folding phone, was the smoothest:
+43 minutes to the go-ahead, about 14 messages for the whole build, and a
+trial step on a simulator that proved the plan's own fix wrong before anyone
+built it.
+
+The fourth run failed, and it is the most useful one here. It was a
+redesign of a personal site. Pare asked eleven questions. The only one about
+the look came last, in words, and the answer Pare had pre-selected was to
+let a design tool choose at random. Five phases were built before the person
+saw a single screen, and they hated it. The reviewers had passed the plan,
+correctly: it could be built. Nobody had asked the only question that
+mattered in a way that could be answered.
+
+The second run also showed where Pare was thin. The person typed about 80 messages during
 the build, and some 35 of them only moved the work along: merge this, it is
 merged, start the next phase. Pare had chosen how the work would ship as a
 small detail, and the person reversed it six phases later. The second design
@@ -120,6 +140,11 @@ something we measured or something that went wrong.
 | A phase that waits on someone says where their answer is written down | A review form whose starting value read "approved" could not tell an answer from silence |
 | Handing a phase on is the start prompt, not a retelling | Seventeen hand-over notes averaged 390 words each, retelling the plan from memory |
 | Work done many times over gets a recipe, not phases | Converting the rest of the library ran in one ever-growing session and cost almost as much as all 16 phases |
+| A choice about a look is shown as pictures, and comes first | A redesign's direction was question 11 of 11, described in words. It was accepted on trust in five minutes and hated five phases later. |
+| Pare never hands a decision to chance or to another tool | Its pre-selected answer to that question was to let a design tool draw the look at random |
+| Work judged by looking stops after one real screen | The reviewers could say the plan was buildable. Only the person could say whether they liked it, and nobody showed them. |
+| A release step must have been done here before, or be marked untried | A plan told the person to check a test update that no phone was set up to receive |
+| The model that builds is a setting | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
 | Once the build is done, only the brief is kept | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
 
 ## Install
@@ -195,9 +220,11 @@ runs on the builder's model unless you choose otherwise.
 - **Small jobs.** If it fits one sitting and involves no choice a user would
   notice, just build it. `/pare:start` will say so.
 - **Emergencies.** Fix first, design after.
-- **Work judged by looking at it**, such as a video or an illustration. Use
-  Look and Decide to settle the direction, then make a rough version and
-  react to it. A plan and reviewers add little there.
+- **A video, an illustration, a piece of music.** Pare now handles work
+  judged by looking when it is a product screen or a site: it shows
+  directions as pictures and stops after one real screen. For work that is
+  only a look, with nothing to plan or check behind it, make rough versions
+  and react to them.
 - **Harnesses without subagents.** The check needs a reviewer that has not
   seen the conversation. Without one, Pare skips the check and says so.
 
@@ -212,6 +239,7 @@ Pare folder: docs/design
 Pare reviewers: code-truth, build-ready, smaller, release-safety
 Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
 Pare reviewer model: opus
+Pare build model: sonnet
 Pare surface: file
 Pare plan view: text
 Pare keep: all
@@ -254,7 +282,7 @@ agents/           the three built-in reviewers
 shared/           house rules, reviewer contract, surfaces
 templates/        the page behind the decision page and the preview page
 scripts/          build_page.py, pack.py, screenshots.py (Python standard library only)
-examples/         sample data for both pages, and the pages built from it
+examples/         sample data for the pages, and the pages built from it
 ```
 
 ## Working on Pare
@@ -262,6 +290,7 @@ examples/         sample data for both pages, and the pages built from it
 ```
 python3 scripts/build_page.py examples/decisions.json examples/decisions.html
 python3 scripts/build_page.py examples/preview.json examples/preview.html
+python3 scripts/build_page.py examples/look.json examples/look.html
 python3 scripts/screenshots.py
 claude plugin validate .
 ```
@@ -301,17 +330,18 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.6.0.
+Version 0.7.0.
 
-- **Proven:** two whole runs on real work in Claude Code, 20 phases in all,
-  built on a cheaper model. A large job with all three reviewers. The wording
-  section and the shipping line. Closing a run when the build is done. A run
-  started from inside another run's build.
+- **Proven:** four runs on real work in Claude Code, 30 phases in all, most
+  built on a cheaper model. A large job with all three reviewers. A trial
+  phase before the build. The wording section, the shipping line and the
+  release route as a decision. Handing a phase on. Closing a run. A run
+  started from inside another.
 - **Loads and runs one stage:** ChatGPT desktop with Codex, and OpenCode.
-- **Not yet proven:** the changes made after the second run, which are the
-  six newest rows in the rules table. Medium jobs with two reviewers. Saving
-  the plan files with the first phase and not as a pull request of their own.
-  A whole run in a terminal.
+- **Not yet proven:** everything about work judged by looking, which was
+  written after a run that got it wrong: the look as the first decision in
+  pictures, one real screen, and the third stop. The build model setting.
+  Medium jobs with two reviewers. A whole run in a terminal.
 
 What goes wrong on each real run is fed back in here.
 

@@ -26,6 +26,11 @@ between the two: every decision made, and no prose that repeats the brief.
    assumption first. If something has to be tried on a real device or with
    real data before the rest makes sense, that trial is phase 0.
 
+   When the work is judged by looking, the riskiest assumption is that the
+   person will like it. Phase 1 builds one real screen in the direction they
+   chose, and its "Done when" ends with "shown to the person, and they said
+   to carry on". Every later phase depends on it.
+
 4. Write `plan.md`:
 
    ```
@@ -64,6 +69,12 @@ between the two: every decision made, and no prose that repeats the brief.
    the main branch. The plan files travel with the first phase's pull
    request, not one of their own: where every merge deploys, a pull request
    that holds only documents still costs a deploy.
+
+   Every release step you write must be one this project has done before.
+   Cite the release document or the command. A step nobody has done here,
+   such as a test channel or a staged rollout, is marked "not done here
+   before" and listed under "Risks we accepted", so the person sees it on
+   the preview page and not halfway through the build.
 
    **Wording.** Words are a decision the person cares about, and they are
    cheap to change before the build and annoying after. Write them once, here,

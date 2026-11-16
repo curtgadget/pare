@@ -68,6 +68,13 @@ The preview page is built the same way from `preview.json`. One template,
 the data, checks it, and fills the template. If Python is not available, copy
 the template and replace the `/*PARE_DATA*/` marker with the JSON by hand.
 
+## Pages with pictures of a look
+
+A decision about a look carries a wide picture in every option. The page
+holds them inside itself, as SVG or as an embedded image. If the chat cannot
+show them at a size the person can judge, open the page in the browser (the
+`file` surface) for that page, and say why.
+
 ## While a page is waiting
 
 The page is where the person answers. Do not offer a shortcut in chat that

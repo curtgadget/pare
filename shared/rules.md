@@ -29,26 +29,37 @@ out of problems. Each rule protects their attention or their budget.
 8. **Batch.** More than two decisions at once go on one decision page (the
    decide stage), never a chain of single prompts. Each prompt costs a full
    re-read of the conversation and teaches the person to click the first
-   option.
+   option. Put the decision that shapes the result most first. People read
+   the top of a page with care and the bottom on trust.
 9. **Never reverse the person's decision on your own.** If new evidence argues
    against it, bring it back as a question, with the evidence and your pick.
+10. **Show a look, never describe it.** A choice about how something looks
+    carries a picture for every option, made from the person's real content.
+    "Quiet and personal" is not something anyone can choose.
+11. **Their decision is never handed to chance or to another tool.** "Let the
+    generator choose" and "trust the skill" are not options you may offer,
+    let alone recommend. If a tool the person asked for will make choices
+    they would notice, find out what it would choose and put that on the
+    page.
 
 ## Spending
 
-10. **Fresh eyes are spent once.** Reviewers who have not seen the
+12. **Fresh eyes are spent once.** Reviewers who have not seen the
     conversation never declare a long document finished, so extra passes buy
     more findings, not more safety.
-11. **Read narrowly.** Work from a reading list, and hand reviewers the same
+13. **Read narrowly.** Work from a reading list, and hand reviewers the same
     list. Do not survey the repository.
-12. **Do not stop for a yes.** Pare stops for the person in two places only:
-    the decision page, and the preview page before building starts. A "shall
-    I continue?" that is always answered yes only adds waiting.
+14. **Do not stop for a yes.** Pare stops for the person in two places only:
+    the decision page, and the preview page before building starts. Work
+    judged by looking has a third: the first real screen, before the rest is
+    built. A "shall I continue?" that is always answered yes only adds
+    waiting.
 
 ## The record
 
-13. Everything a later session needs is in the run folder. Nothing important
+15. Everything a later session needs is in the run folder. Nothing important
     lives only in chat.
-14. **The project's own rules win.** Its instruction files (`CLAUDE.md`,
+16. **The project's own rules win.** Its instruction files (`CLAUDE.md`,
     `AGENTS.md`), safety documents and Pare settings override anything here.
 
 ## Budgets
@@ -81,6 +92,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
 | `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
+| `Pare build model` | Model for build sessions that a Pare session starts | the starting session's, named out loud |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare keep` | `brief` or `all`: what stays in the run folder once the build is done | `brief` |

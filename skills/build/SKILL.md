@@ -48,7 +48,14 @@ long design conversation. It also proves the plan can stand on its own.
    them together at the end of the phase, unless one blocks you.
 
 7. Verify every "Done when" line for real: run it and look at it. Report each
-   as passed, failed or could not check. Never round up.
+   as passed, failed or could not check. Never round up. When the phase
+   changes what people see, show them: put a picture of the real screen in
+   your report. A check that passes is not a look.
+
+   If this is phase 1 of work judged by looking, stop here and wait for the
+   person's reaction, and do not hand on. If they do not like it, the
+   direction has changed: take what they said back to the look question in
+   Decide. Do not go on to phase 2 and do not patch the look phase by phase.
 
 8. If this was the last phase, close the run as "Closing a run" in
    `<Pare root>/shared/rules.md` describes, in this phase's own change. Close
@@ -60,7 +67,8 @@ long design conversation. It also proves the plan can stand on its own.
 
 10. Handing on. If your harness can start a fresh session, offer once to
     start the next phase when the plan's "Shipping" line allows it, and do
-    it when the person says so. Give the new session the plan's start prompt
+    it when the person says so, never before. Start it on the
+    `Pare build model` if one is set. Give the new session the plan's start prompt
     and at most three lines the plan does not hold: where this phase stands
     (merged, open, held) and anything the person has just decided. Better
     still, write that into `plan.md` first. Do not retell the plan. The new

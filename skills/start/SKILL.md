@@ -48,6 +48,11 @@ skill, so any one can be used alone, skipped or replaced.
      release, or anything the project marks as risky. Run all six stages,
      with every reviewer in Check.
 
+   Then ask what the person will judge the result by. If the honest answer
+   is "how it looks", as with a redesign, a visual style or a brand mark,
+   this is a look-first run whatever its size. See "Work judged by looking"
+   below.
+
 4. If something essential is unknown, ask up to three questions in one
    message, each with your best guess, so the person can answer "yes to all".
    Then stop asking and start looking. The picture raises better questions
@@ -61,6 +66,22 @@ skill, so any one can be used alone, skipped or replaced.
 6. Between stages, say in a sentence or two what was produced and what comes
    next, then carry on.
 
+## Work judged by looking
+
+A plan and its reviewers can tell you whether a thing can be built. They
+cannot tell you whether the person will like it, and neither can you. So a
+look-first run puts the look in front of them twice before most of the work
+is spent:
+
+- **Decide** asks about the look first, as two or three directions shown as
+  pictures made from the person's real content. Never as words, and never as
+  "let the tool choose".
+- **Plan** makes phase 1 one real screen in the chosen direction.
+- **Build** shows that screen and stops for their reaction before phase 2.
+
+The check still runs. Say plainly that it covers whether the plan can be
+built, not whether the result will be liked.
+
 ## Where the run stops for the person
 
 Two places, and no others:
@@ -68,6 +89,8 @@ Two places, and no others:
 - the decision page in Decide
 - the preview page in Preview, which also carries any "your call" items from
   the check
+
+A look-first run has a third: the first real screen, at the end of phase 1.
 
 After the go-ahead, hand over the phase 1 start prompt from `plan.md` and end
 the run there. Building starts in a fresh session.

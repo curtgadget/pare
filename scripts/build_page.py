@@ -6,6 +6,8 @@ usage: build_page.py DATA_JSON OUT_HTML [--fragment] [--template PATH]
 Two kinds of page share one template. The kind is read from the data:
 
   a decision page   has "decisions"   (see examples/decisions.json)
+                    a decision with "look": true is about how something
+                    looks: every option must carry a picture in "visual"
   a preview page    has "phases"      (see examples/preview.json)
 
   --fragment   write only the part between the PARE:BEGIN and PARE:END
@@ -71,6 +73,15 @@ def check_decisions(decisions, r, noun="decision"):
             r.errors.append(f"{where}: 'other' is reserved for the page's own \"Something else\" option")
         if any(not text(o.get("label")) for o in options if isinstance(o, dict)):
             r.errors.append(f"{where}: every option needs a label")
+        if d.get("look"):
+            if any(not text(o.get("visual")) for o in options if isinstance(o, dict)):
+                r.errors.append(f"{where}: it is about a look, so every option needs a picture in 'visual'")
+            if n != 1:
+                r.warnings.append(f"{where}: a decision about the look goes first on the page")
+            for o in options:
+                words = (text(o.get("label")) + " " + text(o.get("detail"))).lower() if isinstance(o, dict) else ""
+                if any(w in words for w in ("random", "let the tool", "let the skill", "let the generator", "let the model", "surprise me")):
+                    r.errors.append(f"{where}: option {o.get('id')!r} hands the look to chance or to a tool; offer what it would choose, as a picture")
         picks = [o for o in options if isinstance(o, dict) and o.get("recommended")]
         if len(picks) > 1:
             r.errors.append(f"{where}: more than one option is marked recommended")

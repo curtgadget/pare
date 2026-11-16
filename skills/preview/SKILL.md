@@ -31,7 +31,9 @@ open. This stage gives them that as a picture, and asks once.
      them row by row, so the two lists must line up. Reuse the Look stage's
      picture for today, with its problems. In after, mark each step `new`,
      `changed`, `moved`, `removed` or `same`. Use small visuals where the
-     change is about how something looks.
+     change is about how something looks. For work judged by looking, the
+     first "after" step carries the picture of the direction the person
+     chose, so what they agree to build is what they picked.
    - **phases**: one entry per phase of `plan.md`: its name, what people get
      from it, a rough size, and the top "Done when" checks. The page shows the
      first three and tucks the checks behind a click, because they are for
@@ -75,9 +77,12 @@ open. This stage gives them that as a picture, and asks once.
      request; do not open a pull request for the plan files alone. If it
      says "no", or there was no box, say in one line that a fresh session
      started somewhere else may not see the plan. Give the phase 1 start
-     prompt and end the run. Building starts in a fresh session, and say once
-     that it can run on a cheaper model than the planning did: a clear plan is
-     what a cheaper model needs.
+     prompt and end the run. Building starts in a fresh session, and a clear
+     plan is what a cheaper model needs. If `Pare build model` is set, say
+     that the build will use it, and start any build session on it. If it is
+     not set, say which model a session started from here would run on, and
+     that a cheaper one is fine, so the person can choose before the first
+     phase and not after.
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
      stage's one targeted re-check applies. Then rebuild the page and show it

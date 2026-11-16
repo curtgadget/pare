@@ -1,0 +1,65 @@
+{
+  "title": "Reading list app: a new look for the home screen",
+  "intro": "The look comes first, as pictures. My pick is selected. Change it if another one is more you.",
+  "decisions": [
+    {
+      "id": "d1",
+      "look": true,
+      "question": "Which direction should the home screen take?",
+      "context": "Each picture is the real first screen, with the real headline. The grey blocks stand in for book covers.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Paper",
+          "detail": "Black serif type on white. The book covers supply all the colour.",
+          "recommended": true,
+          "why": "The covers are the most colourful thing people own here, and this is the only direction that gets out of their way.",
+          "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='White page, black serif headline, book covers on the right'><rect width='640' height='280' fill='#ffffff'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#161616'>Your reading,</text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#161616'>one book at a time</text><rect x='36' y='160' width='132' height='38' rx='8' fill='#161616'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#b9b2a6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#b9b2a6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#b9b2a6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#b9b2a6' opacity='.5'/></svg>"
+        },
+        {
+          "id": "b",
+          "label": "Lamp-lit",
+          "detail": "Dark page, warm light type. Feels like reading at night, and costs contrast on covers.",
+          "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Dark page, warm cream headline, book covers on the right'><rect width='640' height='280' fill='#16171b'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>Your reading,</text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>one book at a time</text><rect x='36' y='160' width='132' height='38' rx='8' fill='#f3ead8'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#5a5648'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#5a5648' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#5a5648' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#5a5648' opacity='.5'/></svg>"
+        },
+        {
+          "id": "c",
+          "label": "Index card",
+          "detail": "Pale blue ground, plain sans type. Tidy and a little clinical.",
+          "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Pale blue page, dark blue sans headline, book covers on the right'><rect width='640' height='280' fill='#e9eef3'/><text x='36' y='92' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>Your reading,</text><text x='36' y='130' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>one book at a time</text><rect x='36' y='160' width='132' height='38' rx='8' fill='#1d2b3a'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#aab8c6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#aab8c6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#aab8c6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#aab8c6' opacity='.5'/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "Does the new look reach every screen at once?",
+      "context": "The home screen is built first and shown to you before anything else changes.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Home first, then the rest",
+          "detail": "You see one real screen and react before four more are built.",
+          "recommended": true,
+          "why": "If the look is wrong, one screen is cheap to change and five are not."
+        },
+        {
+          "id": "b",
+          "label": "All five together",
+          "detail": "One release. Nothing to look at until the end."
+        }
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "id": "m0",
+      "what": "This is a medium job: two reviewers will read the plan once.",
+      "why": "They check that it can be built. Whether you like it is checked by showing you. Files are kept in docs/pare/new-look."
+    },
+    {
+      "id": "m1",
+      "what": "The layout of each screen stays as it is.",
+      "why": "You asked about the look, and moving things makes the two harder to judge apart."
+    }
+  ]
+}

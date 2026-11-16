@@ -71,7 +71,9 @@ returns more findings without making the build any safer.
 6. Write `check.md`: the three piles, one line per item, with which reviewer
    raised it, and which model the reviewers ran on. If that was not the
    strongest the harness offers, say so in the verdict, so the preview page
-   carries it. Keep the reviewers' raw reports out of chat.
+   carries it. For work judged by looking, add one line: the reviewers
+   checked that the plan can be built, not that the result will be liked.
+   Keep the reviewers' raw reports out of chat.
 
 7. Re-check in two cases only, and once at most for each reviewer.
 

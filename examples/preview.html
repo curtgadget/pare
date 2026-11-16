@@ -61,6 +61,9 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare .p-prev{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--p-soft);font-size:14px}
 .pare .p-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
 .pare .p-opt{display:block;position:relative;border:1px solid var(--p-ctl);border-radius:10px;padding:12px 12px 12px 38px;cursor:pointer;background:var(--p-card)}
+.pare .p-opts.p-look{grid-template-columns:1fr;gap:14px}
+.pare .p-look .p-visual{margin:10px 0 8px;border:1px solid var(--p-ctl);border-radius:8px;background:var(--p-card)}
+.pare .p-look .p-visual img,.pare .p-look .p-visual svg{display:block;width:100%}
 .pare .p-opt:hover{border-color:var(--p-pick)}
 .pare .p-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pare .p-opt::before{content:"";position:absolute;left:12px;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--p-ctl);background:var(--p-card)}
@@ -222,7 +225,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     if(d.context)fs.appendChild(h('p',{cls:'p-ctx',text:d.context}));
     if(d.previously)fs.appendChild(h('p',{cls:'p-prev',text:'Decided before: '+d.previously}));
     if(d.visual)fs.appendChild(h('div',{cls:'p-visual',html:d.visual}));
-    var opts=h('div',{cls:'p-opts'});
+    var opts=h('div',{cls:d.look?'p-opts p-look':'p-opts'});
     (d.options||[]).forEach(function(o){
       var input=h('input',{type:'radio',name:'pare-'+d.id,value:o.id});
       if(o.recommended)input.checked=true;
