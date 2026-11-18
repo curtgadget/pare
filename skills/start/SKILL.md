@@ -33,7 +33,8 @@ whenever the person asks what is built, what is left or what to merge next.
 
    - **Small**: fits one sitting, touches a few files, involves no choice a
      user of the product would notice. Do not run Pare. Say so and do the
-     work, using plan mode if the harness has it.
+     work, using plan mode if the harness has it. If it changes how
+     something looks, show the person the result when it is built.
    - **Medium**: a feature with real choices. Most work is this.
    - **Large**: it touches stored data, money or sign-in, or something that
      cannot easily be taken back once people have it, or the project marks
@@ -45,7 +46,7 @@ whenever the person asks what is built, what is left or what to merge next.
 
    Then ask what the person will judge the result by. If the honest answer
    is "how it looks", as with a redesign, a visual style or a brand mark,
-   this is a look-first run whatever its size. A plan and its reviewers can
+   a medium or large job is a look-first run. A plan and its reviewers can
    say whether a thing can be built, not whether the person will like it.
    So the look goes in front of them twice before most of the work is spent:
    as the first decision, in pictures, and as one real screen at the end of

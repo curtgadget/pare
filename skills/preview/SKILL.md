@@ -76,7 +76,8 @@ them that as a picture, and asks once.
      fresh session started somewhere else may not see the plan.
 
      Give the phase 1 start prompt and end the run. Building starts in a
-     fresh session, on the model the plan suggests for phase 1.
+     fresh session, on the model the plan suggests for phase 1, or on the
+     `Pare build model` if the project sets one.
 
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check

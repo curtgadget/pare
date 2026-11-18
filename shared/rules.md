@@ -74,7 +74,7 @@ over one, say so and why in one line.
 | `plan.md` | 500 words per phase, not counting "Files" and "Relies on" |
 | A phase | one sitting, one pull request, product still works |
 | Reviewers | 3 at most, run once, in parallel |
-| Findings per reviewer | 7, each 60 words or fewer |
+| Findings per reviewer | 7, each with 40 words of evidence and a 30-word fix at most |
 | Re-check | one per reviewer at most, in the two cases the check stage names |
 | Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each, 40 pieces of wording |
 | A chat message | about 150 words |
