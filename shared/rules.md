@@ -112,6 +112,7 @@ work gets its own folder, so nothing is overwritten.
 | `plan.md` | plan | The build plan, in phases | Removed |
 | `check.md` | check | What the reviewers found and what was done about it | Removed |
 | `preview.json` | preview | The preview page's data | Removed |
+| `run.json` (ChatGPT/Codex) | plan/build | Phase PRs, chats, scoped decisions and pending release/monitoring state | Kept |
 
 Built pages are never saved here; see `surfaces.md`.
 

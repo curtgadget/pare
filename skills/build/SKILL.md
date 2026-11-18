@@ -1,6 +1,6 @@
 ---
 name: build
-description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh session, verifies it against that phase's "done when" list, and reports briefly. Use when the user says "build phase N of <path>/plan.md" or asks to build from a Pare plan.
+description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh session, verifies it against that phase's "done when" list, and reports briefly. Use when the user says "build phase N of path/to/plan.md" or asks to build from a Pare plan.
 ---
 
 # Build: one phase, one fresh session
@@ -8,6 +8,10 @@ description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh se
 Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
+
+In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
+PR/release states and authorized fresh-chat handoffs. Keep those details in
+that adapter rather than recreating a workflow in each chat.
 
 Long sessions cost more than they appear to, because every turn re-reads
 everything before it. A phase built in a fresh session that reads only the
@@ -27,7 +31,10 @@ long design conversation. It also proves the plan can stand on its own.
    stands: merged, open, or not started. Follow the plan's "Shipping" line. If
    that line expects the earlier phase to be merged and it is not, say so and
    ask whether to wait or to build on top of it, with the cost of each. Do not
-   stack quietly.
+   stack quietly. In ChatGPT/Codex, reconcile `run.json` with live PR facts
+   and the authoritative plan first. Distinguish a review-ready PR from its
+   merge/release holds. Later scoped user instructions override earlier
+   holds only for the phases they name.
 
 4. Build the phase and write the tests it names. Use the plan's "Wording"
    for any text people will see.
@@ -57,6 +64,10 @@ long design conversation. It also proves the plan can stand on its own.
    direction has changed: take what they said back to the look question in
    Decide. Do not go on to phase 2 and do not patch the look phase by phase.
 
+   In ChatGPT/Codex, save phase facts, tested commit, remaining checks and
+   monitoring ownership to `run.json`. Keep this ledger when closing the run;
+   do not mark a release complete just because implementation is complete.
+
 8. If this was the last phase, close the run as "Closing a run" in
    `<Pare root>/shared/rules.md` describes, in this phase's own change. Close
    it even if what it built is waiting on something outside the run.
@@ -67,7 +78,9 @@ long design conversation. It also proves the plan can stand on its own.
 
 10. Handing on. If your harness can start a fresh session, offer once to
     start the next phase when the plan's "Shipping" line allows it, and do
-    it when the person says so, never before. Start it on the
+    it when the person says so, never before. In ChatGPT/Codex use the
+    ledger-generated handoff action and dispatch/recovery procedure in
+    `shared/codex.md`, including detection of an already-started chat. Start it on the
     `Pare build model` if one is set. Give the new session the plan's start prompt
     and at most three lines the plan does not hold: where this phase stands
     (merged, open, held) and anything the person has just decided. Better

@@ -190,6 +190,22 @@ same work.
 Any stage also works alone. `/pare:decide` is useful whenever several
 decisions need your answer at once, and `/pare:check` will read any plan.
 
+## ChatGPT and Codex runs
+
+Pare keeps a small `run.json` beside the plan so a fresh chat can reconcile
+phase PRs, branches, tested commits and release holds with current facts.
+Review readiness, permission to merge and release readiness are separate:
+a completed PR can be ready for review while its release is held.
+
+Decision and preview pages use a maintained ChatGPT renderer with restored
+choices and a copy fallback. A **Start phase N in a fresh chat** action sends
+a request back to the current chat. The agent creates the new chat only after
+your explicit request, carrying the plan location and chosen build model.
+The originating chat can continue monitoring an authorized deployment.
+
+See [the Codex workflow](shared/codex.md) for ledger commands and recovery,
+and [compatibility checks](docs/codex-validation.md) for what is tested.
+
 ## Which model to use where
 
 Planning is a small part of a run's cost and most of its judgment. Building is
@@ -330,14 +346,17 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.7.0.
+Version 0.8.0.
 
 - **Proven:** four runs on real work in Claude Code, 30 phases in all, most
   built on a cheaper model. A large job with all three reviewers. A trial
   phase before the build. The wording section, the shipping line and the
   release route as a decision. Handing a phase on. Closing a run. A run
   started from inside another.
-- **Loads and runs one stage:** ChatGPT desktop with Codex, and OpenCode.
+- **Observed in ChatGPT/Codex:** planning, three fresh reviewers, decision and
+  preview submissions, and phases 1–3 of the journal-prompts run. Phase 4 was
+  in progress at observation; see [validation details](docs/codex-validation.md).
+- **Loads and runs one stage:** OpenCode.
 - **Not yet proven:** everything about work judged by looking, which was
   written after a run that got it wrong: the look as the first decision in
   pictures, one real screen, and the third stop. The build model setting.
