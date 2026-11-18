@@ -27,6 +27,11 @@ stage alone, skip one, or replace one.
 | Preview | `/pare:preview` | One page showing what will change, before anything is built |
 | Build | `/pare:build` | One phase per fresh session, verified against its "done when" list |
 
+`/pare:status` is not a stage. Ask it at any point, or just ask "where are
+we?", and it shows which phases are built, open, merged or waiting, and what
+to merge next. It looks that up from your code host each time, so it cannot
+be out of date.
+
 `/pare:start` sizes the job and runs the stages in order. For small jobs it
 tells you to skip Pare and just build.
 
@@ -110,6 +115,14 @@ saw a single screen, and they hated it. The reviewers had passed the plan,
 correctly: it could be built. Nobody had asked the only question that
 mattered in a way that could be answered.
 
+Six more runs followed in two days, five in Claude and one in ChatGPT. The
+look-first path, written after that failure, ran three times. Twice the
+pictures were made from real material, and it worked: one person overrode
+Pare's pick after seeing them. Once the look was a painted one and the
+pictures were line sketches, and it did not: the real look was found later,
+in a design tool, after two phases had been built. That run was planned
+three times.
+
 The second run also showed where Pare was thin. The person typed about 80 messages during
 the build, and some 35 of them only moved the work along: merge this, it is
 merged, start the next phase. Pare had chosen how the work would ship as a
@@ -144,7 +157,14 @@ something we measured or something that went wrong.
 | Pare never hands a decision to chance or to another tool | Its pre-selected answer to that question was to let a design tool draw the look at random |
 | Work judged by looking stops after one real screen | The reviewers could say the plan was buildable. Only the person could say whether they liked it, and nobody showed them. |
 | A release step must have been done here before, or be marked untried | A plan told the person to check a test update that no phone was set up to receive |
-| The model that builds is a setting | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
+| Where a run stands is looked up, never saved | "What phases are left?" and "what order do I merge these?" were asked in every run of three or more phases. Each session's own idea of the run was a copy, and the copies were stale. |
+| A painted or illustrated look is chosen from a real mock-up | A look chosen from line sketches was rebuilt twice after the person made a real mock-up elsewhere. Where the pictures were real frames and real art, the same page worked. |
+| Look-first plans end with a tuning phase | Six rounds of reactions fed into one finished phase's session cost more than any phase, and collided with the two phases still building |
+| A job is large only if it touches data, money, sign-in or something hard to undo | Eight runs in a row were sized large, including a two-phase tidy-up, so the size meant nothing |
+| Pictures from a build go in the chat or the pull request | Screenshots saved into run folders put 45 MB into one repository's main branch |
+| A build note is only for what a later phase needs | One plan grew to 9,400 words and 38 notes, and every fresh session read all of it |
+| Changing direction either amends the run or replaces it | "Should we replan here, or start fresh?" had no answer, and one feature ended up with three run folders |
+| The plan suggests a model for each phase | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
 | Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
 
 ## Install
@@ -243,7 +263,7 @@ Start a new session afterwards so the commands load.
 See [the harness guide](docs/harnesses.md) for OpenCode installation,
 platform details and dated test evidence. ChatGPT/Codex has been used for
 planning, decision and preview submissions, and multiple build phases. A
-complete end-to-end run of the new 0.8.0 workflow is still unproven; individual
+complete end-to-end run of the workflow added in 0.8.0 is still unproven; individual
 page and automated checks do not establish that on their own.
 
 ## Use
@@ -276,12 +296,19 @@ same work.
 Any stage also works alone. `/pare:decide` is useful whenever several
 decisions need your answer at once, and `/pare:check` will read any plan.
 
+If you change your mind once the build has started, say so. Pare either
+amends the run in place, when what is built still stands, or closes it as
+"replaced by" and starts a new one that keeps your earlier answers.
+
 ## ChatGPT and Codex runs
 
-Pare keeps a small `run.json` beside the plan so a fresh chat can reconcile
-phase PRs, branches, tested commits and release holds with current facts.
-Review readiness, permission to merge and release readiness are separate:
-a completed PR can be ready for review while its release is held.
+Here Pare also keeps a small `run.json` beside the plan, so a fresh chat can
+check phase pull requests, branches, tested commits and release holds
+against current facts. Ready for review, allowed to merge and ready to
+release are kept apart: a finished pull request can be ready for review
+while its release is held. This record has not yet been through a whole run.
+`/pare:status` works here as everywhere, and where the record and the code
+host disagree, the code host is right.
 
 Decision and preview pages share the original Pare design with Claude.
 ChatGPT adds saved-choice restoration and submission through its chat bridge,
@@ -304,7 +331,7 @@ planning was about a tenth of the tokens, and in the second about a sixth.
 | Look | Any capable model | It gathers and draws |
 | Decide, Plan | The strongest you have | What to recommend, and being right about the existing code |
 | Check | The strongest you have, for the reviewers | They are the safety net |
-| Build | A cheaper model is fine | Each phase starts fresh from a plan that has been checked |
+| Build | The plan suggests one for each phase | The strongest where a phase sets a look or carries the riskiest assumption, a cheaper one where the plan leaves little to judge |
 
 We tested this once. A mid-tier model built a phase from an existing plan as
 well as the strongest model did. Given the planning, it followed every step of
@@ -317,6 +344,12 @@ The second run did the same thing for real: 16 phases built on a mid-tier
 model from plans checked by reviewers. One catch: a session started by another
 session usually inherits its model, so a design started from inside a build
 runs on the builder's model unless you choose otherwise.
+
+Later runs showed the other side. Phases that set a look, built on the
+strongest model, cost between two and ten times what mechanical phases cost
+on a mid-tier one, and nobody had chosen that. So the plan now suggests a
+model for each phase, and the preview page shows them where you can change
+them. `Pare build model` still sets one model for everything.
 
 ## When not to use it
 
@@ -380,9 +413,9 @@ Pare is meant to be taken apart.
 plugin.json       the portable manifest
 adapters/         installers for harnesses with no plugin format (OpenCode)
 docs/             how Pare runs in each harness, and this page's images
-skills/           start, look, decide, plan, check, preview, build
+skills/           start, look, decide, plan, check, preview, build, status
 agents/           the three built-in reviewers
-shared/           house rules, reviewer contract, surfaces
+shared/           house rules, reviewer contract, surfaces, the ChatGPT guide
 templates/        the page behind the decision page and the preview page
 scripts/          build_page.py, pack.py, screenshots.py (Python standard library only)
 examples/         sample data for the pages, and the pages built from it
@@ -433,21 +466,23 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.8.0.
+Version 0.9.0.
 
-- **Proven:** four runs on real work in Claude Code, 30 phases in all, most
-  built on a cheaper model. A large job with all three reviewers. A trial
-  phase before the build. The wording section, the shipping line and the
-  release route as a decision. Handing a phase on. Closing a run. A run
-  started from inside another.
-- **Observed in ChatGPT/Codex:** planning, three fresh reviewers, decision and
-  preview submissions, and phases 1–3 of the journal-prompts run. Phase 4 was
-  in progress at observation; see [validation details](docs/codex-validation.md).
+- **Proven in Claude Code:** nine runs on real work, more than 50 phases,
+  on three models. All three reviewers. A trial phase before the build.
+  The wording section, the shipping line and the release route as a
+  decision. The look as the first decision, in pictures, and the stop after
+  the first real screen. Handing a phase on. Closing a run. A run started
+  from inside another.
+- **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
+  reviewers and both pages answered in the chat, before the saved record
+  existed. See [validation details](docs/codex-validation.md).
 - **Loads and runs one stage:** OpenCode.
-- **Not yet proven:** everything about work judged by looking, which was
-  written after a run that got it wrong: the look as the first decision in
-  pictures, one real screen, and the third stop. The build model setting.
-  Medium jobs with two reviewers. A whole run in a terminal.
+- **Not yet proven:** `/pare:status`. Asking for a real mock-up before
+  planning a painted look. The tuning phase and its list. A model suggested
+  per phase. Amending or replacing a run. The saved record in ChatGPT.
+  Medium jobs with two reviewers, which the old sizing words never chose.
+  A whole run in a terminal.
 
 What goes wrong on each real run is fed back in here.
 

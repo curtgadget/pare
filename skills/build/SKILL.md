@@ -9,9 +9,8 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
-In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
-PR/release states and authorized fresh-chat handoffs. Keep those details in
-that adapter rather than recreating a workflow in each chat.
+In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
+changes at this stage.
 
 Long sessions cost more than they appear to, because every turn re-reads
 everything before it. A phase built in a fresh session that reads only the
@@ -31,20 +30,27 @@ long design conversation. It also proves the plan can stand on its own.
    stands: merged, open, or not started. Follow the plan's "Shipping" line. If
    that line expects the earlier phase to be merged and it is not, say so and
    ask whether to wait or to build on top of it, with the cost of each. Do not
-   stack quietly. In ChatGPT/Codex, reconcile `run.json` with live PR facts
-   and the authoritative plan first. Distinguish a review-ready PR from its
-   merge/release holds. Later scoped user instructions override earlier
-   holds only for the phases they name.
+   stack quietly.
+
+   If this session is on a different model from the one the phase suggests,
+   say so in one line and carry on. If the phase stalls or its checks keep
+   failing on a cheaper model, stop and say it should restart one step up.
 
 4. Build the phase and write the tests it names. Use the plan's "Wording"
-   for any text people will see.
+   for any text people will see, and build to the picture the phase names,
+   if it names one. When you open the pull request, put this line in its
+   description, so the run can be found later without anyone remembering it:
+   `Pare: <run name>, phase N`.
 
 5. When the plan turns out to be wrong, for example a "Relies on" fact is
    false:
 
    - If the fix is obvious and stays inside this phase, make it, and add one
      line to the phase in `plan.md`: "Changed while building: <what>, because
-     <why>".
+     <why>". Write that line only for something a later phase needs to know:
+     a fact that turned out false, a decision that moved, a name another
+     phase will look for. How you built it belongs in the pull request. Every
+     fresh session reads every note.
    - If it changes what people get, another phase, or a decision in
      `brief.md`, stop and ask, with your pick. When the answer changes later
      phases, rewrite those phases in `plan.md` now, in this phase's change.
@@ -57,16 +63,22 @@ long design conversation. It also proves the plan can stand on its own.
 7. Verify every "Done when" line for real: run it and look at it. Report each
    as passed, failed or could not check. Never round up. When the phase
    changes what people see, show them: put a picture of the real screen in
-   your report. A check that passes is not a look.
+   your report or in the pull request. A check that passes is not a look. Do
+   not save pictures into the run folder or commit them. They are evidence
+   for today, not part of the product.
 
    If this is phase 1 of work judged by looking, stop here and wait for the
    person's reaction, and do not hand on. If they do not like it, the
    direction has changed: take what they said back to the look question in
    Decide. Do not go on to phase 2 and do not patch the look phase by phase.
 
-   In ChatGPT/Codex, save phase facts, tested commit, remaining checks and
-   monitoring ownership to `run.json`. Keep this ledger when closing the run;
-   do not mark a release complete just because implementation is complete.
+   A reaction to something an earlier phase built is not this phase's work.
+   Fix it here only if it is a line or two in a file you are already
+   changing, or it blocks the person. Otherwise add it to the run's tuning
+   list (see the Plan stage) and say so in one line. If the plan has no
+   tuning phase, say that it is a piece of work of its own and offer to
+   start it fresh. Six fixes fed one at a time into an old session cost more
+   than the phase did, and collide with the phases still building.
 
 8. If this was the last phase, close the run as "Closing a run" in
    `<Pare root>/shared/rules.md` describes, in this phase's own change. Close
@@ -78,10 +90,9 @@ long design conversation. It also proves the plan can stand on its own.
 
 10. Handing on. If your harness can start a fresh session, offer once to
     start the next phase when the plan's "Shipping" line allows it, and do
-    it when the person says so, never before. In ChatGPT/Codex use the
-    ledger-generated handoff action and dispatch/recovery procedure in
-    `shared/codex.md`, including detection of an already-started chat. Start it on the
-    `Pare build model` if one is set. Give the new session the plan's start prompt
+    it when the person says so, never before. Start it on the model that
+    phase suggests in the plan, or on the `Pare build model` if the project
+    sets one. Give the new session the plan's start prompt
     and at most three lines the plan does not hold: where this phase stands
     (merged, open, held) and anything the person has just decided. Better
     still, write that into `plan.md` first. Do not retell the plan. The new

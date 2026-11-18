@@ -35,7 +35,9 @@ out of problems. Each rule protects their attention or their budget.
    against it, bring it back as a question, with the evidence and your pick.
 10. **Show a look, never describe it.** A choice about how something looks
     carries a picture for every option, made from the person's real content.
-    "Quiet and personal" is not something anyone can choose.
+    "Quiet and personal" is not something anyone can choose. Neither is a
+    line drawing of a painting: where the look depends on artwork, the
+    picture is a real mock-up.
 11. **Their decision is never handed to chance or to another tool.** "Let the
     generator choose" and "trust the skill" are not options you may offer,
     let alone recommend. If a tool the person asked for will make choices
@@ -92,7 +94,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
 | `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
-| `Pare build model` | Model for build sessions that a Pare session starts | the starting session's, named out loud |
+| `Pare build model` | One model for every build phase, overriding the plan's suggestions | the plan suggests one per phase |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare keep` | `brief` or `all`: what stays in the run folder once the build is done | `brief` |
@@ -112,9 +114,15 @@ work gets its own folder, so nothing is overwritten.
 | `plan.md` | plan | The build plan, in phases | Removed |
 | `check.md` | check | What the reviewers found and what was done about it | Removed |
 | `preview.json` | preview | The preview page's data | Removed |
+| `mockups/` | decide, or the person | The pictures the build follows | Left alone |
 | `run.json` (ChatGPT/Codex) | plan/build | Phase PRs, chats, scoped decisions and pending release/monitoring state | Kept |
 
-Built pages are never saved here; see `surfaces.md`.
+Built pages are never saved here; see `surfaces.md`. Neither are pictures
+taken during the build. Those go in the chat or the pull request.
+
+Where phases stand is not kept in the folder at all. It is looked up from
+the code host when someone asks (the `pare:status` skill), because a saved
+copy is out of date as soon as something merges.
 
 ## Closing a run
 
@@ -130,14 +138,18 @@ phase's own change:
 1. Add an `## Outcome` section to `brief.md`: the date, what was built in one
    or two sentences, where to find it (the pull requests or commits), and any
    decision that changed during the build, with why.
-2. Remove the files marked "Removed" above, and any built pages or fragments
-   left in the folder from earlier versions of Pare. Remove only those named
-   files. Anything else in the folder belongs to the person or the project:
-   leave it.
+2. Remove the files marked "Removed" above, any built pages or fragments
+   left in the folder from earlier versions of Pare, and any pictures a
+   build saved there. Remove only those. Anything else in the folder belongs
+   to the person or the project: leave it.
 3. Say in one line that the run is closed and that the removed files are
    still in version control history.
 
 If the project sets `Pare keep: all`, add the outcome and remove nothing.
+
+A run that was replaced is closed the same way, before the run that replaces
+it starts. Its outcome says what was built, what is being kept, and which
+run replaced it.
 
 Close the run when the last phase is built, even if what it built is waiting
 on something outside the run: a release, someone's approval, more batches

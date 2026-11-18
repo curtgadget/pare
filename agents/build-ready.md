@@ -27,8 +27,12 @@ Read the plan as the person who has to build it tomorrow, one phase at a time.
   "appropriately" and "etc". Where the plan leaves the builder to choose
   between behaviours a user would notice, that is a finding.
 - Try each "Done when" check in your head. Can it be performed as worded, with
-  what the phase has built so far? A check that cannot be run, or passes
-  whether or not the work is right, is a finding.
+  what the phase has built so far and with what is to hand today: the build
+  of the product that exists, and the accounts, devices and services a
+  builder can reach? A check that needs a release nobody has cut, a device
+  nobody has, or a state the product cannot be put in, is a finding. Say
+  what is missing. So is a check that passes whether or not the work is
+  right.
 - Check the order. Does each phase leave the product working? Does any phase
   need something a later phase builds?
 - Check the named tests can test what they claim, given how the project's

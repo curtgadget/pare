@@ -58,7 +58,8 @@
         "Pick a book, force-quit, reopen: the book is there",
         "Picking a second book replaces the first, with no duplicate"
       ],
-      "relies": "The save call the library screen already uses"
+      "relies": "The save call the library screen already uses",
+      "model": "Strongest: it changes when people's work is saved"
     },
     {
       "id": "p2",
@@ -69,7 +70,8 @@
         "A new account sees exactly two screens",
         "The reading goal can be set from Settings",
         "People already part-way through setup are not sent back to the start"
-      ]
+      ],
+      "model": "Cheaper: screens only, the plan leaves little to judge"
     },
     {
       "id": "p3",
@@ -78,7 +80,8 @@
       "size": "small",
       "done": [
         "One saved query shows finished setups per week, before and after"
-      ]
+      ],
+      "model": "Cheaper: one counter and one chart"
     }
   ],
   "wording": [

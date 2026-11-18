@@ -23,6 +23,10 @@ something both of you can point at.
    - **A system or data change**: the handful of files on the path, drawn as
      boxes and arrows.
    - **"Is this working?"**: the numbers the project already collects.
+   - **A look**: what there is to build to. A mock-up, a design file,
+     reference art, the brand's own material. List what you find in
+     `reading-list.md`. If there is nothing, say so under the picture. The
+     Decide stage will need it.
 
    As you go, write `reading-list.md` in the run folder: each file worth
    reading and one line on why. Later stages and the reviewers work from this

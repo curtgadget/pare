@@ -9,9 +9,8 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
-In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
-PR/release states and authorized fresh-chat handoffs. Keep those details in
-that adapter rather than recreating a workflow in each chat.
+In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
+changes at this stage.
 
 A plan fails in two ways. Too thin, and the builder has to make decisions. Too
 long, and nobody can hold it in their head, including the reviewers. Aim
@@ -35,11 +34,19 @@ between the two: every decision made, and no prose that repeats the brief.
    chose, and its "Done when" ends with "shown to the person, and they said
    to carry on". Every later phase depends on it.
 
+   Such a plan also ends with a tuning phase. A look is finished by reacting
+   to the real thing, on real devices, and those reactions arrive while
+   other phases are still building. The tuning phase is where they are
+   fixed, together, in a fresh session, once the phases they touch have
+   merged. It has no list of changes in advance: it works through the
+   tuning list.
+
 4. Write `plan.md`:
 
    ```
    # Plan: <name>
    Brief: ./brief.md
+   Pictures: ./mockups, if the build follows pictures. Leave out otherwise.
    Shipping: how the phases reach the main branch.
 
    ## Phases at a glance
@@ -54,6 +61,8 @@ between the two: every decision made, and no prose that repeats the brief.
    - Done when: checks someone can actually perform, including one in the
      running product. Name the check, not today's number: "the full check
      passes", not "14 of 14 pass".
+   - Builds to: the picture this phase follows, if there is one.
+   - Model: the model you suggest for this phase, and why in a few words.
    - Start prompt: one line that begins this phase in a fresh session,
      for example "Build phase 2 of docs/pare/<name>/plan.md".
 
@@ -99,11 +108,19 @@ between the two: every decision made, and no prose that repeats the brief.
    the way a phase does. The recipe outlives the run, so it is a project
    document, not one of Pare's files.
 
-   In ChatGPT/Codex, distinguish implementation acceptance, review readiness,
-   merge holds and release validation in Shipping. Give each hold its actual
-   clearing condition. Initialize `run.json` once the plan settles, recording
-   dependencies, model choice and phase-specific release targets/holds as
-   described in `shared/codex.md`.
+   **Model.** Suggest the cheapest model that will do each phase well. A
+   phase that sets a look, or carries the plan's riskiest assumption, earns
+   the strongest. A phase where the plan leaves little to judge does not.
+   Name the models this harness offers; if you do not know them, write
+   "strongest" or "cheaper". The person can change any of them on the
+   preview page. A project's `Pare build model` setting overrides them all.
+
+   **The tuning list.** Keep it where every session can see it without
+   waiting for a merge: one issue on the project's tracker, titled
+   "Tuning: <run name>", with a line for each reaction saying what is wrong,
+   where it was seen and which phase built it. Where there is no tracker,
+   use a "Tuning list" section at the end of `plan.md`. Say in "Shipping"
+   which of the two this run uses.
 
 5. Put no code in the plan. Names, shapes of data and rules are fine.
 

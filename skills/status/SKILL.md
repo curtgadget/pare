@@ -1,0 +1,67 @@
+---
+name: status
+description: Shows where a Pare run stands, looked up live. Which phases are not started, being built, open, merged or waiting, what order to merge in, and what the next move is. Use when the user asks "where are we", "what's left", "what phases remain", "what order do I merge these", or asks about the progress of a Pare run. Changes nothing.
+---
+
+# Status: where the run stands
+
+Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, the Pare root is the folder two levels above this skill's folder.
+Paths written `<Pare root>/...` start there.
+
+A run is built across many sessions, and the person loses track of it before
+the sessions do. Each session's own idea of the run is a copy, and copies go
+stale the moment something merges elsewhere. So status is never remembered
+and never saved. It is looked up, every time, from the place that knows.
+
+1. Find the run. Use the one the person named. Otherwise look in the Pare
+   folder for run folders whose `brief.md` has no "Outcome". One: use it.
+   Several: give each a single line and the table for the one this session
+   has been working on. Do not ask which.
+
+2. Read only the "Phases at a glance" table and the "Shipping" line of
+   `plan.md`, from the main branch as it is now, not from this checkout if
+   the two differ. If `brief.md` has an "Outcome", the run is closed: say
+   what was built and stop.
+
+3. Look each phase up where the truth is.
+
+   - Ask the project's code host, through its command line tool or a
+     connector, for pull requests whose description carries the line
+     `Pare: <run name>, phase N`. Build writes that line.
+   - A run started before that line existed has none. Match on the run's
+     name and "phase N" in titles and branch names, and mark those rows
+     "best guess".
+   - With no code host to ask, use the repository itself: branches, and the
+     history of the main branch. Say that this is all you could see.
+
+   Do not answer from this conversation, from a hand-over note, or from any
+   file that records where phases stand. Those are the copies.
+
+4. Show one table.
+
+   | # | What people get | Where it stands | Waiting on |
+
+   "Where it stands" is one of: not started; being built (a branch, no pull
+   request); open, with its number, and "draft", "checks failing" or
+   "conflicts" if so; merged. "Waiting on" names who or what: you to merge,
+   phase 2 to merge first, the checks, your reaction to the first screen.
+
+5. Under the table, three lines at most:
+
+   - The next move, in one sentence.
+   - If more than one pull request is open, the order to merge them in,
+     taken from the plan's "Depends on" column, and which will need
+     bringing up to date after the one before it merges.
+   - Anything the "Shipping" line says is still held, such as a release or
+     someone's approval. Merged is not released. If the run has a tuning
+     list, say how many items are on it.
+
+6. Change nothing. Status does not merge, close, start a phase or edit the
+   plan. If every phase is merged and the run was never closed, say so and
+   offer to close it.
+
+In ChatGPT or Codex a run may also have a `run.json`. Read its holds and
+pending checks into the "Waiting on" column. Where it disagrees with the code
+host about what is open or merged, the code host is right: say the record is
+behind.

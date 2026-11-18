@@ -104,6 +104,7 @@
       var main=h('span',null,h('span',{cls:'p-label',text:p.name}));
       if(p.visual)main.appendChild(h('div',{cls:'p-visual',html:p.visual}));
       if(p.gets)main.appendChild(h('p',{cls:'p-detail',text:p.gets}));
+      if(p.model)main.appendChild(h('p',{cls:'p-detail',text:'Suggested model: '+p.model}));
       var row=h(more?'summary':'div',{cls:'p-ph'},h('span',{cls:'p-num',text:String(n+1)}),main,SIZE[p.size]?h('span',{cls:'p-chip',text:SIZE[p.size]}):h('span'));
       var li=h('li');
       if(more){

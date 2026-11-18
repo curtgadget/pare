@@ -1,10 +1,9 @@
 # ChatGPT / Codex compatibility checks
 
-## Observed Therabasics run — November 17, 2026
+## Observed run — November 17, 2026
 
-The journal-prompts run (#837) supplied five chats: planning in “Check Applama
-MCP access”, “Build journal prompts phase 1”, “Journal prompts — phase 2”,
-“Build journal prompts phase 3”, and “Build journal prompts phase 4”. These
+One real run, a four-phase feature in a phone app, supplied five chats: one
+for planning and one for each build phase. These
 are one run, not five independent trials. The fourth phase was still in
 progress when the observations below were collected.
 
@@ -19,11 +18,9 @@ progress when the observations below were collected.
 - Local plans/checkouts lagged merged work. The user requested a main sync,
   questioned a draft PR, and later overrode a phase-specific release hold.
 
-Evidence: [planning issue](https://github.com/curtgadget/therabasics/issues/837),
-[phase 1](https://github.com/curtgadget/therabasics/pull/859),
-[phase 2](https://github.com/curtgadget/therabasics/pull/868),
-[phase 3](https://github.com/curtgadget/therabasics/pull/869), and the checked-in
-run's `check.md`. Do not label a complete end-to-end run proven from this
+Evidence: that project's planning issue, its pull requests for phases 1 to
+3, and the run's own `check.md`. The project is private, so they are not
+linked here. Do not label a complete end-to-end run proven from this
 partial record.
 
 ## Shared-design review — November 17, 2026

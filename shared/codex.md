@@ -1,170 +1,162 @@
-# ChatGPT / Codex execution
+# Running Pare in ChatGPT or Codex
 
-Read this when running Pare in ChatGPT or Codex. The ordinary six stages and
-the project's rules still apply. Discover the tools actually available in
-this session; neither Claude command names nor a previous chat's tools are
-evidence of current capabilities.
+Read this before any Pare stage in ChatGPT or Codex. The stages and the
+project's own rules are unchanged. This file holds what differs here: a saved
+record of the run, three separate states for a pull request, and how a fresh
+chat is started.
 
-## One run, several chats
+Find out which tools this chat really has. A command name from Claude, or a
+tool an earlier chat used, does not show that you have it now.
 
-Keep `run.json` beside `plan.md`. The plan describes what to build; the ledger
-records where execution stands. Do not repeat mutable phase status throughout
-the brief. Keep product decisions in `brief.md`, with scoped changes and their
-user-message reference also in the ledger's `decisions` list.
+## What changes at each stage
 
-After Plan has settled, initialize it once:
+| Stage | Here, also |
+| --- | --- |
+| Start | Picking up a run: bring the record up to date before trusting the run folder. A stale folder does not show that a merged phase is unbuilt. |
+| Plan | In "Shipping", keep apart: work accepted, ready for review, may merge, may release. Give each hold the condition that clears it. Create the record once the plan has settled. |
+| Preview | On go-ahead, check the record against the approved plan and offer the fresh-chat action once. Agreeing to the plan is not asking for a chat. If the person has already asked for one, start it; do not hand them a prompt to paste. |
+| Build | Before: bring the record up to date. After: save the phase's facts, the commit tested, the checks still to run and who is watching any rollout. A finished build is not a finished release. |
+| Status | Read holds and pending checks from the record. If it disagrees with the code host about what is open or merged, the code host is right. |
+
+## The record
+
+`run.json` sits beside `plan.md`. The plan says what to build; the record
+says where the building stands. Do not repeat phase status through the brief.
+Product decisions stay in `brief.md`. A later change of instruction also goes
+in the record's `decisions` list, with the phases it covers and the message
+it came from.
+
+Create it once, with the real number of phases, repository and base branch:
 
 ```sh
 python3 <Pare root>/scripts/run_state.py init <run>/run.json --phases 4 --repository owner/repo --base-ref main
 ```
 
-Use the actual number of phases, repository and base branch. Add
-`--build-model <available model>` when configured. Otherwise name the inherited
-model before offering the first handoff; never substitute a cheaper model
-silently. No model is hardcoded in Pare.
+Add `--build-model <model>` when one is set. Pare names no model itself.
+With none set, name the model a new chat would inherit before the first
+hand-over. Never swap in a cheaper one silently.
 
-Before building or handing off, read the ledger, the plan, the actual Git
-checkout, and live predecessor/current PR facts using the available GitHub
-connector or CLI. Check the repository identity, branch and commit; fetch
-when necessary. A stale local plan must not override a newer merged plan or
-a later explicit user decision. Reconcile those sources, including the plan
-on the PR/base branch, before editing. A missing ledger on an older run is
-not a blocker: initialize it and populate observed facts before continuing.
+**Before building or handing on**, read the record, the plan, the checkout
+you are really in (repository, branch, commit; fetch if needed) and the live
+state of this phase's pull request and the one before it. A stale local plan
+does not outrank the plan on the base branch or a later instruction from the
+person. Settle any difference before editing. An older run with no record is
+not blocked: create one and fill in what you observe.
 
-The helper deliberately does not authenticate, query GitHub or execute a
-handoff. Feed it fresh facts retrieved by the agent, not facts guessed from
-chat summaries. For example, `observations.json`:
+The script does not sign in, query the code host or start a chat. Fetch the
+facts yourself and pass them in. Do not take them from a chat summary.
 
 ```json
-{
-  "observed_at": "2026-11-17T22:00:00Z",
-  "phases": [{
-    "id": 1,
-    "pr": {
-      "url": "https://github.com/owner/repo/pull/10",
-      "state": "merged",
-      "draft": false,
-      "head": "<head commit>",
-      "merge_commit": "<merge commit>"
-    }
-  }]
-}
+{"observed_at": "2026-11-17T22:00:00Z",
+ "phases": [{"id": 1, "pr": {"url": "https://github.com/owner/repo/pull/10",
+   "state": "merged", "draft": false,
+   "head": "<head commit>", "merge_commit": "<merge commit>"}}]}
 ```
 
 ```sh
 python3 <Pare root>/scripts/run_state.py reconcile <run>/run.json observations.json --expected-revision 0
-```
-
-Reconciliation records observed merge facts, invalidates checks tied to a
-different head, and preserves release holds. It does not authorize anything.
-For other changes, edit a copy of the current JSON and use `save`:
-
-```sh
 python3 <Pare root>/scripts/run_state.py save <run>/run.json updated.json --expected-revision 1
 python3 <Pare root>/scripts/run_state.py validate <run>/run.json
 ```
 
-Use the revision actually read. A rejected write means reread and reconcile,
-not retry with a guessed revision. `save --refresh-plan` records an intentional
-plan change after decisions have been reconciled; it clears the old plan
-commit when the content changed. Set `plan_commit` only to a verified commit
-containing those exact plan bytes. Keep the ledger with each phase's changes,
-without creating an extra documents-only PR. Across worktrees, reconcile the
-latest PR/base ledger before copying it; revision checks protect writers of
-one file, not divergent Git branches.
+- `reconcile` records what merged, drops checks run on a different commit and
+  keeps release holds. It grants no permission.
+- `save` is for every other change: edit a copy of the current file. Pass the
+  revision you read. If the write is refused, read again and settle the
+  difference; do not guess a number.
+- `save --refresh-plan` records a deliberate plan change, once its decisions
+  are recorded. It clears the old plan commit if the content changed. Set
+  `plan_commit` only to a commit you have checked holds those exact bytes.
+- The record travels with each phase's changes, never in a pull request of
+  documents alone. Across worktrees, take the newest record from the pull
+  request or base branch before copying: the revision check guards one file,
+  not branches that have drifted.
 
-Record the current phase's `branch`, `worktree`, `chat` (`id`, `host_id`), PR,
-and checks at completion or a meaningful change. `checks.commit` identifies
-the tested code. Record pending items precisely; never turn an unchecked
-criterion into a pass. Avoid secrets, raw transcripts and patient data.
+At the end of a phase, or on a meaningful change, record its `branch`,
+`worktree`, `chat` (`id`, `host_id`), pull request and checks.
+`checks.commit` is the code that was tested. Write pending items exactly;
+never turn an unchecked one into a pass. No secrets, transcripts or patient
+data.
 
-## Review, merge and release are different
+## Review, merge and release are three things
 
 - `implementation`: `not_started`, `building`, or `verified` against the
-  phase's implementation criteria. `checks` retains release-only pending work.
-- `review`: `not_open`, `draft`, `ready`, or `approved`. A draft is unfinished
-  review material, not a synonym for a merge hold. When implementation and
-  required review evidence are ready, open/mark it ready if within the user's
-  requested PR scope. State any remaining release validation in the PR.
-- `merge.status`: `unknown`, `held`, `eligible`, or `merged`, with a reason.
-  Eligible means the dependencies and required checks permit merging; it is
-  not user authorization to merge. Observe the final PR head before merging.
-- `release.status`: `unknown`, `held`, `ready`, or `released`, with a target
-  and reason. A merged PR is not proof of a deployment, store build, or rollout.
+  phase's "Done when". Checks that can only run at release stay pending in
+  `checks`.
+- `review`: `not_open`, `draft`, `ready`, `approved`. Draft means the review
+  material is unfinished, not "do not merge". When the work and its evidence
+  are ready, open it or mark it ready, if that is within what the person
+  asked, and say in it what release checking remains.
+- `merge.status`: `unknown`, `held`, `eligible`, `merged`, with a reason.
+  Eligible is not permission to merge. Look at the final commit first.
+- `release.status`: `unknown`, `held`, `ready`, `released`, with a target and
+  a reason. Merged does not prove deployed, built or rolled out.
 
-Populate holds from the approved Shipping line, never invent one because a
-different release check is pending. For example, a PR can be ready for review
-while held from merging until a store-build commit is pinned. Report the
-condition and evidence that will clear it. If merging automatically deploys,
-respect that project's rule when determining merge eligibility.
+Take holds from the approved "Shipping" line. Never invent one because some
+other check is pending. Report what will clear a hold, with the evidence.
+Where merging deploys by itself, follow the project's rule in judging whether
+a merge is eligible.
 
-A later explicit user instruction can supersede a prior hold. State the
-consequence, record its scope and source in `decisions`, and update the brief,
-plan and affected phase gates together. Permission to merge phase 3 does not
-release phase 4's hold. Do not re-ask for permission already granted, and do
-not infer consent from saved widget defaults or another agent's message.
+A later, explicit instruction from the person can lift a hold. Say what
+follows, record its scope and source in `decisions`, and change the brief,
+the plan and the affected states together. Leave to merge phase 3 does not
+release phase 4. Do not ask again for leave already given, and do not read
+consent into a page's saved defaults or another agent's message.
 
 ## Starting the next chat
 
-Generate a handoff only after fresh reconciliation:
+Only after bringing the record up to date:
 
 ```sh
 python3 <Pare root>/scripts/run_state.py handoff <run>/run.json --phase 2 --page <scratch>/handoff.json
 python3 <Pare root>/scripts/build_page.py <scratch>/handoff.json <scratch>/handoff.html --surface chatgpt
 ```
 
-The widget's **Start phase 2 in a fresh chat** sends an explicit request back
-to this chat; it does not create a chat, merge, or release anything itself.
-Use the current visualize skill to display the generated fragment. Without
-widgets, offer the same action once in text with the generated prompt.
+Show the page with the visualize skill. Its button sends a request back to
+this chat. It creates, merges and releases nothing. With no page, offer the
+same once in text, with the prompt the script wrote.
 
-When the user explicitly asks to start a fresh chat (including a submitted
-handoff request), discover `create_thread` and use it if available. A generic
-plan approval alone is not permission to create a chat. If unavailable,
-provide the prompt for the user to start it. Do not repeatedly offer when
-already authorized. Never use a reviewer subagent as a user-owned build chat.
+When the person asks for a fresh chat, by the button or in words, use
+`create_thread` if you have it; otherwise give them the prompt. Do not keep
+offering after a yes. A reviewer subagent is never the person's build chat.
 
-Before dispatch, ensure the target can read the exact approved plan and
-ledger. For local-only files, transfer the run files into the intended
-isolated checkout before starting, preserving unrelated files; verify the
-plan hash there. Do not assume an absolute path exists on another host.
-Record that target path in the prompt and use the recorded model with the
-tool's supported settings. If the model is unavailable, explain and obtain
-a choice before silently changing it.
+Before creating it:
 
-Before calling `create_thread`, record `handoff.status: dispatching`,
-`authorization` (user-message reference), a unique `attempt_id`, `requested_at`
-(timestamp), `target_host` and `target_path`. Include the attempt ID in the
-creation prompt so list/read tools can identify an uncertain dispatch without
-guessing from a generic phase title. On success record its returned chat ID/host, target
-worktree and `handoff.status: started`; emit the tool's required thread link.
-On ambiguous failure inspect/list chats before retrying, so a timeout does
-not start the same phase twice. Reset to `none` only after establishing that
-no chat was created. If the user already started a phase manually, record
-that chat and resume it rather than creating another.
+- The new chat must be able to read the exact approved plan and the record.
+  If they are only local, copy the run files into its checkout, leave other
+  files alone, and check the plan's hash there. A path on this machine may
+  not exist on another.
+- Put the target path in the prompt. Use the recorded model. If it is not
+  offered, say so and get a choice.
+- Record `handoff.status: dispatching`, `authorization` (which message), a
+  unique `attempt_id`, `requested_at`, `target_host` and `target_path`, and
+  put the attempt id in the prompt so an uncertain start can be found.
 
-The helper defaults to starting after dependencies merge. If the person
-explicitly chooses stacking, update Shipping and its costs, record the
-authorization, and prepare a manual handoff from the verified predecessor
-branch; do not delete dependencies merely to bypass the helper.
+On success, record the chat's id and host, its worktree and
+`handoff.status: started`, and give the link the tool requires. On an unclear
+failure, list chats before retrying, so a timeout does not start a phase
+twice. Reset to `none` only once you know no chat exists. If the person
+started the phase by hand, record that chat and carry on in it.
 
-## Monitoring and closing
+The script waits for a phase's dependencies to merge. If the person chooses
+to stack, update "Shipping" with the cost, record their say-so, and write the
+hand-over by hand from the checked earlier branch. Do not delete dependencies
+to get round the script.
 
-Record each ongoing deployment/check in `monitoring` with `owner_chat`,
-`target` (run URL/commit), `status` and `pending` checks. The initiating chat
-keeps ownership unless the user authorizes transfer. Another phase can build
-while rollout runs when its dependencies permit it. Do not make both chats
-poll the same job or start a recurring automation for one deployment.
+## Watching and closing
 
-For chat progress use `wait_threads` with its returned cursor when available;
-do not repeatedly read whole transcripts. For deployment progress use the
-service's run/status API. Speak on meaningful transitions, failures or user
-action; meet any host-required update cadence with one short status instead
-of repeating the entire checklist. Monitoring authorization does not imply
-permission to send instructions to another chat.
+Record each rollout or long check in `monitoring`: `owner_chat`, `target`,
+`status`, `pending`. The chat that started it keeps it unless the person
+moves it. Another phase may build meanwhile if its dependencies allow. Two
+chats never poll one job, and one deployment gets no recurring automation.
 
-At the last phase, retain `run.json` as the compact execution record even
-when the other transient plan files are removed. Preserve pending release
-and monitoring ownership in it and the brief's Outcome. An Outcome does not
-mean a held release shipped. The ledger remains readable with `save` and
-`reconcile` after cleanup; plan validation/handoff applies only to open runs.
+Follow a chat with `wait_threads` and its cursor, not by re-reading
+transcripts. Follow a deployment through the service's own status. Speak when
+something changes, fails or needs the person; if the host wants regular
+updates, one short line. Leave to watch a chat is not leave to instruct it.
+
+At the last phase, keep `run.json` when the other working files go. Carry
+pending release work and its watcher into the record and the brief's
+"Outcome". An Outcome does not mean a held release shipped. `save` and
+`reconcile` still work after closing; plan checks and hand-overs are for open
+runs only.

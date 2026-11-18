@@ -9,9 +9,8 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
-In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
-PR/release states and authorized fresh-chat handoffs. Keep those details in
-that adapter rather than recreating a workflow in each chat.
+In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
+changes at this stage.
 
 Agreeing to a build is the biggest commitment in a run. A plan file is
 written for the builder, who needs every detail. The person deciding needs
@@ -39,7 +38,8 @@ open. This stage gives them that as a picture, and asks once.
      first "after" step carries the picture of the direction the person
      chose, so what they agree to build is what they picked.
    - **phases**: one entry per phase of `plan.md`: its name, what people get
-     from it, a rough size, and the top "Done when" checks. The page shows the
+     from it, a rough size, the model the plan suggests for it (`model`),
+     and the top "Done when" checks. The page shows the
      first three and tucks the checks behind a click, because they are for
      the builder more than for the person deciding.
    - **wording**: the plan's "Wording" table, as it is. The page tucks it
@@ -81,18 +81,11 @@ open. This stage gives them that as a picture, and asks once.
      request; do not open a pull request for the plan files alone. If it
      says "no", or there was no box, say in one line that a fresh session
      started somewhere else may not see the plan. Give the phase 1 start
-     prompt and end the run. Building starts in a fresh session, and a clear
-     plan is what a cheaper model needs. If `Pare build model` is set, say
-     that the build will use it, and start any build session on it. If it is
-     not set, say which model a session started from here would run on, and
-     that a cheaper one is fine, so the person can choose before the first
-     phase and not after.
+     prompt and end the run. Building starts in a fresh session, on the
+     model the plan suggests for phase 1. The page has shown the person each
+     phase's suggestion, so do not ask again. If a note on the page changed
+     one, change it in `plan.md`.
 
-     In ChatGPT/Codex, update and validate the ledger against the approved
-     plan. Offer the generated fresh-chat handoff action once. If the person
-     has already explicitly requested a new chat, perform that authorized
-     handoff now using `shared/codex.md`; do not stop at a copy-paste prompt.
-     Preview approval itself is not authorization to create a chat.
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
      stage's one targeted re-check applies. Then rebuild the page and show it

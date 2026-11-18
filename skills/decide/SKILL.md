@@ -51,6 +51,18 @@ and gets better answers.
      shape, and the page builder refuses a look decision with a missing
      picture.
 
+     A sketch can choose a layout. It cannot choose a finish. When the look
+     depends on artwork, such as painting, illustration, photography or
+     motion, your drawing will not look like the thing, and a choice made
+     from it will not survive the first real screen. Use real mock-ups: the
+     ones Look found, or ones the person makes now. If there are none, stop
+     before building the page and ask for them. Say what you need (the first
+     screen in each direction, at the quality of the finished thing), name
+     any tool this session has that could make them, and wait. This is not
+     an extra stop. It is the decision page waiting for its pictures. Save
+     the ones they choose from in the run folder's `mockups/`, since the
+     plan will name the picture each phase builds to.
+
    Never offer an option that hands the choice to chance or to another tool,
    such as "let the generator pick". If a skill or tool the person asked for
    will make choices they would notice, read how it chooses, run it if you
