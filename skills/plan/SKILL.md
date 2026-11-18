@@ -9,6 +9,10 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
+In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
+PR/release states and authorized fresh-chat handoffs. Keep those details in
+that adapter rather than recreating a workflow in each chat.
+
 A plan fails in two ways. Too thin, and the builder has to make decisions. Too
 long, and nobody can hold it in their head, including the reviewers. Aim
 between the two: every decision made, and no prose that repeats the brief.
@@ -94,6 +98,12 @@ between the two: every decision made, and no prose that repeats the brief.
    batch. Each later batch then starts in a fresh session from the recipe,
    the way a phase does. The recipe outlives the run, so it is a project
    document, not one of Pare's files.
+
+   In ChatGPT/Codex, distinguish implementation acceptance, review readiness,
+   merge holds and release validation in Shipping. Give each hold its actual
+   clearing condition. Initialize `run.json` once the plan settles, recording
+   dependencies, model choice and phase-specific release targets/holds as
+   described in `shared/codex.md`.
 
 5. Put no code in the plan. Names, shapes of data and rules are fine.
 

@@ -1,0 +1,26 @@
+name: Pare compatibility
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s tests -v
+      - run: node --check templates/page.js
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pare-browser" --no-save playwright-core@1.56.1
+          node "$RUNNER_TEMP/pare-browser/node_modules/playwright-core/cli.js" install --with-deps chromium
+      - name: Browser and chat bridge checks
+        run: PARE_PLAYWRIGHT_MODULE="$RUNNER_TEMP/pare-browser/node_modules/playwright-core" node tests/browser.cjs

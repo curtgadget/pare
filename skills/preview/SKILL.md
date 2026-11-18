@@ -9,6 +9,10 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
+In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
+PR/release states and authorized fresh-chat handoffs. Keep those details in
+that adapter rather than recreating a workflow in each chat.
+
 Agreeing to a build is the biggest commitment in a run. A plan file is
 written for the builder, who needs every detail. The person deciding needs
 something else: what will be different, in how many steps, and what is still
@@ -83,6 +87,12 @@ open. This stage gives them that as a picture, and asks once.
      not set, say which model a session started from here would run on, and
      that a cheaper one is fine, so the person can choose before the first
      phase and not after.
+
+     In ChatGPT/Codex, update and validate the ledger against the approved
+     plan. Offer the generated fresh-chat handoff action once. If the person
+     has already explicitly requested a new chat, perform that authorized
+     handoff now using `shared/codex.md`; do not stop at a copy-paste prompt.
+     Preview approval itself is not authorization to create a chat.
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
      stage's one targeted re-check applies. Then rebuild the page and show it

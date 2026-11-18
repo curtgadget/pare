@@ -16,6 +16,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare{--p-card:var(--surface-2,#fff);--p-soft:var(--surface-1,#f0eee8);--p-ink:var(--text-primary,#1d1c1a);--p-ink2:var(--text-secondary,#5d5b55);--p-line:var(--border,rgba(0,0,0,.14));--p-ctl:var(--border-stronger,rgba(0,0,0,.5));--p-pick:var(--text-accent,#1f5fbf);--p-pickbg:var(--bg-accent,#e8f0fc);--p-warn:var(--text-danger,#b3261e);max-width:720px;margin:0 auto;color:var(--p-ink);font-size:15px;line-height:1.5;caret-color:var(--p-pick);accent-color:var(--p-pick)}
 @media (prefers-color-scheme:dark){.pare{--p-card:var(--surface-2,#232321);--p-soft:var(--surface-1,#2b2b29);--p-ink:var(--text-primary,#f0efec);--p-ink2:var(--text-secondary,#c0beb6);--p-line:var(--border,rgba(255,255,255,.16));--p-ctl:var(--border-stronger,rgba(255,255,255,.5));--p-pick:var(--text-accent,#8db8f5);--p-pickbg:var(--bg-accent,#1c2b44);--p-warn:var(--text-danger,#f28b82)}}
 .pare *{box-sizing:border-box}
+.pare pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .pare ::selection{background:var(--p-pick);color:var(--p-card)}
 .pare h1{font-size:26px;line-height:1.2;font-weight:500;margin:0 0 10px;text-wrap:balance}
 .pare h2{font-size:15px;font-weight:500;margin:32px 0 8px}
@@ -107,10 +108,11 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 @media (max-width:480px){.pare .p-act{padding:18px 16px 20px}.pare h1{font-size:23px}}
 </style>
 <div class="pare" id="pare"></div>
-<script type="application/json" id="pare-data">{"title": "Reading list app: a new look for the home screen", "intro": "The look comes first, as pictures. My pick is selected. Change it if another one is more you.", "decisions": [{"id": "d1", "look": true, "question": "Which direction should the home screen take?", "context": "Each picture is the real first screen, with the real headline. The grey blocks stand in for book covers.", "options": [{"id": "a", "label": "Paper", "detail": "Black serif type on white. The book covers supply all the colour.", "recommended": true, "why": "The covers are the most colourful thing people own here, and this is the only direction that gets out of their way.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='White page, black serif headline, book covers on the right'><rect width='640' height='280' fill='#ffffff'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#161616'>Your reading,<\/text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#161616'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#161616'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#b9b2a6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#b9b2a6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#b9b2a6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#b9b2a6' opacity='.5'/><\/svg>"}, {"id": "b", "label": "Lamp-lit", "detail": "Dark page, warm light type. Feels like reading at night, and costs contrast on covers.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Dark page, warm cream headline, book covers on the right'><rect width='640' height='280' fill='#16171b'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>Your reading,<\/text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#f3ead8'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#5a5648'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#5a5648' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#5a5648' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#5a5648' opacity='.5'/><\/svg>"}, {"id": "c", "label": "Index card", "detail": "Pale blue ground, plain sans type. Tidy and a little clinical.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Pale blue page, dark blue sans headline, book covers on the right'><rect width='640' height='280' fill='#e9eef3'/><text x='36' y='92' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>Your reading,<\/text><text x='36' y='130' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#1d2b3a'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#aab8c6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#aab8c6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#aab8c6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#aab8c6' opacity='.5'/><\/svg>"}]}, {"id": "d2", "question": "Does the new look reach every screen at once?", "context": "The home screen is built first and shown to you before anything else changes.", "options": [{"id": "a", "label": "Home first, then the rest", "detail": "You see one real screen and react before four more are built.", "recommended": true, "why": "If the look is wrong, one screen is cheap to change and five are not."}, {"id": "b", "label": "All five together", "detail": "One release. Nothing to look at until the end."}]}], "decided": [{"id": "m0", "what": "This is a medium job: two reviewers will read the plan once.", "why": "They check that it can be built. Whether you like it is checked by showing you. Files are kept in docs/pare/new-look."}, {"id": "m1", "what": "The layout of each screen stays as it is.", "why": "You asked about the look, and moving things makes the two harder to judge apart."}]}</script>
+<script type="application/json" id="pare-data">{"title": "Reading list app: a new look for the home screen", "intro": "The look comes first, as pictures. My pick is selected. Change it if another one is more you.", "decisions": [{"id": "d1", "look": true, "question": "Which direction should the home screen take?", "context": "Each picture is the real first screen, with the real headline. The grey blocks stand in for book covers.", "options": [{"id": "a", "label": "Paper", "detail": "Black serif type on white. The book covers supply all the colour.", "recommended": true, "why": "The covers are the most colourful thing people own here, and this is the only direction that gets out of their way.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='White page, black serif headline, book covers on the right'><rect width='640' height='280' fill='#ffffff'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#161616'>Your reading,<\/text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#161616'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#161616'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#b9b2a6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#b9b2a6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#b9b2a6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#b9b2a6' opacity='.5'/><\/svg>"}, {"id": "b", "label": "Lamp-lit", "detail": "Dark page, warm light type. Feels like reading at night, and costs contrast on covers.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Dark page, warm cream headline, book covers on the right'><rect width='640' height='280' fill='#16171b'/><text x='36' y='92' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>Your reading,<\/text><text x='36' y='130' font-family='Georgia, serif' font-size='30' fill='#f3ead8'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#f3ead8'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#5a5648'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#5a5648' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#5a5648' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#5a5648' opacity='.5'/><\/svg>"}, {"id": "c", "label": "Index card", "detail": "Pale blue ground, plain sans type. Tidy and a little clinical.", "visual": "<svg viewBox='0 0 640 280' role='img' aria-label='Pale blue page, dark blue sans headline, book covers on the right'><rect width='640' height='280' fill='#e9eef3'/><text x='36' y='92' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>Your reading,<\/text><text x='36' y='130' font-family='Helvetica, Arial, sans-serif' font-size='30' fill='#1d2b3a'>one book at a time<\/text><rect x='36' y='160' width='132' height='38' rx='8' fill='#1d2b3a'/><rect x='400' y='36' width='96' height='140' rx='6' fill='#aab8c6'/><rect x='508' y='60' width='96' height='140' rx='6' fill='#aab8c6' opacity='.7'/><rect x='400' y='196' width='204' height='10' rx='5' fill='#aab8c6' opacity='.5'/><rect x='400' y='216' width='140' height='10' rx='5' fill='#aab8c6' opacity='.5'/><\/svg>"}]}, {"id": "d2", "question": "Does the new look reach every screen at once?", "context": "The home screen is built first and shown to you before anything else changes.", "options": [{"id": "a", "label": "Home first, then the rest", "detail": "You see one real screen and react before four more are built.", "recommended": true, "why": "If the look is wrong, one screen is cheap to change and five are not."}, {"id": "b", "label": "All five together", "detail": "One release. Nothing to look at until the end."}]}], "decided": [{"id": "m0", "what": "This is a medium job: two reviewers will read the plan once.", "why": "They check that it can be built. Whether you like it is checked by showing you. Files are kept in docs/pare/new-look."}, {"id": "m1", "what": "The layout of each screen stays as it is.", "why": "You asked about the look, and moving things makes the two harder to judge apart."}], "_pare_page_key": "addbba7cfefd6d4ae7bb712a5e8c96500869c3911c5fccccaa3191849de902c5"}</script>
 <script>
 (function(){
   var root=document.getElementById('pare'),data;
+  var sending=false;
   try{data=JSON.parse(document.getElementById('pare-data').textContent)}catch(e){data=null}
   function h(tag,props){
     var el=document.createElement(tag),i,k;
@@ -122,7 +124,41 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
   function count(n,one,many){return n+' '+(n===1?one:many)}
   function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
   var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
-  if(!data||(!data.decisions&&!data.phases)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
+  if(!data||(!data.decisions&&!data.phases&&!data.handoff)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
+  async function deliver(text,out,title){
+    if(sending)return;
+    sending=true;
+    var controls=Array.from(root.querySelectorAll('button,input,textarea'));
+    var disabled=controls.map(function(c){var was=c.disabled;c.disabled=true;return was});
+    out.textContent='';out.setAttribute('aria-live','polite');
+    var status=h('p',{cls:'p-muted',text:'Preparing your answer…'});out.appendChild(status);
+    try{
+      if(window.openai&&typeof window.openai.sendFollowUpMessage==='function'){
+        await window.openai.sendFollowUpMessage({prompt:text,title:title});
+        status.textContent='Your answer is ready to send to this chat.';
+      }else if(typeof window.sendPrompt==='function'){
+        await window.sendPrompt(text);status.textContent='Sent to the chat.';
+      }else{throw new Error('No chat bridge')}
+    }catch(e){
+      status.textContent='Copy this answer into the chat, or retry the button.';
+      var box=h('textarea',{readonly:'readonly','aria-label':'Your answers'});
+      box.value=text;out.appendChild(box);box.focus();box.select();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        try{await navigator.clipboard.writeText(text);status.textContent='Copied. Paste it into the chat.'}catch(ignore){}
+      }
+    }finally{controls.forEach(function(c,i){c.disabled=disabled[i]});sending=false}
+  }
+  if(data.handoff&&!data.phases){
+    var next=data.handoff,output=h('div',{cls:'p-out'});
+    root.appendChild(h('h2',{text:data.title}));
+    root.appendChild(h('p',{text:'Phase '+next.phase+' · Model: '+next.model}));
+    root.appendChild(h('p',{text:'Merge: '+next.merge+' · Release: '+next.release}));
+    root.appendChild(h('p',{text:'Starts a fresh chat for this phase. Merging and releasing require their own authorization.'}));
+    root.appendChild(h('details',null,h('summary',{text:'Review the handoff'}),h('pre',null,h('code',{text:next.prompt}))));
+    var start=h('button',{type:'button',text:'Start phase '+next.phase+' in a fresh chat'});
+    start.addEventListener('click',function(){deliver('Pare handoff: '+data.title+'\nRequest: Start phase '+next.phase+' in a fresh chat.\n'+next.prompt,output,'Start phase '+next.phase)});
+    root.appendChild(start);root.appendChild(output);return;
+  }
   var isPlan=!!data.phases;
   var decisions=data.decisions||(data.check&&data.check.calls)||[];
   if(document.title==='Pare'&&data.title)document.title=data.title;
@@ -316,9 +352,38 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     }
     sum.textContent=text;
   }
-  root.addEventListener('change',refresh);root.addEventListener('input',refresh);refresh();
+  var dirty=false;
+  function snapshot(){
+    return {pageKey:data._pare_page_key,choices:cards.map(function(c){return {id:c.d.id,value:chosen(c),note:c.note.value}}),
+      reopen:reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id}),
+      save:saveBox?saveBox.checked:null,changeNote:changeNote?changeNote.value:''};
+  }
+  function restore(state){
+    if(dirty||!state||state.pageKey!==data._pare_page_key||!Array.isArray(state.choices))return;
+    cards.forEach(function(c){
+      var saved=state.choices.find(function(x){return x.id===c.d.id});if(!saved)return;
+      Array.from(c.fs.querySelectorAll('input[type=radio]')).forEach(function(input){input.checked=input.value===saved.value});
+      if(typeof saved.note==='string')c.note.value=saved.note;
+    });
+    reopen.forEach(function(r){r.box.checked=Array.isArray(state.reopen)&&state.reopen.includes(r.m.id)});
+    if(saveBox&&typeof state.save==='boolean')saveBox.checked=state.save;
+    if(changeNote&&typeof state.changeNote==='string')changeNote.value=state.changeNote;
+    refresh();
+  }
+  function persist(){
+    var state=snapshot();
+    if(!window.openai||typeof window.openai.setWidgetState!=='function')return;
+    // Leave room for the wrapper within the host's 16 KiB limit.
+    if(new TextEncoder().encode(JSON.stringify(state)).length>15000)return;
+    try{Promise.resolve(window.openai.setWidgetState({modelContent:state,privateContent:null})).catch(function(){})}catch(e){}
+  }
+  function changed(){dirty=true;refresh();persist()}
+  root.addEventListener('change',changed);root.addEventListener('input',changed);refresh();
+  restore(window.openai&&window.openai.widgetState&&window.openai.widgetState.modelContent);
+  window.addEventListener('openai:set_globals',function(e){restore(e.detail&&e.detail.globals&&e.detail.globals.widgetState&&e.detail.globals.widgetState.modelContent)});
 
   function submit(answer){
+    if(sending)return;
     var bad=null,focus=null,lines=[(isPlan?'Pare plan: ':'Pare answers: ')+(data.title||'')];
     var note=answer==='change first'?changeNote.value.trim():'';
     if(answer)lines.push('Answer: '+answer);
@@ -342,20 +407,10 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     if(answer==='go ahead'&&saveBox)lines.push('Save plan files: '+(saveBox.checked?'yes':'no'));
     if(note)lines.push('Note: '+note);
     var text=lines.join('\n');
-    out.textContent='';
-    var host=window.openai&&typeof window.openai.sendFollowUpMessage==='function'?window.openai:null;
-    if(typeof window.sendPrompt==='function'||host){
-      if(host)host.sendFollowUpMessage({prompt:text});else window.sendPrompt(text);
-      out.appendChild(h('p',{cls:'p-muted',text:'Sent to the chat.'}));
-      return;
-    }
-    var status=h('p',{cls:'p-muted',text:'Copy this and paste it into the chat.'}),box=h('textarea',{readonly:'readonly','aria-label':'Your answers'});
-    box.value=text;out.appendChild(status);out.appendChild(box);box.focus();box.select();
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){status.textContent='Copied. Paste it into the chat.'},function(){});
-    }
+    deliver(text,out,isPlan?'Send plan decision':'Send Pare answers');
   }
 })();
+
 </script>
 <!-- PARE:END -->
 </body>

@@ -12,7 +12,7 @@ are started, and where the decision page is shown.
 | Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` |
 | Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... |
 | Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... |
-| Decision page | in the desktop app, inside the chat, and Send returns the answers. In a terminal, a file opened in the browser, answers pasted back. | a file opened in the browser, answers pasted back. Inside the chat may work through ChatGPT's own visualize skill. | a file opened in the browser, answers pasted back |
+| Decision page | in the desktop app, inside the chat, and Send returns the answers. In a terminal, a file opened in the browser, answers pasted back. | inside the chat when the visualize skill and submission bridge are available; otherwise a browser page with answers pasted back. | a file opened in the browser, answers pasted back |
 | Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer |
 
 In any terminal harness, a session with no browser to open (over SSH, in a
@@ -28,6 +28,7 @@ container) falls back to a numbered list in the chat. See
 | --- | --- | --- | --- | --- |
 | Claude Code 2.1 | yes | one reviewer (`code-truth`) run in a real plan; its four findings held | both pages shown inside the chat and answered there | yes: one whole run on a four-phase feature, all phases merged |
 | Codex CLI 0.166 (bundled with ChatGPT desktop) | yes, skills listed as `pare:<stage>` | a subagent tool with `fork_turns: "none"` is present; not yet run | the decide stage ran unattended up to the built page and chose the inside-the-chat surface; Send not yet pressed in the app | not yet |
+| ChatGPT/Codex, Therabasics journal prompts, Nov 17 | yes | three fresh gpt-6.2-astra reviewers; four consolidated findings addressed | decisions and preview answered through run-specific widgets | planning and phases 1–3 observed; phase 4 still in progress at observation |
 | OpenCode 1.19 (loading also checked on 1.2) | yes, six skills listed as `pare-<stage>` | three read-only subagents listed; the `task` tool starts them with no conversation; not yet run | the decide stage ran unattended up to the built page, chose the file surface and opened it with `open`; answers not yet pasted back | not yet |
 
 Last checked 2026-11-14. The Claude Code row is a whole run with a person, on
@@ -36,6 +37,13 @@ stage each, on OpenAI models, in a throwaway project.
 
 Update this table when a run is done. A harness counts as supported only
 after a whole run.
+
+The November 17 row is a later observation, not a retest of the older CLI
+row. See [Codex validation](codex-validation.md) for the source record and the
+maintained renderer/ledger tests added in 0.8.0. A decision submission from
+the shared Pare design was also received in ChatGPT during review. A complete
+end-to-end run of the new workflow, including a live fresh-chat handoff,
+remains to be checked.
 
 ## Claude Code
 
@@ -68,6 +76,12 @@ Use a thread that runs locally. Pare reads project files and runs a small
 Python script, so cloud-only sessions cannot run it.
 
 Notes for the agent running Pare here:
+
+- Read `shared/codex.md` for the durable run ledger, independent review/merge/
+  release states, scoped authorization and fresh-chat handoff recovery.
+- Build widgets with `scripts/build_page.py ... --surface chatgpt`, then use
+  the available visualize skill to display the fragment. Do not rebuild the
+  template for each run. `templates/page.js` is shared with the other surfaces.
 
 - `${CLAUDE_PLUGIN_ROOT}` is not filled in. Each skill says how to find the
   Pare root without it: two folders above the skill's own folder.

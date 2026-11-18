@@ -9,6 +9,10 @@ Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
 folder, the Pare root is the folder two levels above this skill's folder.
 Paths written `<Pare root>/...` start there.
 
+In ChatGPT/Codex, also read `<Pare root>/shared/codex.md` for the run ledger,
+PR/release states and authorized fresh-chat handoffs. Keep those details in
+that adapter rather than recreating a workflow in each chat.
+
 Pare takes a piece of work from idea to a build plan while spending as little
 of the person's attention as possible. It has six stages. Each is its own
 skill, so any one can be used alone, skipped or replaced.
@@ -93,7 +97,9 @@ Two places, and no others:
 A look-first run has a third: the first real screen, at the end of phase 1.
 
 After the go-ahead, hand over the phase 1 start prompt from `plan.md` and end
-the run there. Building starts in a fresh session.
+the run there. Building starts in a fresh session. In ChatGPT/Codex, use the
+handoff action in `shared/codex.md` and create that fresh chat when explicitly
+requested; a generic plan approval alone is not a request to create a chat.
 
 ## A run started from inside another
 
@@ -113,6 +119,8 @@ it its own run folder and its own session, and:
 
 If the run folder already exists, read what is in it. If `brief.md` has an
 "Outcome" section, the run is closed: say so, say what was built, and stop.
-Otherwise continue from the first stage whose file is missing, and say which
+Otherwise, in ChatGPT/Codex reconcile the ledger with live PR facts first;
+a stale local folder is not evidence that a merged phase is unbuilt.
+Then continue from the first stage whose file is missing, and say which
 stage you are resuming. If every phase of the plan is built but the run was
 never closed, close it as `<Pare root>/shared/rules.md` describes.
