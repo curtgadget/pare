@@ -26,6 +26,15 @@ Evidence: [planning issue](https://github.com/curtgadget/therabasics/issues/837)
 run's `check.md`. Do not label a complete end-to-end run proven from this
 partial record.
 
+## Shared-design review — November 17, 2026
+
+The maintained renderer's decision page was shown inside ChatGPT. After the
+shared Claude-style template replaced the separate ChatGPT styles, the user
+submitted “Keep this look” and that answer arrived in the chat. The same
+fragment was inspected in the bundled host wrapper in light and dark mode at
+360px and 768px. This validates the decision example, not a full plan/build
+run or a live fresh-chat handoff.
+
 ## Repeatable checks
 
 Runtime scripts use Python's standard library. Unit tests exercise stale

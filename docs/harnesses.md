@@ -12,7 +12,7 @@ are started, and where the decision page is shown.
 | Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` |
 | Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... |
 | Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... |
-| Decision page | in the desktop app, inside the chat, and Send returns the answers. In a terminal, a file opened in the browser, answers pasted back. | a file opened in the browser, answers pasted back. Inside the chat may work through ChatGPT's own visualize skill. | a file opened in the browser, answers pasted back |
+| Decision page | in the desktop app, inside the chat, and Send returns the answers. In a terminal, a file opened in the browser, answers pasted back. | inside the chat when the visualize skill and submission bridge are available; otherwise a browser page with answers pasted back. | a file opened in the browser, answers pasted back |
 | Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer |
 
 In any terminal harness, a session with no browser to open (over SSH, in a
@@ -40,8 +40,10 @@ after a whole run.
 
 The November 17 row is a later observation, not a retest of the older CLI
 row. See [Codex validation](codex-validation.md) for the source record and the
-maintained renderer/ledger tests added in 0.8.0. Live delivery of the new
-renderer and a complete end-to-end run remain to be checked.
+maintained renderer/ledger tests added in 0.8.0. A decision submission from
+the shared Pare design was also received in ChatGPT during review. A complete
+end-to-end run of the new workflow, including a live fresh-chat handoff,
+remains to be checked.
 
 ## Claude Code
 

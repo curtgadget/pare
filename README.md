@@ -145,7 +145,7 @@ something we measured or something that went wrong.
 | Work judged by looking stops after one real screen | The reviewers could say the plan was buildable. Only the person could say whether they liked it, and nobody showed them. |
 | A release step must have been done here before, or be marked untried | A plan told the person to check a test update that no phone was set up to receive |
 | The model that builds is a setting | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
-| Once the build is done, only the brief is kept | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
+| Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
 
 ## Install
 
@@ -267,8 +267,10 @@ Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
 needs. When the last phase is built, Pare closes the run: it adds the outcome
 to `brief.md`, the record of what was decided and what was turned down, and
-removes the rest, which is by then out of date. Everything removed is still
-in version control history. To pick a run up again, run `/pare:start` on the
+removes the temporary planning files, which are by then out of date. In
+ChatGPT/Codex, `run.json` is also kept so release holds and monitoring
+obligations survive closing the plan. Everything removed is still in version
+control history. To pick a run up again, run `/pare:start` on the
 same work.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
@@ -281,8 +283,9 @@ phase PRs, branches, tested commits and release holds with current facts.
 Review readiness, permission to merge and release readiness are separate:
 a completed PR can be ready for review while its release is held.
 
-Decision and preview pages use a maintained ChatGPT renderer with restored
-choices and a copy fallback. A **Start phase N in a fresh chat** action sends
+Decision and preview pages share the original Pare design with Claude.
+ChatGPT adds saved-choice restoration and submission through its chat bridge,
+with a copy fallback if submission is unavailable. A **Start phase N in a fresh chat** action sends
 a request back to the current chat. The agent creates the new chat only after
 your explicit request, carrying the plan location and chosen build model.
 The originating chat can continue monitoring an authorized deployment.
