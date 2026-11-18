@@ -155,8 +155,9 @@ Install the whole plugin so those files stay together.
 ### ChatGPT desktop and Codex
 
 Use a local project chat with file access and Python 3 available. Pare reads
-your project and runs a small Python script to build its decision pages; a
-cloud-only chat cannot run this plugin.
+your project and runs a small Python script to build its decision pages. Its
+manifest requires a local executor, so use a local session rather than a
+cloud-only chat. Check Python first with `python3 --version`.
 
 **With the Codex command line**, add the marketplace and install Pare:
 
@@ -170,15 +171,17 @@ These are Codex's plugin commands; see the
 If your CLI does not recognise `plugin`, update it before continuing.
 For a private repository, Git on your machine needs access to it.
 
-If `codex` is not on your PATH, ChatGPT desktop on macOS includes a copy.
-With the app in `/Applications`, the same commands are:
+If `codex` is not on your PATH and you use ChatGPT desktop on macOS, its
+bundled CLI is another option. With ChatGPT installed in `/Applications`,
+the same commands are:
 
 ```sh
 /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin marketplace add curtgadget/pare
 /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin add pare@pare
 ```
 
-**Or upload a plugin archive in ChatGPT desktop.** Clone the repository and
+**Or upload a plugin archive in ChatGPT desktop**, if your app offers
+archive uploads. Clone the repository and
 build the archive with Python 3:
 
 ```sh
@@ -205,6 +208,27 @@ codex plugin list --marketplace pare --json
 The `installed` array should include `pare@pare` with `enabled: true`.
 If you used the bundled command above, use that same full path here.
 
+**Updating an existing install:** refresh the marketplace, then install the
+current Pare package and check its reported version:
+
+```sh
+codex plugin marketplace upgrade pare
+codex plugin add pare@pare
+codex plugin list --marketplace pare --json
+```
+
+For an archive install, update your repository checkout, rebuild
+`pare-openai.zip` and upload the new archive. Open a new local project chat
+after either update so the new skills load. An existing chat may still be
+using the previous version.
+
+**What you will see:** Pare keeps the same card layout and recommendation
+badges across Claude and ChatGPT. Where the app provides inline HTML and a
+chat submission bridge, answer on the page; the host may ask you to confirm
+sending the answer. In a terminal, open the generated page in a browser and
+paste the answers back. With no browser, Pare uses a numbered list in chat.
+The full plugin includes the templates and scripts these pages need.
+
 ### Claude Code
 
 ```sh
@@ -217,9 +241,10 @@ Start a new session afterwards so the commands load.
 ### OpenCode and compatibility
 
 See [the harness guide](docs/harnesses.md) for OpenCode installation,
-platform details and what has been tested. ChatGPT/Codex loading and one
-decision-page stage have been checked; a full end-to-end run is not yet
-recorded.
+platform details and dated test evidence. ChatGPT/Codex has been used for
+planning, decision and preview submissions, and multiple build phases. A
+complete end-to-end run of the new 0.8.0 workflow is still unproven; individual
+page and automated checks do not establish that on their own.
 
 ## Use
 
