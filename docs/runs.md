@@ -1,0 +1,77 @@
+# What happened when we used Pare
+
+The [README](../README.md#what-happened-when-we-used-it) describes the first
+run, with its comparison, and the fourth, which failed. This page has the
+other runs, and every rule that came out of them.
+
+## The other runs
+
+The second run was bigger: reworking a library of several hundred guided
+exercises in a phone and web app. It became two designs, because the build
+turned up a question large enough for a run of its own, started from inside
+the first.
+
+- **42 and 21 minutes** to the go-ahead, three messages typed each time.
+- **Three reviewers found a fault that mattered.** Draft wording would have
+  gone live to real users the next time the server restarted.
+- **16 phases built in about eight hours**, each in a fresh session on a
+  cheaper model. The builders recorded 15 places where the plan was off.
+- **Planning was about a sixth of the tokens** for the planned work.
+
+The third run, a five-phase feature for a folding phone, was the smoothest:
+43 minutes to the go-ahead, about 14 messages for the whole build, and a
+trial step on a simulator that proved the plan's own fix wrong before anyone
+built it.
+
+Six more runs followed the fourth in two days, five in Claude and one in ChatGPT. The
+look-first path, written after the fourth run failed, ran three times. Twice the
+pictures were made from real material, and it worked: one person overrode
+Pare's pick after seeing them. Once the look was a painted one and the
+pictures were line sketches, and it did not: the real look was found later,
+in a design tool, after two phases had been built. That run was planned
+three times.
+
+The second run also showed where Pare was thin. The person typed about 80 messages during
+the build, and some 35 of them only moved the work along: merge this, it is
+merged, start the next phase. Pare had chosen how the work would ship as a
+small detail, and the person reversed it six phases later. The second design
+ran its reviewers on the cheaper model without saying so. Each of those is
+now a rule below.
+
+## The rules, and what is behind them
+
+The ones every stage follows are in [`shared/rules.md`](../shared/rules.md).
+The rest are in the skill for the stage they govern. Each one comes from
+something we measured or something that went wrong.
+
+| Rule | Where it comes from |
+| --- | --- |
+| Every question comes with a recommended answer and a reason | Asked one at a time with no recommendation, 134 of 144 prompts were answered with the first option, usually within a minute |
+| Decisions are batched on one page | Every single prompt makes the model re-read the whole conversation |
+| Small choices are made for you and listed | Most of those 144 prompts had one sensible answer |
+| Picture first, plain words, short turns | The person nearly gave up twice on walls of text |
+| Fresh reviewers run once | Re-checking one plan found 12, then 19, then 22 problems. More passes find more; they do not converge. |
+| Reviewers' hunches get followed up | Three of seven fixes in the first run came from things a reviewer could not confirm |
+| Options are checked against the code before they are offered | One option on the first decision page could not be built as described |
+| The words people will see are decided in the plan | Wording took 17 rounds of approval under the old process, and a cheaper model reproduced the plan's wording exactly |
+| The plan says how phases ship | Phases stacked on each other's branches hid a failing check until late |
+| A chat reply that skips the page takes the recommended answers, and says so | The app's own "go ahead" button bypassed the page's question |
+| How the work reaches people is always the person's decision | Pare picked an update route as a small choice. Six phases later the person reversed it, after work had gone into making that route possible. |
+| The size of the job is on the decision page | Told to announce it in chat, the model skipped it in three runs out of three |
+| Reviewers' model is named in every call | A design started from a build session ran its reviewers on the builder's cheaper model |
+| A phase that waits on someone says where their answer is written down | A review form whose starting value read "approved" could not tell an answer from silence |
+| Handing a phase on is the start prompt, not a retelling | Seventeen hand-over notes averaged 390 words each, retelling the plan from memory |
+| Work done many times over gets a recipe, not phases | Converting the rest of the library ran in one ever-growing session and cost almost as much as all 16 phases |
+| A choice about a look is shown as pictures, and comes first | A redesign's direction was question 11 of 11, described in words. It was accepted on trust in five minutes and hated five phases later. |
+| Pare never hands a decision to chance or to another tool | Its pre-selected answer to that question was to let a design tool draw the look at random |
+| Work judged by looking stops after one real screen | The reviewers could say the plan was buildable. Only the person could say whether they liked it, and nobody showed them. |
+| A release step must have been done here before, or be marked untried | A plan told the person to check a test update that no phone was set up to receive |
+| Where a run stands is looked up, never saved | "What phases are left?" and "what order do I merge these?" were asked in every run of three or more phases. Each session's own idea of the run was a copy, and the copies were stale. |
+| A painted or illustrated look is chosen from a real mock-up | A look chosen from line sketches was rebuilt twice after the person made a real mock-up elsewhere. Where the pictures were real frames and real art, the same page worked. |
+| Look-first plans end with a tuning phase | Six rounds of reactions fed into one finished phase's session cost more than any phase, and collided with the two phases still building |
+| A job is large only if it touches data, money, sign-in or something hard to undo | Eight runs in a row were sized large, including a two-phase tidy-up, so the size meant nothing |
+| Pictures from a build go in the chat or the pull request | Screenshots saved into run folders put 45 MB into one repository's main branch |
+| A build note is only for what a later phase needs | One plan grew to 9,400 words and 38 notes, and every fresh session read all of it |
+| Changing direction either amends the run or replaces it | "Should we replan here, or start fresh?" had no answer, and one feature ended up with three run folders |
+| The plan suggests a model for each phase | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
+| Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
