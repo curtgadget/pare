@@ -466,7 +466,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.0.
+Version 0.9.1.
 
 - **Proven in Claude Code:** nine runs on real work, more than 50 phases,
   on three models. All three reviewers. A trial phase before the build.

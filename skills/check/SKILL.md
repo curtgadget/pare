@@ -5,15 +5,12 @@ description: Pare stage 4 of 6. Has a few fresh reviewers, who have not seen the
 
 # Check: fresh eyes, once
 
-Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, the Pare root is the folder two levels above this skill's folder.
-Paths written `<Pare root>/...` start there.
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, it is the folder two levels above this skill's folder.
 
 The author of a plan cannot see its gaps, because memory fills them in. A
 reviewer with no memory of the conversation reads what the builder will read.
-That is worth paying for once. It is not worth paying for again and again:
-fresh readers never declare a long document finished, so every extra pass
-returns more findings without making the build any safer.
+That is worth paying for once.
 
 1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
@@ -26,9 +23,8 @@ returns more findings without making the build any safer.
    The built-in ones are subagents named `pare:<name>`, or `pare-<name>` where
    agents carry no plugin prefix. If your harness has no named Pare reviewers,
    start a general-purpose subagent instead and tell it to read
-   `<Pare root>/agents/<name>.md` before anything else. A project can list its
-   own reviewers as well. They only need to follow
-   `<Pare root>/shared/reviewer-contract.md`.
+   `<Pare root>/agents/<name>.md` before anything else. A project's own
+   reviewers only need to follow `<Pare root>/shared/reviewer-contract.md`.
 
 3. Start them all at once, in parallel. Give each only:
 
@@ -42,24 +38,19 @@ returns more findings without making the build any safer.
    setting for inheriting the conversation, turn it off (in Codex,
    `fork_context: false` or `fork_turns: "none"`).
 
-   Reviewers are the safety net, so run them on the strongest model you can,
-   and name that model in every reviewer call. A reviewer left to inherit
-   runs on whatever this session runs on, which is a cheaper model more often
-   than you would think: a run started from a build session inherits the
-   builder's. Use the `Pare reviewer model` if one is set. Otherwise, if your
-   harness lets you choose a model for each subagent, choose the strongest
-   one it offers. A cheaper model follows this process well but is wrong
-   about the code more often, and the reviewers are what catches that.
+   Name the model in every reviewer call: the `Pare reviewer model` if one is
+   set, otherwise the strongest your harness lets you choose. A reviewer
+   left to inherit runs on this session's model, which may be a builder's
+   cheaper one, and a cheaper model is wrong about the code more often.
 
    If the harness has no subagents, say so and skip this stage. Reviewing your
-   own plan in the same context is not a fresh read, and calling it one would
-   mislead the person.
+   own plan in the same context is not a fresh read.
 
 4. When they are all back, verify before you believe. Open the file each
    finding cites and confirm it. Reviewers sound just as sure when they are
    wrong. Drop what does not hold and merge duplicates. Then follow up each
-   reviewer's "Could not check" line yourself. Those are suspicions the
-   reviewer could not settle, and some of them are real.
+   reviewer's "Could not check" line yourself. Some of those suspicions are
+   real.
 
 5. Sort what is left into three piles and act on each.
 
@@ -80,15 +71,13 @@ returns more findings without making the build any safer.
    - A blocker was fixed by changing how a phase works. Send the reviewer who
      raised it back over that phase.
    - A reviewer returned a full list, or said on its "More" line that it left
-     findings out. A full list means it ran out of room, not out of faults.
-     After fixing what it reported, send that reviewer back over the whole
-     plan.
+     findings out. After fixing what it reported, send that reviewer back
+     over the whole plan.
 
    Never run the full set again. Whatever is still open after that is written
    into `plan.md` under "Risks we accepted".
 
-8. Inside a Pare run, go on to Preview. It shows the person the verdict, the
-   three piles and the "your call" items on one page, so do not report them in
-   chat first. If you are running alone, tell the person the verdict in one
-   sentence, the count in each pile, and the "your call" items with your pick,
-   then stop.
+8. Inside a Pare run, go on to Preview, which shows the person all of this
+   on one page, so do not report it in chat first. If you are running alone,
+   tell the person the verdict in one sentence, the count in each pile, and
+   the "your call" items with your pick, then stop.

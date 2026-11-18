@@ -5,17 +5,13 @@ description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh se
 
 # Build: one phase, one fresh session
 
-Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, the Pare root is the folder two levels above this skill's folder.
-Paths written `<Pare root>/...` start there.
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, it is the folder two levels above this skill's folder. In ChatGPT or
+Codex, read `<Pare root>/shared/codex.md` first.
 
-In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
-changes at this stage.
-
-Long sessions cost more than they appear to, because every turn re-reads
-everything before it. A phase built in a fresh session that reads only the
-brief and the plan costs a fraction of the same phase built at the end of a
-long design conversation. It also proves the plan can stand on its own.
+A phase built in a fresh session, reading only the brief and the plan, costs
+a fraction of the same phase built at the end of a long conversation. It
+also proves the plan can stand on its own.
 
 1. If this session already holds a long design conversation or an earlier
    phase, say so and suggest starting this phase fresh with its start prompt,
@@ -23,14 +19,14 @@ long design conversation. It also proves the plan can stand on its own.
    person prefers that.
 
 2. Read `<Pare root>/shared/rules.md`, `brief.md`, the "Phases at a
-   glance" table and this phase's section of `plan.md`. Follow the project's
-   own rules for branches, tests and deploys.
+   glance" table and this phase's section of `plan.md`. The project's own
+   rules for branches, tests and deploys apply.
 
 3. Before writing anything, find out where the phase before this one
-   stands: merged, open, or not started. Follow the plan's "Shipping" line. If
-   that line expects the earlier phase to be merged and it is not, say so and
-   ask whether to wait or to build on top of it, with the cost of each. Do not
-   stack quietly.
+   stands: merged, open, or not started. Follow the plan's "Shipping" line.
+   If it expects the earlier phase to be merged and it is not, say so and
+   ask whether to wait or to build on top of it, with the cost of each. Do
+   not stack quietly.
 
    If this session is on a different model from the one the phase suggests,
    say so in one line and carry on. If the phase stalls or its checks keep
@@ -38,34 +34,31 @@ long design conversation. It also proves the plan can stand on its own.
 
 4. Build the phase and write the tests it names. Use the plan's "Wording"
    for any text people will see, and build to the picture the phase names,
-   if it names one. When you open the pull request, put this line in its
-   description, so the run can be found later without anyone remembering it:
-   `Pare: <run name>, phase N`.
+   if it names one. Put this line in the pull request's description, so the
+   run can be found later: `Pare: <run name>, phase N`.
 
 5. When the plan turns out to be wrong, for example a "Relies on" fact is
    false:
 
-   - If the fix is obvious and stays inside this phase, make it, and add one
-     line to the phase in `plan.md`: "Changed while building: <what>, because
-     <why>". Write that line only for something a later phase needs to know:
-     a fact that turned out false, a decision that moved, a name another
-     phase will look for. How you built it belongs in the pull request. Every
-     fresh session reads every note.
+   - If the fix is obvious and stays inside this phase, make it. If a later
+     phase needs to know about it (a fact that turned out false, a decision
+     that moved, a name another phase will look for), add one line to the
+     phase in `plan.md`: "Changed while building: <what>, because <why>".
+     Write no other notes there, since every fresh session reads them all.
+     How you built it belongs in the pull request.
    - If it changes what people get, another phase, or a decision in
      `brief.md`, stop and ask, with your pick. When the answer changes later
-     phases, rewrite those phases in `plan.md` now, in this phase's change.
-     A note on this phase alone leaves the next fresh session building the
-     old plan.
+     phases, rewrite those phases in `plan.md` now, in this phase's change,
+     or the next fresh session builds the old plan.
 
 6. Decide small questions yourself as they come up. Collect the rest and ask
    them together at the end of the phase, unless one blocks you.
 
 7. Verify every "Done when" line for real: run it and look at it. Report each
    as passed, failed or could not check. Never round up. When the phase
-   changes what people see, show them: put a picture of the real screen in
-   your report or in the pull request. A check that passes is not a look. Do
-   not save pictures into the run folder or commit them. They are evidence
-   for today, not part of the product.
+   changes what people see, put a picture of the real screen in your report
+   or in the pull request. A check that passes is not a look. Do not save
+   pictures into the run folder or commit them.
 
    If this is phase 1 of work judged by looking, stop here and wait for the
    person's reaction, and do not hand on. If they do not like it, the
@@ -77,12 +70,10 @@ long design conversation. It also proves the plan can stand on its own.
    changing, or it blocks the person. Otherwise add it to the run's tuning
    list (see the Plan stage) and say so in one line. If the plan has no
    tuning phase, say that it is a piece of work of its own and offer to
-   start it fresh. Six fixes fed one at a time into an old session cost more
-   than the phase did, and collide with the phases still building.
+   start it fresh.
 
 8. If this was the last phase, close the run as "Closing a run" in
-   `<Pare root>/shared/rules.md` describes, in this phase's own change. Close
-   it even if what it built is waiting on something outside the run.
+   `<Pare root>/shared/rules.md` describes.
 
 9. Report in under 100 words: what works now, the "done when" results,
    anything you changed in the plan, and the next phase's start prompt, or
@@ -92,8 +83,8 @@ long design conversation. It also proves the plan can stand on its own.
     start the next phase when the plan's "Shipping" line allows it, and do
     it when the person says so, never before. Start it on the model that
     phase suggests in the plan, or on the `Pare build model` if the project
-    sets one. Give the new session the plan's start prompt
-    and at most three lines the plan does not hold: where this phase stands
-    (merged, open, held) and anything the person has just decided. Better
-    still, write that into `plan.md` first. Do not retell the plan. The new
-    session reads it, and a retelling from memory is where a plan drifts.
+    sets one. Give the new session the plan's start prompt and at most three
+    lines the plan does not hold: where this phase stands (merged, open,
+    held) and anything the person has just decided. Better still, write that
+    into `plan.md` first. Do not retell the plan: a retelling from memory is
+    where a plan drifts.

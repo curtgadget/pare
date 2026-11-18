@@ -1,7 +1,7 @@
 # Surfaces: where pictures and pages are shown
 
-Harnesses differ in what they can show. Use the first of these that yours
-offers, unless the project's `Pare surface` setting names one.
+Use the first of these that your harness offers, unless the project's
+`Pare surface` setting names one.
 
 ## 1. Widget
 
@@ -9,30 +9,24 @@ The harness can render HTML inside the conversation and gives the page a
 function that sends text back to the chat. In the Claude desktop app this is
 the visualize widget tool and its `sendPrompt` function. In the ChatGPT
 desktop app it is the bundled visualize skill and
-`window.openai.sendFollowUpMessage`. The page tries both.
+`window.openai.sendFollowUpMessage`. The page tries both, and one click
+returns every answer.
 
-This is the best surface: the person answers on the page and one click returns
-everything.
+Build with `--fragment` for Claude. For ChatGPT or Codex, read its visualize
+skill and build with `--surface chatgpt`. Both give the same Pare layout and
+controls, from `templates/page.html` and `templates/page.js`, and take the
+same JSON and the same plain-text answers. Do not write a run-specific
+template or swap in host-styled controls. A host changes how answers are
+sent and saved, never the design.
 
-For ChatGPT/Codex, read its available visualize skill and build with
-`--surface chatgpt`. This selects the shared Pare fragment; do not
-write a run-specific template. For Claude use `--fragment`. Both surfaces
-use the original Pare layout, option cards, recommendation badges and controls
-from `templates/page.html`, with shared logic in `templates/page.js`. Keep this
-visual identity across hosts rather than substituting host-styled controls.
-Host adapters change submission and saved-state behavior, not the design.
-The same JSON and plain-text answer format work in either host.
-
-The ChatGPT renderer restores choices only for the same page-data revision,
-persists meaningful changes through widget state, awaits submission, prevents
-double clicks and offers copy fallback on rejection or a missing bridge.
-Widget state is best-effort UI restoration, never approval. Only an actual
-user submission/reply authorizes action. A host confirmation may still be
-required after the button prepares the answer.
+In ChatGPT the page restores earlier choices for the same page data, and
+offers the answers to copy if sending fails. Restored choices are never
+approval. Only an answer the person really sends authorizes action, and the
+host may still ask them to confirm it.
 
 ## 2. File
 
-This is the surface for a terminal. Write the page into the run folder and
+This is the surface for a terminal. Write the page to a temporary folder and
 open it for the person: a browser or preview pane if the harness has one, a
 file-sending tool, or the system's own command for opening a file.
 
@@ -43,9 +37,8 @@ file-sending tool, or the system's own command for opening a file.
 | Windows | `start "" <file>` |
 
 On submit the page copies the answers to the clipboard and shows them in a
-box, and the person pastes them into the chat. Some browsers do not let a
-page opened from a file use the clipboard; the box is there so the answers
-can be copied by hand.
+box, in case the browser blocks the clipboard. The person pastes them into
+the chat.
 
 Tell the person three things in one or two lines: that the page has opened in
 their browser, the path to it in case it has not, and that the button copies
@@ -59,22 +52,27 @@ to the page in case they can open it another way, and use the chat surface.
 
 No page can be shown. List the decisions as a numbered list with your pick
 first and marked, then "decided for you" as a short list, and ask for a reply
-such as "all yours except 3b and 7c". For the preview, give the summary, the
-phases, the check's counts and each "your call" item with your pick, then ask
-whether to go ahead.
+such as "all yours except 3b and 7c". The preview stage says what to give in
+place of its page.
 
 ## Building the page
 
 ```
 python3 <Pare root>/scripts/build_page.py <run>/decisions.json <temp>/decisions.html
 python3 <Pare root>/scripts/build_page.py <run>/decisions.json <temp>/decisions.fragment.html --fragment
+python3 <Pare root>/scripts/build_page.py <run>/decisions.json <scratch>/decisions.html --surface chatgpt
 ```
 
+`--surface chatgpt` implies a fragment. Use the visualize skill's scratch
+directory and its way of showing a page. A fragment carries its own styles
+and script, so it needs no other Pare files. Use the full page, the first
+command, when falling back to a browser.
+
 Only the data file belongs in the run folder. The built page and the fragment
-are throwaway copies made for showing: write them to a temporary folder (your
-harness's scratch folder if it has one), never the run folder, or they end up
-committed beside the data they duplicate. To see a page again later, build it
-again from its data.
+are throwaway copies: write them to a temporary folder (your harness's
+scratch folder if it has one), never the run folder, or they end up committed
+beside the data they duplicate. To see a page again later, build it again
+from its data.
 
 The preview page is built the same way from `preview.json`. One template,
 `templates/page.html`, serves both; the script tells them apart by what is in
@@ -82,28 +80,13 @@ the data, checks it, and fills the template. If Python is not available, copy
 the template, replace `/*PARE_DATA*/` with the JSON, and replace
 `/*PARE_SCRIPT*/` with the contents of `templates/page.js`.
 
-For ChatGPT/Codex:
-
-```sh
-python3 <Pare root>/scripts/build_page.py <run>/decisions.json <scratch>/decisions.html --surface chatgpt
-```
-
-`--surface chatgpt` implies a fragment. Use the current visualize skill's
-scratch directory and display mechanism. The builder embeds shared
-`templates/page.js`, so generated pages need no external Pare assets.
-Use the default full page when falling back to a standalone browser; the
-fragment includes its own Pare styles and does not depend on host CSS utilities.
-
-The same renderer accepts handoff data generated by `scripts/run_state.py
-handoff --page`; see `shared/codex.md`. Its button requests a fresh chat and
-never dispatches, merges or deploys directly.
+The same script builds the hand-over page from the data that
+`scripts/run_state.py handoff --page` writes; see `shared/codex.md`.
 
 ## Pages with pictures of a look
 
-A decision about a look carries a wide picture in every option. The page
-holds them inside itself, as SVG or as an embedded image. If the chat cannot
-show them at a size the person can judge, open the page in the browser (the
-`file` surface) for that page, and say why.
+If the chat cannot show a look decision's pictures at a size the person can
+judge, open that page in the browser (the `file` surface), and say why.
 
 ## While a page is waiting
 

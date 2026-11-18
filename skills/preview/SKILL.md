@@ -5,17 +5,13 @@ description: Pare stage 5 of 6. Shows the finished plan as one visual page befor
 
 # Preview: see the build before agreeing to it
 
-Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, the Pare root is the folder two levels above this skill's folder.
-Paths written `<Pare root>/...` start there.
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, it is the folder two levels above this skill's folder. In ChatGPT or
+Codex, read `<Pare root>/shared/codex.md` first.
 
-In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
-changes at this stage.
-
-Agreeing to a build is the biggest commitment in a run. A plan file is
-written for the builder, who needs every detail. The person deciding needs
-something else: what will be different, in how many steps, and what is still
-open. This stage gives them that as a picture, and asks once.
+The plan file is for the builder. The person deciding needs to see what will
+be different, in how many steps, and what is still open. This stage shows
+them that as a picture, and asks once.
 
 1. Read `<Pare root>/shared/rules.md` if you have not this session. Read
    `plan.md`, `brief.md`, and `check.md` if there is one.
@@ -30,20 +26,16 @@ open. This stage gives them that as a picture, and asks once.
      sentences a user of the product would understand.
    - **change**: the difference in a few words, such as "Setup goes from five
      screens to two."
-   - **today** and **after**: the same steps in the same order. The page pairs
-     them row by row, so the two lists must line up. Reuse the Look stage's
-     picture for today, with its problems. In after, mark each step `new`,
-     `changed`, `moved`, `removed` or `same`. Use small visuals where the
-     change is about how something looks. For work judged by looking, the
-     first "after" step carries the picture of the direction the person
-     chose, so what they agree to build is what they picked.
+   - **today** and **after**: the same steps in the same order, because the
+     page pairs them row by row. Reuse the Look stage's picture for today,
+     with its problems. In after, mark each step `new`, `changed`, `moved`,
+     `removed` or `same`. Use small visuals where the change is about how
+     something looks. For work judged by looking, the first "after" step
+     carries the picture of the direction the person chose.
    - **phases**: one entry per phase of `plan.md`: its name, what people get
      from it, a rough size, the model the plan suggests for it (`model`),
-     and the top "Done when" checks. The page shows the
-     first three and tucks the checks behind a click, because they are for
-     the builder more than for the person deciding.
-   - **wording**: the plan's "Wording" table, as it is. The page tucks it
-     behind a click so the person can read the words before agreeing.
+     and the top "Done when" checks. The page shows the first three.
+   - **wording**: the plan's "Wording" table, as it is.
    - **save**: one line saying what saving the plan files means here, for
      example "Also commit the plan files on this branch, so a fresh build
      session can see them". The page shows it as a ticked box beside the
@@ -54,14 +46,13 @@ open. This stage gives them that as a picture, and asks once.
      reviewer read the plan, set it to `null`; the page will say so.
    - **risks**: the plan's "Risks we accepted".
 
-   Everything on the page comes from `plan.md`, `brief.md` and `check.md`. The
-   page is a view of the plan, never a second source. If you find yourself
-   writing something that is not in those files, fix the files first.
+   The page is a view of `plan.md`, `brief.md` and `check.md`, never a second
+   source. If you find yourself writing something that is not in those
+   files, fix the files first.
 
-4. Build and show the page as `<Pare root>/shared/surfaces.md` describes. The
-   built page is a throwaway; only `preview.json` stays in the run folder. In
-   chat say one line: that the plan is ready to
-   look at, and that nothing is built until they say so.
+4. Build and show the page as `<Pare root>/shared/surfaces.md` describes. In
+   chat say one line: that the plan is ready to look at, and that nothing is
+   built until they say so.
 
 5. Stop and wait for the answer.
 
@@ -74,17 +65,18 @@ open. This stage gives them that as a picture, and asks once.
    - **Go ahead**: apply the answers to any "your call" items in `plan.md`,
      and record them in the Decisions table of `brief.md`. If the go-ahead
      came as a chat reply and not from the page, take your pick for any
-     "your call" item left unanswered, and say so. If the answer
-     says "Save plan files: yes", that is the person's go-ahead to save them
-     as the box described, so do it, following the project's rules. Save them
-     on the branch phase 1 will build on, so they travel with its pull
-     request; do not open a pull request for the plan files alone. If it
-     says "no", or there was no box, say in one line that a fresh session
-     started somewhere else may not see the plan. Give the phase 1 start
-     prompt and end the run. Building starts in a fresh session, on the
-     model the plan suggests for phase 1. The page has shown the person each
-     phase's suggestion, so do not ask again. If a note on the page changed
-     one, change it in `plan.md`.
+     "your call" item left unanswered, and say so. If a note changed a
+     phase's suggested model, change it in `plan.md`. The page has shown the
+     suggestions, so do not ask about models again.
+
+     "Save plan files: yes" is the person's go-ahead to save them as the box
+     described, following the project's rules. Save them on the branch
+     phase 1 will build on, so they travel with its pull request and not
+     one of their own. On "no", or with no box, say in one line that a
+     fresh session started somewhere else may not see the plan.
+
+     Give the phase 1 start prompt and end the run. Building starts in a
+     fresh session, on the model the plan suggests for phase 1.
 
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check

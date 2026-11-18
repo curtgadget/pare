@@ -5,14 +5,12 @@ description: Shows where a Pare run stands, looked up live. Which phases are not
 
 # Status: where the run stands
 
-Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, the Pare root is the folder two levels above this skill's folder.
-Paths written `<Pare root>/...` start there.
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, it is the folder two levels above this skill's folder.
 
-A run is built across many sessions, and the person loses track of it before
-the sessions do. Each session's own idea of the run is a copy, and copies go
-stale the moment something merges elsewhere. So status is never remembered
-and never saved. It is looked up, every time, from the place that knows.
+Status is never remembered and never saved, because a copy goes stale when
+something merges elsewhere. It is looked up, every time, from the place that
+knows.
 
 1. Find the run. Use the one the person named. Otherwise look in the Pare
    folder for run folders whose `brief.md` has no "Outcome". One: use it.
@@ -36,7 +34,7 @@ and never saved. It is looked up, every time, from the place that knows.
      history of the main branch. Say that this is all you could see.
 
    Do not answer from this conversation, from a hand-over note, or from any
-   file that records where phases stand. Those are the copies.
+   file that records where phases stand.
 
 4. Show one table.
 

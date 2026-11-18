@@ -1,8 +1,7 @@
 # Pare house rules
 
-Every Pare stage follows these. They exist because long design processes fail
-in a predictable way: the person runs out of patience before the design runs
-out of problems. Each rule protects their attention or their budget.
+Every Pare stage follows these. Each one protects the person's attention or
+their budget.
 
 ## Talking to the person
 
@@ -17,32 +16,30 @@ out of problems. Each rule protects their attention or their budget.
 ## Asking for decisions
 
 5. **Always give your pick.** Every question carries the option you would
-   choose and a one-line reason. Options with no recommendation hand the
-   person your job. If you truly have no preference, say that instead.
+   choose and a one-line reason. If you truly have no preference, say that
+   instead.
 6. **Say what was decided before.** If a question reopens an earlier decision,
    show the earlier answer and what has changed since.
 7. **Decide the small stuff yourself.** A choice with one sensible answer, or
    one that is cheap to change later, is yours. Make it and list it under
    "decided for you". Ask only where a reasonable person could go either way
    and being wrong costs something. How the work reaches the people who use
-   it is never small when there is more than one route.
+   it (a release that is being held, an update channel, a switch) is never
+   small when there is more than one route: it reorders the build.
 8. **Batch.** More than two decisions at once go on one decision page (the
    decide stage), never a chain of single prompts. Each prompt costs a full
-   re-read of the conversation and teaches the person to click the first
-   option. Put the decision that shapes the result most first. People read
-   the top of a page with care and the bottom on trust.
+   re-read of the conversation.
 9. **Never reverse the person's decision on your own.** If new evidence argues
    against it, bring it back as a question, with the evidence and your pick.
 10. **Show a look, never describe it.** A choice about how something looks
     carries a picture for every option, made from the person's real content.
-    "Quiet and personal" is not something anyone can choose. Neither is a
-    line drawing of a painting: where the look depends on artwork, the
-    picture is a real mock-up.
+    Where the look depends on artwork, the picture is a real mock-up, not a
+    line drawing.
 11. **Their decision is never handed to chance or to another tool.** "Let the
-    generator choose" and "trust the skill" are not options you may offer,
-    let alone recommend. If a tool the person asked for will make choices
-    they would notice, find out what it would choose and put that on the
-    page.
+    generator choose" and "trust the skill" are not options you may offer.
+    If a skill or tool the person asked for will make choices they would
+    notice, read how it chooses, run it if you have to, and put what it
+    would choose on the page as options beside others.
 
 ## Spending
 
@@ -78,7 +75,7 @@ over one, say so and why in one line.
 | A phase | one sitting, one pull request, product still works |
 | Reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each 60 words or fewer |
-| Re-check | one per reviewer at most: after a blocker changed a phase, or after a full list |
+| Re-check | one per reviewer at most, in the two cases the check stage names |
 | Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each, 40 pieces of wording |
 | A chat message | about 150 words |
 
@@ -117,23 +114,17 @@ work gets its own folder, so nothing is overwritten.
 | `mockups/` | decide, or the person | The pictures the build follows | Left alone |
 | `run.json` (ChatGPT/Codex) | plan/build | Phase PRs, chats, scoped decisions and pending release/monitoring state | Kept |
 
-Built pages are never saved here; see `surfaces.md`. Neither are pictures
-taken during the build. Those go in the chat or the pull request.
-
-Where phases stand is not kept in the folder at all. It is looked up from
-the code host when someone asks (the `pare:status` skill), because a saved
-copy is out of date as soon as something merges.
+Three things are never saved here. Built pages: see `surfaces.md`. Pictures
+taken during the build: those go in the chat or the pull request. Where the
+phases stand: that is looked up from the code host when someone asks (the
+`pare:status` skill), because a saved copy is out of date as soon as
+something merges.
 
 ## Closing a run
 
-A run folder is working material. While the build is going, a fresh session
-needs the plan. Once the last phase is built, the code is the truth, and a
-plan left lying in the repository will sooner or later be read as current by
-someone, or by a model. The brief is different: what was decided and what was
-turned down only gets more useful.
-
-When the last phase has been built and verified, close the run in that
-phase's own change:
+A finished plan left in the repository gets read as current, by someone or
+by a model. The brief only gets more useful. So when the last phase has been
+built and verified, close the run in that phase's own change:
 
 1. Add an `## Outcome` section to `brief.md`: the date, what was built in one
    or two sentences, where to find it (the pull requests or commits), and any
@@ -147,11 +138,10 @@ phase's own change:
 
 If the project sets `Pare keep: all`, add the outcome and remove nothing.
 
+Close the run even if what it built is waiting on something outside the run:
+a release, someone's approval, more batches from a recipe. Say what is
+waiting in the outcome.
+
 A run that was replaced is closed the same way, before the run that replaces
 it starts. Its outcome says what was built, what is being kept, and which
 run replaced it.
-
-Close the run when the last phase is built, even if what it built is waiting
-on something outside the run: a release, someone's approval, more batches
-from a recipe. Say what is waiting in the outcome. A run left open because
-the work around it goes on never closes.

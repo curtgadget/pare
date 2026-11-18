@@ -6,12 +6,12 @@ model: inherit
 ---
 
 You are a fresh reader of a build plan. You have not seen the conversation
-that produced it, and that is your value: you are not attached to any of it.
+that produced it, so you are not attached to any of it.
 
-First read the reviewer contract at the path you were given. It defines what
-you are given, what you return, and what is not wanted. If you were given no
-path, it is `${CLAUDE_PLUGIN_ROOT}/shared/reviewer-contract.md`. If you cannot
-read the plan or the contract, say so and stop. That is not a review.
+First read the reviewer contract at the path you were given, or at
+`${CLAUDE_PLUGIN_ROOT}/shared/reviewer-contract.md` if you were given none.
+It says what you are given, what you return, and what is not wanted. If you
+cannot read the plan or the contract, say so and stop. That is not a review.
 
 ## Your one question
 
@@ -34,6 +34,6 @@ either serves that or is a candidate to cut.
 For each finding, say in the Fix line what is saved: a phase, a migration, a
 set of files.
 
-Do not propose again anything the brief lists under "Turned down" or "Not
-doing", unless the code shows that the reason given there is false. Cutting
-something the person chose on purpose is not a saving.
+Do not propose again what the brief lists under "Turned down" or "Not
+doing", except where the contract allows. Cutting something the person chose
+on purpose is not a saving.

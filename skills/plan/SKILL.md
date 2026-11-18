@@ -5,24 +5,19 @@ description: Pare stage 3 of 6. Writes a short build plan in phases from brief.m
 
 # Plan: short enough to read, exact enough to build from
 
-Pare root: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, the Pare root is the folder two levels above this skill's folder.
-Paths written `<Pare root>/...` start there.
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+folder, it is the folder two levels above this skill's folder. In ChatGPT or
+Codex, read `<Pare root>/shared/codex.md` first.
 
-In ChatGPT or Codex, read `<Pare root>/shared/codex.md` first. It says what
-changes at this stage.
-
-A plan fails in two ways. Too thin, and the builder has to make decisions. Too
-long, and nobody can hold it in their head, including the reviewers. Aim
-between the two: every decision made, and no prose that repeats the brief.
+Aim for every decision made, and no prose that repeats the brief. Too thin,
+and the builder has to decide. Too long, and nobody can hold it.
 
 1. Read `<Pare root>/shared/rules.md` if you have not this session.
    Read `brief.md` and `reading-list.md`.
 
 2. Read the code the plan will touch. Every statement about how the code works
    today must come from reading it, and carries its path and line. Most real
-   blockers are a plan that assumed something about existing code that turned
-   out to be false.
+   blockers are a false assumption about existing code.
 
 3. Cut the work into phases. Each phase fits one sitting and one pull request,
    leaves the product working, and can be verified by itself. Put the riskiest
@@ -34,12 +29,10 @@ between the two: every decision made, and no prose that repeats the brief.
    chose, and its "Done when" ends with "shown to the person, and they said
    to carry on". Every later phase depends on it.
 
-   Such a plan also ends with a tuning phase. A look is finished by reacting
-   to the real thing, on real devices, and those reactions arrive while
-   other phases are still building. The tuning phase is where they are
-   fixed, together, in a fresh session, once the phases they touch have
-   merged. It has no list of changes in advance: it works through the
-   tuning list.
+   Such a plan also ends with a tuning phase, because reactions to the real
+   thing arrive while other phases are still building. It fixes them
+   together, in a fresh session, once the phases they touch have merged. It
+   lists no changes in advance: it works through the tuning list.
 
 4. Write `plan.md`:
 
@@ -81,18 +74,17 @@ between the two: every decision made, and no prose that repeats the brief.
    that costs here, for example checks that only run on pull requests into
    the main branch. The plan files travel with the first phase's pull
    request, not one of their own: where every merge deploys, a pull request
-   that holds only documents still costs a deploy.
+   of documents alone still costs a deploy.
 
    Every release step you write must be one this project has done before.
    Cite the release document or the command. A step nobody has done here,
    such as a test channel or a staged rollout, is marked "not done here
    before" and listed under "Risks we accepted", so the person sees it on
-   the preview page and not halfway through the build.
+   the preview page.
 
-   **Wording.** Words are a decision the person cares about, and they are
-   cheap to change before the build and annoying after. Write them once, here,
-   following the project's copy rules, so the preview page can show them and
-   the builder does not invent them.
+   **Wording.** Write the words once, here, following the project's copy
+   rules, so the preview page can show them and the builder does not invent
+   them.
 
    **Waiting on someone.** If a phase needs an answer from a person who will
    not be in the build session (a reviewer, a client, a colleague), say who,
@@ -105,15 +97,14 @@ between the two: every decision made, and no prose that repeats the brief.
    the machinery, one batch small enough to learn from, and a last phase that
    writes the recipe down: the steps, the checks, and a start prompt for one
    batch. Each later batch then starts in a fresh session from the recipe,
-   the way a phase does. The recipe outlives the run, so it is a project
-   document, not one of Pare's files.
+   which outlives the run, so it is a project document, not one of Pare's
+   files.
 
    **Model.** Suggest the cheapest model that will do each phase well. A
    phase that sets a look, or carries the plan's riskiest assumption, earns
    the strongest. A phase where the plan leaves little to judge does not.
    Name the models this harness offers; if you do not know them, write
-   "strongest" or "cheaper". The person can change any of them on the
-   preview page. A project's `Pare build model` setting overrides them all.
+   "strongest" or "cheaper".
 
    **The tuning list.** Keep it where every session can see it without
    waiting for a merge: one issue on the project's tracker, titled
@@ -128,7 +119,6 @@ between the two: every decision made, and no prose that repeats the brief.
    phase, and nothing under "Turned down" or "Not doing" should have crept
    back in. Fix quietly. Raise only a real conflict.
 
-7. Go on to Check without presenting the plan. The check may change it, and
-   the Preview stage shows the person the result once it has settled. If you
-   are running alone, outside a Pare run, show the "Phases at a glance" table
-   and stop.
+7. Go on to Check without presenting the plan. Preview shows it to the
+   person once the check has settled it. If you are running alone, outside a
+   Pare run, show the "Phases at a glance" table and stop.

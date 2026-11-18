@@ -1,9 +1,9 @@
 # Running Pare in ChatGPT or Codex
 
 Read this before any Pare stage in ChatGPT or Codex. The stages and the
-project's own rules are unchanged. This file holds what differs here: a saved
-record of the run, three separate states for a pull request, and how a fresh
-chat is started.
+project's own rules are unchanged. What differs here: a saved record of the
+run, three separate states for a pull request, and how a fresh chat is
+started.
 
 Find out which tools this chat really has. A command name from Claude, or a
 tool an earlier chat used, does not show that you have it now.
@@ -14,14 +14,13 @@ tool an earlier chat used, does not show that you have it now.
 | --- | --- |
 | Start | Picking up a run: bring the record up to date before trusting the run folder. A stale folder does not show that a merged phase is unbuilt. |
 | Plan | In "Shipping", keep apart: work accepted, ready for review, may merge, may release. Give each hold the condition that clears it. Create the record once the plan has settled. |
-| Preview | On go-ahead, check the record against the approved plan and offer the fresh-chat action once. Agreeing to the plan is not asking for a chat. If the person has already asked for one, start it; do not hand them a prompt to paste. |
+| Preview | On go-ahead, check the record against the approved plan and offer the fresh chat once (see "Starting the next chat"). Agreeing to the plan is not asking for a chat. |
 | Build | Before: bring the record up to date. After: save the phase's facts, the commit tested, the checks still to run and who is watching any rollout. A finished build is not a finished release. |
-| Status | Read holds and pending checks from the record. If it disagrees with the code host about what is open or merged, the code host is right. |
 
 ## The record
 
 `run.json` sits beside `plan.md`. The plan says what to build; the record
-says where the building stands. Do not repeat phase status through the brief.
+says where the building stands. Do not repeat phase status in the brief.
 Product decisions stay in `brief.md`. A later change of instruction also goes
 in the record's `decisions` list, with the phases it covers and the message
 it came from.
@@ -116,9 +115,10 @@ Show the page with the visualize skill. Its button sends a request back to
 this chat. It creates, merges and releases nothing. With no page, offer the
 same once in text, with the prompt the script wrote.
 
-When the person asks for a fresh chat, by the button or in words, use
-`create_thread` if you have it; otherwise give them the prompt. Do not keep
-offering after a yes. A reviewer subagent is never the person's build chat.
+When the person asks for a fresh chat, by the button or in words, start it
+with `create_thread` if you have it; only otherwise give them the prompt to
+paste. Do not keep offering after a yes. A reviewer subagent is never the
+person's build chat.
 
 Before creating it:
 
