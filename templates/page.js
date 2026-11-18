@@ -1,27 +1,16 @@
 (function(){
   var root=document.getElementById('pare'),data;
-  var chatgpt=root.dataset.surface==='chatgpt',sending=false;
+  var sending=false;
   try{data=JSON.parse(document.getElementById('pare-data').textContent)}catch(e){data=null}
   function h(tag,props){
     var el=document.createElement(tag),i,k;
     if(props)for(k in props){if(k==='html')el.innerHTML=props[k];else if(k==='text')el.textContent=props[k];else if(k==='cls')el.className=props[k];else el.setAttribute(k,props[k])}
-    if(chatgpt){
-      if(tag==='button')el.classList.add('btn',props&&/p-ghost/.test(props.cls||'')?'btn-ghost':'btn-primary');
-      if(tag==='textarea')el.classList.add('form-control');
-      if(tag==='input')el.classList.add('form-check-input');
-      if(tag==='table')el.classList.add('table');
-      if(tag==='summary'||tag==='label')el.classList.add('cursor-interaction');
-    }
     for(i=2;i<arguments.length;i++)if(arguments[i])el.appendChild(arguments[i]);
-    if(chatgpt&&tag==='label'&&el.querySelector('input')){
-      el.classList.add('form-check');
-      Array.from(el.children).forEach(function(child){if(child.tagName==='SPAN')child.classList.add('form-check-label')});
-    }
     return el;
   }
   function list(items,fn){var ul=h('ul');items.forEach(function(x){ul.appendChild(h('li',{text:fn?fn(x):x}))});return ul}
   function count(n,one,many){return n+' '+(n===1?one:many)}
-  function icon(path){return chatgpt?'':'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
+  function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
   var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
   if(!data||(!data.decisions&&!data.phases&&!data.handoff)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
   async function deliver(text,out,title){

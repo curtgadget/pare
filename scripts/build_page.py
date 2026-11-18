@@ -16,7 +16,7 @@ Page kinds share rendering logic. The kind is read from the data:
                markers, for harnesses that render HTML inside the chat
   --template   use a different page template (it must contain the
                /*PARE_DATA*/ marker)
-  --surface    chatgpt selects the maintained host-styled fragment;
+  --surface    chatgpt selects the shared Pare fragment;
                mutually exclusive with --template
 
 Exits 1 if the data file is not usable. Warnings go to stderr and do not
@@ -39,7 +39,6 @@ MAX_WORDING = 40
 CHANGES = ("new", "changed", "moved", "removed", "same")
 SIZES = ("small", "medium", "large")
 DEFAULT_TEMPLATE = pathlib.Path(__file__).resolve().parent.parent / "templates" / "page.html"
-CHATGPT_TEMPLATE = DEFAULT_TEMPLATE.with_name("chatgpt.html")
 SCRIPT = DEFAULT_TEMPLATE.with_name("page.js")
 
 
@@ -239,7 +238,7 @@ def main(argv):
     args = parser.parse_args(argv)
     source, target = args.source, args.target
     fragment = args.fragment or args.surface == "chatgpt"
-    template_path = args.template or (CHATGPT_TEMPLATE if args.surface == "chatgpt" else DEFAULT_TEMPLATE)
+    template_path = args.template or DEFAULT_TEMPLATE
 
     try:
         data = json.loads(source.read_text(encoding="utf-8"))

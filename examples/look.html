@@ -16,6 +16,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare{--p-card:var(--surface-2,#fff);--p-soft:var(--surface-1,#f0eee8);--p-ink:var(--text-primary,#1d1c1a);--p-ink2:var(--text-secondary,#5d5b55);--p-line:var(--border,rgba(0,0,0,.14));--p-ctl:var(--border-stronger,rgba(0,0,0,.5));--p-pick:var(--text-accent,#1f5fbf);--p-pickbg:var(--bg-accent,#e8f0fc);--p-warn:var(--text-danger,#b3261e);max-width:720px;margin:0 auto;color:var(--p-ink);font-size:15px;line-height:1.5;caret-color:var(--p-pick);accent-color:var(--p-pick)}
 @media (prefers-color-scheme:dark){.pare{--p-card:var(--surface-2,#232321);--p-soft:var(--surface-1,#2b2b29);--p-ink:var(--text-primary,#f0efec);--p-ink2:var(--text-secondary,#c0beb6);--p-line:var(--border,rgba(255,255,255,.16));--p-ctl:var(--border-stronger,rgba(255,255,255,.5));--p-pick:var(--text-accent,#8db8f5);--p-pickbg:var(--bg-accent,#1c2b44);--p-warn:var(--text-danger,#f28b82)}}
 .pare *{box-sizing:border-box}
+.pare pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .pare ::selection{background:var(--p-pick);color:var(--p-card)}
 .pare h1{font-size:26px;line-height:1.2;font-weight:500;margin:0 0 10px;text-wrap:balance}
 .pare h2{font-size:15px;font-weight:500;margin:32px 0 8px}
@@ -111,28 +112,17 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 <script>
 (function(){
   var root=document.getElementById('pare'),data;
-  var chatgpt=root.dataset.surface==='chatgpt',sending=false;
+  var sending=false;
   try{data=JSON.parse(document.getElementById('pare-data').textContent)}catch(e){data=null}
   function h(tag,props){
     var el=document.createElement(tag),i,k;
     if(props)for(k in props){if(k==='html')el.innerHTML=props[k];else if(k==='text')el.textContent=props[k];else if(k==='cls')el.className=props[k];else el.setAttribute(k,props[k])}
-    if(chatgpt){
-      if(tag==='button')el.classList.add('btn',props&&/p-ghost/.test(props.cls||'')?'btn-ghost':'btn-primary');
-      if(tag==='textarea')el.classList.add('form-control');
-      if(tag==='input')el.classList.add('form-check-input');
-      if(tag==='table')el.classList.add('table');
-      if(tag==='summary'||tag==='label')el.classList.add('cursor-interaction');
-    }
     for(i=2;i<arguments.length;i++)if(arguments[i])el.appendChild(arguments[i]);
-    if(chatgpt&&tag==='label'&&el.querySelector('input')){
-      el.classList.add('form-check');
-      Array.from(el.children).forEach(function(child){if(child.tagName==='SPAN')child.classList.add('form-check-label')});
-    }
     return el;
   }
   function list(items,fn){var ul=h('ul');items.forEach(function(x){ul.appendChild(h('li',{text:fn?fn(x):x}))});return ul}
   function count(n,one,many){return n+' '+(n===1?one:many)}
-  function icon(path){return chatgpt?'':'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
+  function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
   var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
   if(!data||(!data.decisions&&!data.phases&&!data.handoff)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
   async function deliver(text,out,title){

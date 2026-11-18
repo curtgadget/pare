@@ -25,6 +25,15 @@ class PageTests(unittest.TestCase):
                     self.assertNotIn('<script src=', html)
                     self.assertEqual("<!doctype html>" in html, surface == "default")
 
+    def test_claude_and_chatgpt_share_identical_pare_fragments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("decisions", "preview", "look"):
+                source = str(ROOT / f"examples/{name}.json")
+                claude, chatgpt = Path(tmp) / "claude.html", Path(tmp) / "chatgpt.html"
+                self.assertEqual(pages.main([source, str(claude), "--fragment"]), 0)
+                self.assertEqual(pages.main([source, str(chatgpt), "--surface", "chatgpt"]), 0)
+                self.assertEqual(claude.read_text(), chatgpt.read_text())
+
     def test_revision_identity_changes_and_json_cannot_end_script(self):
         data = json.loads((ROOT / "examples/preview.json").read_text())
         with tempfile.TemporaryDirectory() as tmp:
@@ -49,7 +58,7 @@ class PageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([sys.executable, str(ROOT / "scripts/pack.py"), "--target", "openai", "--output", tmp], check=True)
             with zipfile.ZipFile(Path(tmp) / "pare-openai.zip") as archive:
-                for name in ("templates/page.js", "templates/chatgpt.html", "scripts/run_state.py", "shared/codex.md"):
+                for name in ("templates/page.js", "templates/page.html", "scripts/run_state.py", "shared/codex.md"):
                     self.assertIn(name, archive.namelist())
                 self.assertIsNone(archive.testzip())
 

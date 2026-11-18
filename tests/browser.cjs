@@ -98,7 +98,7 @@ function build(name, surface='chatgpt') {
     for (const [name,content] of [['preview',preview],['decisions',decisions],['look',build('look')],['handoff',fs.readFileSync(html,'utf8')]]) {
       await show(content);
       if(name==='handoff')await page.locator('summary').click();
-      for(const width of [360,736]) {
+      for(const width of [320,360,736]) {
         await page.setViewportSize({width,height:1000});
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${name} overflow at ${width}`);
         await page.screenshot({path:path.join(scratch,`${name}-${width}.png`),fullPage:true});

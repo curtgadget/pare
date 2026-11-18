@@ -31,7 +31,8 @@ partial record.
 Runtime scripts use Python's standard library. Unit tests exercise stale
 writers, lock recovery, plan hashes, predecessor facts, independent review /
 merge / release state, changed-head invalidation, pending release checks,
-duplicate-dispatch prevention, page generation and archive contents:
+duplicate-dispatch prevention, page generation, identical Claude/ChatGPT
+fragments and archive contents:
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -41,7 +42,7 @@ node --check templates/page.js
 The browser suite uses an isolated browser and a fake ChatGPT bridge. It tests
 state restoration, stale/late widget state, required notes, double submission,
 bridge rejection/retry, absent-bridge copy fallback, Claude's sendPrompt,
-preview save/change payloads and explicit handoff requests. It checks 360px
+preview save/change payloads and explicit handoff requests. It checks 320px, 360px
 and 736px layouts with fixture host styles. It never sends a real message.
 
 ```sh
