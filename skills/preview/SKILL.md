@@ -33,8 +33,9 @@ them that as a picture, and asks once.
      something looks. For work judged by looking, the first "after" step
      carries the picture of the direction the person chose.
    - **phases**: one entry per phase of `plan.md`: its name, what people get
-     from it, a rough size, the model the plan suggests for it (`model`),
-     and the top "Done when" checks. The page shows the first three.
+     from it, a rough size, the model the plan suggests for it (`model`,
+     on every phase), and the top "Done when" checks. The page shows the
+     first three.
    - **wording**: the plan's "Wording" table, as it is.
    - **save**: one line saying what saving the plan files means here, for
      example "Also commit the plan files on this branch, so a fresh build

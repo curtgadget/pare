@@ -71,7 +71,7 @@
         "The reading goal can be set from Settings",
         "People already part-way through setup are not sent back to the start"
       ],
-      "model": "Cheaper: screens only, the plan leaves little to judge"
+      "model": "Middle: screens only, the plan leaves little to judge"
     },
     {
       "id": "p3",
@@ -81,7 +81,7 @@
       "done": [
         "One saved query shows finished setups per week, before and after"
       ],
-      "model": "Cheaper: one counter and one chart"
+      "model": "Cheapest: one counter and one chart"
     }
   ],
   "wording": [

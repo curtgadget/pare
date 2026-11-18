@@ -43,7 +43,7 @@ and the builder has to decide. Too long, and nobody can hold it.
    Shipping: how the phases reach the main branch.
 
    ## Phases at a glance
-   | # | What people get | Depends on |
+   | # | What people get | Depends on | Model |
 
    ## Phase N: <name>
    - Changes: what will be different, in plain words. Five bullets at most.
@@ -100,11 +100,19 @@ and the builder has to decide. Too long, and nobody can hold it.
    which outlives the run, so it is a project document, not one of Pare's
    files.
 
-   **Model.** Suggest the cheapest model that will do each phase well. A
-   phase that sets a look, or carries the plan's riskiest assumption, earns
-   the strongest. A phase where the plan leaves little to judge does not.
-   Name the models this harness offers; if you do not know them, write
-   "strongest" or "cheaper".
+   **Model.** Every phase gets one, in the glance table and in its own
+   section. Suggest the cheapest that will do the phase well. A phase that
+   sets a look, or carries the plan's riskiest assumption, earns the
+   strongest. A phase where the plan leaves little to judge does not.
+
+   Write a tier, always: strongest, middle or cheapest. Add the model's name
+   when you know which one that is, as in "middle (<name>)". You know it
+   from the project's `Pare models` setting, or from the harness when it
+   offers one family whose order is plain. Models from several providers
+   have no order you can read off a list, and a guess from their names is
+   worse than none. Then write the tier alone, and say so once when you
+   show the plan: ask which model is their strongest and which their
+   cheapest, and offer to save the answer as `Pare models`.
 
    **The tuning list.** Keep it where every session can see it without
    waiting for a merge: one issue on the project's tracker, titled

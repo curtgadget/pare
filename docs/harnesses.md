@@ -117,6 +117,16 @@ pass `--config-dir`, to install somewhere other than the default.
 The names carry a `pare-` prefix here because OpenCode has one flat list of
 skills and agents, and already ships agents called `build` and `plan`.
 
+OpenCode can hold models from several providers at once, and nothing in a
+list of them says which is strongest. Pare's plans name a tier for each
+phase (strongest, middle, cheapest). To have them name your models too, set
+this once in `.pare/config.md` or `AGENTS.md`, with the names as
+`opencode models` prints them:
+
+```text
+Pare models: strongest <provider/model>; middle <provider/model>; cheapest <provider/model>
+```
+
 ## Cheaper models
 
 Tested once, on 14 November 2026, with a mid-tier model doing each stage of a

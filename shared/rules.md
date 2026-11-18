@@ -92,6 +92,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
 | `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
 | `Pare build model` | One model for every build phase, overriding the plan's suggestions | the plan suggests one per phase |
+| `Pare models` | Which of your models is which tier, as the harness names them: `strongest <name>; middle <name>; cheapest <name>` | read from the harness when its models have a plain order, otherwise tiers only |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare keep` | `brief` or `all`: what stays in the run folder once the build is done | `brief` |

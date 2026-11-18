@@ -162,6 +162,8 @@ def check_preview_page(data, r):
             r.errors.append(f"{where}: missing name")
         if not text(p.get("gets")):
             r.warnings.append(f"{where}: no 'gets' line saying what people get from it")
+        if not text(p.get("model")):
+            r.warnings.append(f"{where}: no 'model'. Every phase names a tier (strongest, middle, cheapest), and the model if known")
         if p.get("size") not in (None,) + SIZES:
             r.errors.append(f"{where}: size must be one of {', '.join(SIZES)}")
         done = p.get("done", [])

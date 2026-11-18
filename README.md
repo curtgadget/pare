@@ -318,6 +318,11 @@ on a mid-tier one, and nobody had chosen that. So the plan now suggests a
 model for each phase, and the preview page shows them where you can change
 them. `Pare build model` still sets one model for everything.
 
+Every phase names a tier: strongest, middle or cheapest. Where the tool has
+one family of models, Pare adds the name. Where you have models from several
+providers, as in OpenCode, there is no order Pare can read off a list, so it
+asks once and you can save the answer as `Pare models`.
+
 ## When not to use it
 
 - **Small jobs.** If it fits one sitting and involves no choice a user would
@@ -343,6 +348,7 @@ Pare reviewers: code-truth, build-ready, smaller, release-safety
 Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
 Pare reviewer model: opus
 Pare build model: sonnet
+Pare models: strongest <provider/model>; middle <provider/model>; cheapest <provider/model>
 Pare surface: file
 Pare plan view: text
 Pare keep: all
@@ -444,7 +450,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.2.
+Version 0.9.3.
 
 - **Proven in Claude Code:** nine runs on real work, more than 50 phases,
   on three models. All three reviewers. A trial phase before the build.

@@ -83,7 +83,8 @@ also proves the plan can stand on its own.
     start the next phase when the plan's "Shipping" line allows it, and do
     it when the person says so, never before. Start it on the model that
     phase suggests in the plan, or on the `Pare build model` if the project
-    sets one. Give the new session the plan's start prompt and at most three
+    sets one. If the plan gives only a tier and you cannot tell which model
+    that is, start it on this session's model and say so. Give the new session the plan's start prompt and at most three
     lines the plan does not hold: where this phase stands (merged, open,
     held) and anything the person has just decided. Better still, write that
     into `plan.md` first. Do not retell the plan: a retelling from memory is

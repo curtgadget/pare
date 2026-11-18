@@ -38,7 +38,7 @@ knows.
 
 4. Show one table.
 
-   | # | What people get | Where it stands | Waiting on |
+   | # | What people get | Model | Where it stands | Waiting on |
 
    "Where it stands" is one of: not started; being built (a branch, no pull
    request); open, with its number, and "draft", "checks failing" or
