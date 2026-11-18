@@ -13,27 +13,47 @@ with.
 
 <img src="docs/images/decision-page.png" width="700" alt="A Pare decision page: two decisions, each with a recommended option already selected and a one-line reason, a list of small choices made for you, and one button to send your answers.">
 
+## Start here
+
+One command starts everything. Type `/pare:start` and say what you want, in a
+sentence or as a link to an issue:
+
+```
+/pare:start rethink the first-run setup; too many people quit on screen three
+```
+
+1. It looks, then shows you the decision page. Change what you disagree with
+   and send. The first small choice listed is how big Pare thinks the job
+   is, which sets how many reviewers read the plan. Reopen it if you
+   disagree.
+2. It plans, has the plan checked, and shows you the preview page. Press "Go
+   ahead and build", or "Change this first" and say what.
+3. It hands you a one-line prompt for each phase, such as
+   `Build phase 1 of docs/pare/first-run/plan.md`. Start each phase in a fresh
+   session. Where the tool can start sessions itself, a finished phase offers
+   to start the next one.
+
+For a small job it tells you to skip Pare and just build. Not installed yet?
+See [Install](#install).
+
 ## How it works
 
-Six stages. Each is its own skill, so you can run the whole thing, run one
-stage alone, skip one, or replace one.
+`/pare:start` runs six stages in order. Each stage is its own skill, so you
+can also run one alone, skip one, or replace one.
 
-| Stage | Command | What you get |
+| | Command | What you get |
 | --- | --- | --- |
-| Look | `/pare:look` | One picture of how things are today, with the problems marked on it |
-| Decide | `/pare:decide` | The decision page above. The small choices are made for you and listed, so you can object. |
-| Plan | `/pare:plan` | A short build plan in phases, with the exact words people will see and how the phases ship |
-| Check | `/pare:check` | Fresh reviewers, who have not seen the conversation, read the plan against the code once. Clear-cut fixes are applied. Only real judgment calls come back to you. |
-| Preview | `/pare:preview` | One page showing what will change, before anything is built |
-| Build | `/pare:build` | One phase per fresh session, verified against its "done when" list |
+| **Start here** | `/pare:start` | Sizes the job and runs the six stages below, in order. This is the one to type. |
+| 1. Look | `/pare:look` | One picture of how things are today, with the problems marked on it |
+| 2. Decide | `/pare:decide` | The decision page above. The small choices are made for you and listed, so you can object. |
+| 3. Plan | `/pare:plan` | A short build plan in phases, with the exact words people will see and how the phases ship |
+| 4. Check | `/pare:check` | Fresh reviewers, who have not seen the conversation, read the plan against the code once. Clear-cut fixes are applied. Only real judgment calls come back to you. |
+| 5. Preview | `/pare:preview` | One page showing what will change, before anything is built |
+| 6. Build | `/pare:build` | One phase per fresh session, verified against its "done when" list |
+| Any time | `/pare:status` | Which phases are built, open, merged or waiting, and what to merge next. Asking "where are we?" works too. |
 
-`/pare:status` is not a stage. Ask it at any point, or just ask "where are
-we?", and it shows which phases are built, open, merged or waiting, and what
-to merge next. It looks that up from your code host each time, so it cannot
-be out of date.
-
-`/pare:start` sizes the job and runs the stages in order. For small jobs it
-tells you to skip Pare and just build.
+Status is looked up from your code host each time, so it cannot be out of
+date.
 
 It stops for you twice: at the decision page, and at the preview page. The
 preview shows today and after side by side, then the phases:
@@ -169,7 +189,7 @@ something we measured or something that went wrong.
 
 ## Install
 
-Pare includes seven skills plus shared rules, reviewers and page templates.
+Pare includes eight skills plus shared rules, reviewers and page templates.
 Install the whole plugin so those files stay together.
 
 ### ChatGPT desktop and Codex
@@ -266,22 +286,9 @@ planning, decision and preview submissions, and multiple build phases. A
 complete end-to-end run of the workflow added in 0.8.0 is still unproven; individual
 page and automated checks do not establish that on their own.
 
-## Use
+## While a run is going
 
-```
-/pare:start rethink the first-run setup; too many people quit on screen three
-```
-
-1. It looks, then shows you the decision page. Change what you disagree with
-   and send. The first small choice listed is how big Pare thinks the job
-   is, which sets how many reviewers read the plan. Reopen it if you
-   disagree.
-2. It plans, has the plan checked, and shows you the preview page. Press "Go
-   ahead and build", or "Change this first" and say what.
-3. It hands you a one-line prompt for each phase, such as
-   `Build phase 1 of docs/pare/first-run/plan.md`. Start each phase in a fresh
-   session. Where the tool can start sessions itself, a finished phase offers
-   to start the next one.
+[Start here](#start-here) covers beginning a run. This is what happens after.
 
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
@@ -291,7 +298,7 @@ removes the temporary planning files, which are by then out of date. In
 ChatGPT/Codex, `run.json` is also kept so release holds and monitoring
 obligations survive closing the plan. Everything removed is still in version
 control history. To pick a run up again, run `/pare:start` on the
-same work.
+same work. To see where it stands, run `/pare:status`.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
 decisions need your answer at once, and `/pare:check` will read any plan.
