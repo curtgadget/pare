@@ -34,6 +34,21 @@ class PageTests(unittest.TestCase):
                 self.assertEqual(pages.main([source, str(chatgpt), "--surface", "chatgpt"]), 0)
                 self.assertEqual(claude.read_text(), chatgpt.read_text())
 
+    def test_look_option_may_name_a_picture_shown_above_the_page(self):
+        data = json.loads((ROOT / "examples/look.json").read_text())
+        options = data["decisions"][0]["options"]
+        for letter, option in zip("ABC", options):
+            del option["visual"]
+            option["picture"] = letter
+        with tempfile.TemporaryDirectory() as tmp:
+            source, out = Path(tmp) / "input.json", Path(tmp) / "out.html"
+            source.write_text(json.dumps(data))
+            self.assertEqual(pages.main([str(source), str(out), "--fragment"]), 0)
+            self.assertIn('"picture": "A"', out.read_text())
+            del options[1]["picture"]
+            source.write_text(json.dumps(data))
+            self.assertEqual(pages.main([str(source), str(out), "--fragment"]), 1)
+
     def test_revision_identity_changes_and_json_cannot_end_script(self):
         data = json.loads((ROOT / "examples/preview.json").read_text())
         with tempfile.TemporaryDirectory() as tmp:

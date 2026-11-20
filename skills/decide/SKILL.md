@@ -33,7 +33,9 @@ read the reasons and change only the answers they disagree with.
      options are two or three directions, each a picture of the first screen
      made from the person's real content: their photo, their headline, their
      product. Build each as a rough page and capture it, or draw it, and
-     embed it in the option's `visual`. Recommend one and say why. A
+     embed it in the option's `visual`, or where the page cannot carry
+     images, show it above the page as `shared/surfaces.md` describes.
+     Recommend one and say why. A
      direction you cannot picture is not offered. The page carries its
      pictures inside itself, so keep each one small: drawn as SVG, or an
      image about 800 pixels wide. `<Pare root>/examples/look.json` shows the

@@ -156,6 +156,7 @@
       if(o.recommended)input.checked=true;
       var lab=h('label',{cls:'p-opt'},input,h('span',{cls:'p-name'},h('span',{cls:'p-label',text:o.label}),o.recommended?h('span',{cls:'p-badge',text:'My pick'}):null));
       if(o.visual)lab.appendChild(h('div',{cls:'p-visual',html:o.visual}));
+      else if(o.picture)lab.appendChild(h('p',{cls:'p-detail',text:'Picture '+o.picture+', above this page'}));
       if(o.detail)lab.appendChild(h('p',{cls:'p-detail',text:o.detail}));
       if(o.recommended&&o.why)lab.appendChild(h('p',{cls:'p-why',text:'Why: '+o.why}));
       opts.appendChild(lab);

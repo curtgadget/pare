@@ -19,6 +19,11 @@ same JSON and the same plain-text answers. Do not write a run-specific
 template or swap in host-styled controls. A host changes how answers are
 sent and saved, never the design.
 
+In Claude you write the fragment out yourself as the tool's input, so the
+page cannot carry embedded images. That does not send it anywhere else: see
+"Pages with pictures". ChatGPT's tool takes the page by its path, so it has
+no such limit.
+
 In ChatGPT the page restores earlier choices for the same page data, and
 offers the answers to copy if sending fails. Restored choices are never
 approval. Only an answer the person really sends authorizes action, and the
@@ -26,9 +31,16 @@ host may still ask them to confirm it.
 
 ## 2. File
 
-This is the surface for a terminal. Write the page to a temporary folder and
-open it for the person: a browser or preview pane if the harness has one, a
-file-sending tool, or the system's own command for opening a file.
+Build the full page into a temporary folder and put it in front of the
+person by its path. How depends on where you are.
+
+**In a desktop app,** use this only when there is no widget. A page sent
+with the file-sending tool arrives as a small card that shows nothing until
+it is clicked, so name the card and tell the person to click it. Do not use
+the system's open command, a browser pane or a local server here. Each has
+failed to show the page.
+
+**In a terminal:** open it with the system's command.
 
 | System | Command |
 | --- | --- |
@@ -37,16 +49,16 @@ file-sending tool, or the system's own command for opening a file.
 | Windows | `start "" <file>` |
 
 On submit the page copies the answers to the clipboard and shows them in a
-box, in case the browser blocks the clipboard. The person pastes them into
-the chat.
+box, in case the clipboard is blocked. The person pastes them into the chat.
 
-Tell the person three things in one or two lines: that the page has opened in
-their browser, the path to it in case it has not, and that the button copies
-their answers for pasting back here.
+Tell the person three things in one or two lines: where the page is (the
+card to click, or their browser), the path to it in case it is not, and that
+the button copies their answers for pasting back here.
 
-If the command fails, or the session is on a remote machine with no browser
-(a shell over SSH, a container, a server), do not keep trying. Give the path
-to the page in case they can open it another way, and use the chat surface.
+If they say they cannot see it, do not repeat what failed. Send it by the
+other means, or fall to the chat surface. On a remote machine with no
+browser (a shell over SSH, a container, a server), give the path and use the
+chat surface.
 
 ## 3. Chat
 
@@ -83,17 +95,31 @@ the template, replace `/*PARE_DATA*/` with the JSON, and replace
 The same script builds the hand-over page from the data that
 `scripts/run_state.py handoff --page` writes; see `shared/codex.md`.
 
-## Pages with pictures of a look
+## Pages with pictures
 
-If the chat cannot show a look decision's pictures at a size the person can
-judge, open that page in the browser (the `file` surface), and say why.
+Pictures never send a page to a web browser or turn it into a file. In
+ChatGPT the widget shows them inside the page.
+
+In Claude, put the pictures in the chat and the page under them:
+
+1. Make each picture with its letter drawn in a corner: A, B, C.
+2. Send them with the file-sending tool, in one call, in order. Pictures
+   sent this way show as pictures.
+3. In the page data give each option `"picture": "A"` in place of `visual`.
+   The page then says "Picture A, above this page".
+4. Show the page as a widget straight after.
 
 ## While a page is waiting
 
-The page is where the person answers. Do not offer a shortcut in chat that
-skips it. If your harness makes you end the turn with a question or a button,
-make it point at the page ("Answer on the page above"), never a "go ahead"
-that would bypass the questions on it.
+The page is where the person answers. Show it last, and after it write one
+or two lines at most, saying it is just above. A long message under a page
+pushes it out of sight.
+
+If your harness makes you end the turn with a question and buttons, a button
+may only help the person reach the page: "Show the page again", "I can't see
+it". Never one that answers for them, such as "All your picks", "Yes, my
+picks" or "Go ahead". People press the button they can see, sometimes before
+they have seen the page.
 
 ## Pictures
 

@@ -450,23 +450,24 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.3.
+Version 0.9.5.
 
-- **Proven in Claude Code:** nine runs on real work, more than 50 phases,
-  on three models. All three reviewers. A trial phase before the build.
-  The wording section, the shipping line and the release route as a
-  decision. The look as the first decision, in pictures, and the stop after
-  the first real screen. Handing a phase on. Closing a run. A run started
+- **Proven in Claude Code:** twenty runs on real work, more than 90 phases,
+  on three models. Medium jobs with two reviewers and large ones with three.
+  A trial phase before the build. The wording section, the shipping line
+  and the release route as a decision. The look as the first decision, in
+  pictures, and the stop after the first real screen. A model suggested per
+  phase. The tuning phase. Handing a phase on. Closing a run. A run started
   from inside another.
 - **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
   reviewers and both pages answered in the chat, before the saved record
   existed. See [validation details](docs/codex-validation.md).
 - **Loads and runs one stage:** OpenCode.
-- **Not yet proven:** `/pare:status`. Asking for a real mock-up before
-  planning a painted look. The tuning phase and its list. A model suggested
-  per phase. Amending or replacing a run. The saved record in ChatGPT.
-  Medium jobs with two reviewers, which the old sizing words never chose.
-  A whole run in a terminal.
+- **Not yet proven on a real run:** in Claude, pictures sent into the chat
+  with the page under them, which replaced a rule that sent such pages to a
+  web browser.
+  `/pare:status`, used once. The `Pare models` setting. Amending or
+  replacing a run. The saved record in ChatGPT. A whole run in a terminal.
 
 What goes wrong on each real run is fed back in here. If something goes
 wrong on yours, [open an issue](https://github.com/curtgadget/pare/issues).

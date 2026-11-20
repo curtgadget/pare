@@ -74,4 +74,7 @@ something we measured or something that went wrong.
 | A build note is only for what a later phase needs | One plan grew to 9,400 words and 38 notes, and every fresh session read all of it |
 | Changing direction either amends the run or replaces it | "Should we replan here, or start fresh?" had no answer, and one feature ended up with three run folders |
 | The plan suggests a model for each phase | Left unset, build sessions ran on the planning model at about twice the cost, until the person asked by hand |
+| In Claude, pictures go into the chat and the page goes under them | Of 22 pages in 11 design runs, six showed in the chat. A rule sent the rest to a web browser because their pictures were large, by four different routes, and the person had to ask for the page again in several runs. The first fix, sending the page as a file, failed its own test: it arrived as a small card that showed nothing until clicked. |
+| A page is the last thing shown, with a line or two under it | Pages were followed by long closing messages, and what the person saw on returning was the text and a button |
+| A waiting page never has a button that answers for you | Twice the person pressed "All your picks" under a page they had not yet seen, then had to stop the run and answer properly |
 | Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
