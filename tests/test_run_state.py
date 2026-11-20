@@ -140,6 +140,77 @@ class RunStateTests(unittest.TestCase):
         run.write(self.path, updated, expected=0)
         self.assertEqual(run.load(self.path)["monitoring"], self.state["monitoring"])
 
+    def drop(self, phase_id=1, reason="Energy is only asked behind Health sleep sync"):
+        phase = self.state["phases"][phase_id - 1]
+        phase["implementation"] = "dropped"
+        phase["dropped_reason"] = reason
+        return phase
+
+    def test_dropped_phase_needs_reason_and_keeps_its_history(self):
+        phase = self.drop()
+        phase["checks"] = {"commit": "abc", "passed": ["tests"], "pending": []}
+        self.state["phases"][1]["depends_on"] = []
+        run.validate(self.state)
+        phase["dropped_reason"] = "  "
+        with self.assertRaisesRegex(ValueError, "dropped_reason"):
+            run.validate(self.state)
+        del phase["dropped_reason"]
+        with self.assertRaisesRegex(ValueError, "dropped_reason"):
+            run.validate(self.state)
+
+    def test_reason_only_on_dropped_phase(self):
+        self.state["phases"][0]["dropped_reason"] = "Changed my mind"
+        with self.assertRaisesRegex(ValueError, "not dropped"):
+            run.validate(self.state)
+
+    def test_dependent_of_dropped_phase_must_be_re_decided(self):
+        self.drop()
+        with self.assertRaisesRegex(ValueError, "phase 2: depends on dropped phase 1"):
+            run.validate(self.state)
+        self.state["phases"][1]["depends_on"] = []
+        run.validate(self.state)
+        self.state["phases"][1]["depends_on"] = [1]
+        self.drop(2, "Needs phase 1")
+        self.state["phases"][2]["depends_on"] = []
+        run.validate(self.state)
+
+    def test_dropped_phase_cannot_pass_merge_or_release_gates(self):
+        phase = self.drop()
+        self.state["phases"][1]["depends_on"] = []
+        phase["merge"] = {"status": "eligible", "reason": "CI passed"}
+        with self.assertRaisesRegex(ValueError, "cannot be eligible or merged"):
+            run.validate(self.state)
+        phase["merge"] = {"status": "held", "reason": "Dropped in review"}
+        phase["release"] = {"status": "ready", "reason": "Validated", "target": "next"}
+        with self.assertRaisesRegex(ValueError, "cannot be ready or released"):
+            run.validate(self.state)
+
+    def test_reconcile_records_pr_but_never_revives_or_merges_dropped_phase(self):
+        phase = self.drop()
+        phase["checks"] = {"commit": "old", "passed": ["tests"], "pending": []}
+        self.state["phases"][1]["depends_on"] = []
+        updated = run.reconcile(self.state, self.facts("merged", head="new"))["phases"][0]
+        self.assertEqual(updated["implementation"], "dropped")
+        self.assertEqual(updated["pr"]["state"], "merged")
+        self.assertEqual(updated["merge"]["status"], "unknown")
+        self.assertEqual(updated["checks"], phase["checks"])
+
+    def test_handoff_refuses_dropped_phase_and_starts_its_former_dependent(self):
+        self.drop(reason="Energy view dropped")
+        self.state["phases"][1]["depends_on"] = []
+        with self.assertRaisesRegex(ValueError, "phase 1 was dropped: Energy view dropped"):
+            run.handoff(self.state, self.path, 1)
+        prompt = run.handoff(self.state, self.path, 2)
+        self.assertIn("Build phase 2", prompt)
+        self.assertIn("including main", prompt)
+
+    def test_dropped_phase_survives_save_round_trip(self):
+        run.write(self.path, self.state)
+        self.drop()
+        self.state["phases"][1]["depends_on"] = []
+        saved = run.write(self.path, self.state, expected=0)
+        self.assertEqual(run.load(self.path)["phases"][0]["dropped_reason"], saved["phases"][0]["dropped_reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

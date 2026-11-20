@@ -29,6 +29,15 @@ starts from something both of you can point at.
    reading, including anything found for a look, and one line on why. Later
    stages and the reviewers work from this list, which keeps them cheap.
 
+   When the work relies on data the product already records ("the evening
+   check-in already asks for energy"), find the screen or step that records
+   it and trace when it is shown: feature flags, settings, permissions or
+   connected devices, plan or entitlement, branches that skip it (a backdated
+   entry, an early exit). State who actually produces the data and, if the
+   project's numbers show it, roughly how many people that is. "The check-in asks it, but only after Health
+   sleep sync, which most people have off" is a problem to mark, not a
+   detail.
+
 3. Draw one picture of today. Show the steps or parts in order, each a small
    box with a few words, or the real screenshot. Mark every problem you found
    on the step where it happens, and number the marks.

@@ -28,6 +28,9 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+IMPLEMENTATION = ("not_started", "building", "verified", "dropped")
+
+
 def validate(data):
     require(isinstance(data, dict), "state must be an object")
     require(data.get("schema_version") == 1, "unsupported schema_version")
@@ -41,11 +44,20 @@ def validate(data):
     ids = [p.get("id") for p in phases if isinstance(p, dict)]
     require(len(ids) == len(phases) and all(type(i) is int and i > 0 for i in ids)
             and len(set(ids)) == len(ids), "phase ids must be unique positive integers")
+    dropped = {p["id"] for p in phases if p.get("implementation") == "dropped"}
     for p in phases:
         label = f"phase {p['id']}"
         deps = p.get("depends_on")
         require(isinstance(deps, list) and all(d in ids and d < p["id"] for d in deps), f"{label}: invalid dependencies")
-        require(p.get("implementation") in ("not_started", "building", "verified"), f"{label}: invalid implementation")
+        require(p.get("implementation") in IMPLEMENTATION, f"{label}: invalid implementation")
+        if p["implementation"] == "dropped":
+            require(isinstance(p.get("dropped_reason"), str) and p["dropped_reason"].strip(),
+                    f"{label}: dropped phase needs a dropped_reason")
+        else:
+            require(p.get("dropped_reason") is None, f"{label}: dropped_reason set on a phase that is not dropped")
+            lost = sorted(set(deps) & dropped)
+            require(not lost, f"{label}: depends on dropped phase {', '.join(map(str, lost))}; "
+                              "remove the dependency or drop this phase too")
         require(p.get("review") in ("not_open", "draft", "ready", "approved"), f"{label}: invalid review")
         for gate, states in (("merge", ("unknown", "held", "eligible", "merged")),
                              ("release", ("unknown", "held", "ready", "released"))):
@@ -55,6 +67,9 @@ def validate(data):
             if value["status"] != "unknown":
                 require(value["reason"].strip(), f"{label}: {gate} needs evidence or a reason")
         require(isinstance(p["release"].get("target"), str), f"{label}: missing release target")
+        if p["implementation"] == "dropped":
+            require(p["merge"]["status"] in ("unknown", "held"), f"{label}: a dropped phase cannot be eligible or merged")
+            require(p["release"]["status"] in ("unknown", "held"), f"{label}: a dropped phase cannot be ready or released")
         checks = p.get("checks")
         require(isinstance(checks, dict), f"{label}: missing checks")
         for key in ("passed", "pending"):
@@ -157,6 +172,9 @@ def reconcile(data, observations):
         head_changed = old is not None and old["head"] != pr.get("head")
         phase["pr"] = copy.deepcopy(pr)
         phase["observed_at"] = observations["observed_at"]
+        if phase["implementation"] == "dropped":
+            # History only: a shared PR may merge without the dropped work in it.
+            continue
         if pr.get("draft"):
             phase["review"] = "draft"
         elif head_changed or phase["review"] != "approved":
@@ -188,6 +206,7 @@ def handoff(data, state_path, phase_id):
     require(plan.is_file() and digest(plan) == data["plan_sha256"], "plan missing or changed; reconcile and refresh its hash first")
     phase = next((p for p in data["phases"] if p["id"] == phase_id), None)
     require(phase is not None, "unknown phase")
+    require(phase["implementation"] != "dropped", f"phase {phase_id} was dropped: {phase.get('dropped_reason')}")
     require(phase["handoff"]["status"] == "none" and phase["chat"] is None,
             "handoff already started or dispatch uncertain; inspect the existing chat before retrying")
     require(phase["implementation"] == "not_started", "phase already has work; resume it instead")

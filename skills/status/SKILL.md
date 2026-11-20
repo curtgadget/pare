@@ -42,8 +42,11 @@ knows.
 
    "Where it stands" is one of: not started; being built (a branch, no pull
    request); open, with its number, and "draft", "checks failing" or
-   "conflicts" if so; merged. "Waiting on" names who or what: you to merge,
-   phase 2 to merge first, the checks, your reaction to the first screen.
+   "conflicts" if so; merged; dropped, with the reason the plan or the
+   record gives. A dropped phase is finished business: leave it out of the
+   merge order and the next move, and do not count it as left to do.
+   "Waiting on" names who or what: you to merge, phase 2 to merge first, the
+   checks, your reaction to the first screen.
 
 5. Under the table, three lines at most:
 
@@ -56,10 +59,11 @@ knows.
      list, say how many items are on it.
 
 6. Change nothing. Status does not merge, close, start a phase or edit the
-   plan. If every phase is merged and the run was never closed, say so and
-   offer to close it.
+   plan. If every phase is merged or dropped and the run was never closed,
+   say so and offer to close it.
 
 In ChatGPT or Codex a run may also have a `run.json`. Read its holds and
-pending checks into the "Waiting on" column. Where it disagrees with the code
-host about what is open or merged, the code host is right: say the record is
-behind.
+pending checks into the "Waiting on" column, and show a phase whose
+`implementation` is `dropped` as dropped, with its `dropped_reason`. Where
+it disagrees with the code host about what is open or merged, the code host
+is right: say the record is behind.

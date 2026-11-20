@@ -450,7 +450,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.5.
+Version 0.9.6.
 
 - **Proven in Claude Code:** twenty runs on real work, more than 90 phases,
   on three models. Medium jobs with two reviewers and large ones with three.

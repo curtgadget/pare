@@ -26,6 +26,12 @@ Is what this plan says about the existing code true?
   reads this value. Plans go wrong most often on a second caller, a value
   fetched once and never refreshed, a default that differs from what the plan
   assumed, or an edge in time, time zone or empty state.
+- When the plan relies on data already being recorded ("X already records
+  Y"), find where Y is written and the screen or step that leads there, and
+  trace when that step is shown: feature flags, settings, permissions or
+  connected devices, entitlements, branches that skip it. Say who actually
+  produces the data. A step behind a setting most people never turn on
+  means the plan's feature is empty for most people, and that is a finding.
 - Check that each file the plan says it will change exists and holds what the
   plan says. Look for files it must change but does not list: tests, shared
   test doubles, a second screen that uses the same helper.

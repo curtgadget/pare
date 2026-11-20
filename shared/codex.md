@@ -79,9 +79,9 @@ data.
 
 ## Review, merge and release are three things
 
-- `implementation`: `not_started`, `building`, or `verified` against the
-  phase's "Done when". Checks that can only run at release stay pending in
-  `checks`.
+- `implementation`: `not_started`, `building`, `verified` against the
+  phase's "Done when", or `dropped`. Checks that can only run at release stay
+  pending in `checks`.
 - `review`: `not_open`, `draft`, `ready`, `approved`. Draft means the review
   material is unfinished, not "do not merge". When the work and its evidence
   are ready, open it or mark it ready, if that is within what the person
@@ -90,6 +90,17 @@ data.
   Eligible is not permission to merge. Look at the final commit first.
 - `release.status`: `unknown`, `held`, `ready`, `released`, with a target and
   a reason. Merged does not prove deployed, built or rolled out.
+
+A phase the person drops after it was planned or built stays in the record:
+set `implementation` to `dropped` and `dropped_reason` to why, in a line,
+and add the decision to `decisions` with its source. Do not delete it or
+renumber the others; its pull request and checks are the history. A dropped
+phase cannot be eligible, merged, ready or released, and gets no hand-over.
+`validate` refuses a phase that still depends on it: remove the dependency
+if the work stands without it, or drop that phase too. Mark the phase
+"Dropped" in `plan.md` the same way (see the build skill) and save with
+`--refresh-plan`. `reconcile` still records its pull request, which may merge
+with the dropped work taken out, but never changes its state.
 
 Take holds from the approved "Shipping" line. Never invent one because some
 other check is pending. Report what will clear a hold, with the evidence.

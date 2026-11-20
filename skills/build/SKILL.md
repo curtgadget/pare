@@ -50,6 +50,11 @@ also proves the plan can stand on its own.
      `brief.md`, stop and ask, with your pick. When the answer changes later
      phases, rewrite those phases in `plan.md` now, in this phase's change,
      or the next fresh session builds the old plan.
+   - If the person drops a phase, keep it in `plan.md` rather than deleting
+     it or renumbering the rest: start its row in "Phases at a glance" and
+     its section with "Dropped: <why>", and fix the "Depends on" of any
+     phase that named it. In ChatGPT or Codex, record it in `run.json` too
+     (see `codex.md`).
 
 6. Decide small questions yourself as they come up. Collect the rest and ask
    them together at the end of the phase, unless one blocks you.
@@ -59,6 +64,13 @@ also proves the plan can stand on its own.
    changes what people see, put a picture of the real screen in your report
    or in the pull request. A check that passes is not a look. Do not save
    pictures into the run folder or commit them.
+
+   When the phase reads data that something else records, exercise the
+   real path that records it at least once: go through the screen or step
+   as a person would, under the settings most people have, and see the data
+   arrive. Rows written straight into the database or test fixtures show
+   the reader works, not that the data will ever be there. If the real path
+   cannot be run here, report that line as could not check and say why.
 
    If this is phase 1 of work judged by looking, stop here and wait for the
    person's reaction, and do not hand on. If they do not like it, the
