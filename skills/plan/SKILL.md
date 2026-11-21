@@ -45,7 +45,7 @@ and the builder has to decide. Too long, and nobody can hold it.
    Shipping: how the phases reach the main branch.
 
    ## Phases at a glance
-   | # | What people get | Depends on | Model |
+   | # | What people get | Depends on | Alongside | Model |
 
    ## Phase N: <name>
    - Changes: what will be different, in plain words. Five bullets at most.
@@ -71,8 +71,12 @@ and the builder has to decide. Too long, and nobody can hold it.
    ```
 
    **Shipping.** Follow the project's own rules. Where it has none, the
-   default is one pull request per phase, each opened after the one before it
-   has merged. If phases will be stacked on each other's branches, say what
+   default is one pull request per phase, each opened once the phases it
+   depends on have merged. Phases that depend on nothing still open and touch
+   none of the same files can be built at the same time: list them in the
+   "Alongside" column (for example "3, 4"), and write "none" where a phase
+   must wait. A phase that adds a database change, or that the project says
+   merges alone, is never alongside another. If phases will be stacked on each other's branches, say what
    that costs here, for example checks that only run on pull requests into
    the main branch. The plan files travel with the first phase's pull
    request, not one of their own: where every merge deploys, a pull request

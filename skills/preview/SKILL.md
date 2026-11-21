@@ -85,4 +85,6 @@ them that as a picture, and asks once.
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
      stage's one targeted re-check applies. Then rebuild the page and show it
-     again.
+     again. A note that only changes which models phases run on is not a
+     reason for a second round: change them in `plan.md`, say so in one
+     line, and treat it as a go-ahead.

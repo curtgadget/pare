@@ -38,6 +38,28 @@ small detail, and the person reversed it six phases later. The second design
 ran its reviewers on the cheaper model without saying so. Each of those is
 now a rule below.
 
+## Which model to use where
+
+The table in the README comes from these runs.
+
+We tested this once. A mid-tier model built a phase from an existing plan as
+well as the strongest model did. Given the planning, it followed every step of
+the process, but its plan drew about three times as many reviewer findings.
+The reviewers caught them, which is why they stay on the strongest model
+whatever the session runs on. [`harnesses.md`](harnesses.md) has the
+detail.
+
+The second run did the same thing for real: 16 phases built on a mid-tier
+model from plans checked by reviewers. One catch: a session started by another
+session usually inherits its model, so a design started from inside a build
+runs on the builder's model unless you choose otherwise.
+
+Later runs showed the other side. Phases that set a look, built on the
+strongest model, cost between two and ten times what mechanical phases cost
+on a mid-tier one, and nobody had chosen that. So the plan now suggests a
+model for each phase, and the preview page shows them where you can change
+them. `Pare build model` still sets one model for everything.
+
 ## The rules, and what is behind them
 
 The ones every stage follows are in [`shared/rules.md`](../shared/rules.md).
@@ -80,5 +102,7 @@ something we measured or something that went wrong.
 | A plan that relies on data already recorded traces who records it | A view was planned on "the evening check-in already asks for energy". The step that asks it only runs with Health sleep sync on, and never on a backdated check-in, so most people would have seen an empty view. Look and the code-truth reviewer both took the claim on trust. |
 | A phase that reads recorded data is checked through the real path that records it | That view's tests passed on rows written straight into the database, so nothing showed that the data would never arrive |
 | A dropped phase stays in the record, with its reason | When that phase was dropped in review, the ledger had no state for it. The phase was deleted and the rest renumbered, and its history went with it. |
+| The plan marks phases that can run side by side, and sessions offer them | In three runs the person asked five times what else could start while a phase waited on a merge or a deploy, and was running phases in parallel by hand |
+| A model that has run out is stepped down, not asked about | Twice the preview's "Change this first" was used only to say the strongest model had hit its usage limit, which cost a second round of the page each time |
 | A skill stops if Pare's shared rules are missing | In a test sandbox that held only the skill's own folder, the agent looked for the rules, hid the error, and wrote the plan without them, never saying so |
 | Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |

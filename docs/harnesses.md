@@ -56,24 +56,56 @@ Start a new session. Commands are `/pare:start`, `/pare:look` and so on.
 
 ## ChatGPT desktop and Codex
 
-From a folder or repository, with the Codex command line:
+Use a local project chat. Pare reads project files and runs a small Python
+script, so cloud-only sessions cannot run it. Check Python with
+`python3 --version`.
 
-```
-codex plugin marketplace add <path or repository>
+**With the Codex command line:**
+
+```sh
+codex plugin marketplace add curtgadget/pare
 codex plugin add pare@pare
 ```
 
-The ChatGPT desktop app carries its own copy of that command, at
-`ChatGPT.app/Contents/Resources/codex-cli/bin/codex` on macOS.
+For a private repository, Git on your machine needs access to it. If your
+command line does not recognise `plugin`, update it first; see the
+[command reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin).
 
-Or upload an archive in ChatGPT under Plugins, Add, Upload plugin archive:
+**With no `codex` on your PATH,** ChatGPT desktop on macOS carries its own
+copy. With ChatGPT in `/Applications`:
 
+```sh
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin marketplace add curtgadget/pare
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin add pare@pare
 ```
+
+**Or upload an archive in ChatGPT desktop,** if your app offers it. Build it
+from a clone:
+
+```sh
+git clone https://github.com/curtgadget/pare.git
+cd pare
 python3 scripts/pack.py --target openai --output /tmp/pare-pack
 ```
 
-Use a thread that runs locally. Pare reads project files and runs a small
-Python script, so cloud-only sessions cannot run it.
+Then open **Plugins, Add, Upload plugin archive** and choose
+`/tmp/pare-pack/pare-openai.zip`. To update, pull the clone, rebuild the
+archive and upload it again.
+
+**Check the install:**
+
+```sh
+codex plugin list --marketplace pare --json
+```
+
+The `installed` list should hold `pare@pare` with `enabled: true`. Open a
+new local project chat after installing or updating; a chat already open
+keeps the version it started with.
+
+**What you will see:** the same cards and recommendation badges as in
+Claude. Where the app shows pages inside the chat, answer there; the app may
+ask you to confirm sending. In a terminal, the page opens in a browser and
+you paste the answers back. With no browser, Pare asks as a numbered list.
 
 Notes for the agent running Pare here:
 

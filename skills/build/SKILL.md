@@ -5,7 +5,8 @@ description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh se
 
 # Build: one phase, one fresh session
 
-Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
+Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a
+placeholder and not a real
 folder, it is the folder two levels above this skill's folder. If
 `<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
 stop and tell the person so, and do not carry on without it. In ChatGPT or
@@ -93,13 +94,20 @@ also proves the plan can stand on its own.
    anything you changed in the plan, and the next phase's start prompt, or
    that the run is closed. Then stop. The next phase starts fresh.
 
-10. Handing on. If your harness can start a fresh session, offer once to
-    start the next phase when the plan's "Shipping" line allows it, and do
-    it when the person says so, never before. Start it on the model that
-    phase suggests in the plan, or on the `Pare build model` if the project
-    sets one. If the plan gives only a tier and you cannot tell which model
-    that is, start it on this session's model and say so. Give the new session the plan's start prompt and at most three
-    lines the plan does not hold: where this phase stands (merged, open,
-    held) and anything the person has just decided. Better still, write that
-    into `plan.md` first. Do not retell the plan: a retelling from memory is
-    where a plan drifts.
+10. Handing on. When this phase is merged, or is waiting on something
+    slow such as a deploy or a review, work out what can start now: every
+    phase whose dependencies have merged and that the "Alongside" column
+    lets run beside the ones still open. Name them all in one line. If your
+    harness can start fresh sessions, offer once to start them, and do it
+    when the person says so, never before.
+
+    Start each on the model that phase suggests in the plan, or on the
+    `Pare build model` if the project sets one. If that model is not
+    available, for example because a usage limit has been reached, start it
+    on the next one down and say which in the same line. Do not ask first.
+    If the plan gives only a tier and you cannot tell which model that is,
+    start it on this session's model and say so. Give the new session the
+    plan's start prompt and at most three lines the plan does not hold:
+    where this phase stands (merged, open, held) and anything the person
+    has just decided. Better still, write that into `plan.md` first. Do
+    not retell the plan: a retelling from memory is where a plan drifts.

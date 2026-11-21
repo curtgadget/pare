@@ -39,90 +39,23 @@ For a small job it tells you to skip Pare and just build. Not installed yet?
 
 ## Install
 
-Pare includes eight skills plus shared rules, reviewers and page templates.
-Install the whole plugin so those files stay together. In every harness the
-pages are built by a small Python 3 script; without Python, Pare fills the
-page template by hand.
+You need:
 
-Jump to [ChatGPT desktop and Codex](#chatgpt-desktop-and-codex),
-[Claude Code](#claude-code) or [OpenCode](#opencode-and-compatibility).
+- **One of:** Claude Code, ChatGPT desktop or Codex in a local project
+  session, or OpenCode.
+- **Python 3.** A small script builds the pages, using only the standard
+  library. Without Python, Pare fills the page template by hand.
+- **Helper agents in your tool,** for the check stage. Without them Pare
+  skips the check and says so.
+- **A way for the agent to ask your code host about pull requests,** such as
+  the GitHub command line, for `/pare:status`.
 
-### ChatGPT desktop and Codex
+Pare is used daily on macOS, and its tests run on Linux. Windows has not been
+tried.
 
-Use a local project chat with file access and Python 3 available. Pare reads
-your project and runs a small Python script to build its decision pages. Its
-manifest requires a local executor, so use a local session rather than a
-cloud-only chat. Check Python first with `python3 --version`.
-
-**With the Codex command line**, add the marketplace and install Pare:
-
-```sh
-codex plugin marketplace add curtgadget/pare
-codex plugin add pare@pare
-```
-
-These are Codex's plugin commands; see the
-[command reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin).
-If your CLI does not recognise `plugin`, update it before continuing.
-For a private repository, Git on your machine needs access to it.
-
-If `codex` is not on your PATH and you use ChatGPT desktop on macOS, its
-bundled CLI is another option. With ChatGPT installed in `/Applications`,
-the same commands are:
-
-```sh
-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin marketplace add curtgadget/pare
-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin add pare@pare
-```
-
-**Or upload a plugin archive in ChatGPT desktop**, if your app offers
-archive uploads. Clone the repository and
-build the archive with Python 3:
-
-```sh
-git clone https://github.com/curtgadget/pare.git
-cd pare
-python3 scripts/pack.py --target openai --output /tmp/pare-pack
-```
-
-In ChatGPT, open **Plugins → Add → Upload plugin archive** and select
-`/tmp/pare-pack/pare-openai.zip`. Upload the generated plugin archive,
-which contains the manifests and supporting files.
-
-After installing, open a new local project chat. Pick `pare:start` from the
-available skills, or ask for Pare by name:
-
-> Use Pare to plan a better first-run setup for this project.
-
-For a CLI installation, check that Pare is installed and enabled with:
-
-```sh
-codex plugin list --marketplace pare --json
-```
-
-The `installed` array should include `pare@pare` with `enabled: true`.
-If you used the bundled command above, use that same full path here.
-
-**Updating an existing install:** refresh the marketplace, then install the
-current Pare package and check its reported version:
-
-```sh
-codex plugin marketplace upgrade pare
-codex plugin add pare@pare
-codex plugin list --marketplace pare --json
-```
-
-For an archive install, update your repository checkout, rebuild
-`pare-openai.zip` and upload the new archive. Open a new local project chat
-after either update so the new skills load. An existing chat may still be
-using the previous version.
-
-**What you will see:** Pare keeps the same card layout and recommendation
-badges across Claude and ChatGPT. Where the app provides inline HTML and a
-chat submission bridge, answer on the page; the host may ask you to confirm
-sending the answer. In a terminal, open the generated page in a browser and
-paste the answers back. With no browser, Pare uses a numbered list in chat.
-The full plugin includes the templates and scripts these pages need.
+Install the whole plugin, not single skills: the skills read shared rules,
+reviewers and page templates from the rest of it, and stop if those are
+missing.
 
 ### Claude Code
 
@@ -131,15 +64,46 @@ claude plugin marketplace add curtgadget/pare
 claude plugin install pare@pare
 ```
 
-Start a new session afterwards so the commands load.
+Start a new session afterwards so the commands load. To update later:
 
-### OpenCode and compatibility
+```sh
+claude plugin marketplace update pare
+claude plugin update pare@pare
+```
 
-See [the harness guide](docs/harnesses.md) for OpenCode installation,
-platform details and dated test evidence. ChatGPT/Codex has been used for
-planning, decision and preview submissions, and multiple build phases. A
-complete end-to-end run of the workflow added in 0.8.0 is still unproven; individual
-page and automated checks do not establish that on their own.
+### ChatGPT desktop and Codex
+
+Use a local project chat: Pare reads your project and runs its script, so a
+cloud-only chat cannot run it.
+
+```sh
+codex plugin marketplace add curtgadget/pare
+codex plugin add pare@pare
+```
+
+Open a new local project chat afterwards and pick `pare:start`, or ask for
+Pare by name. To update later:
+
+```sh
+codex plugin marketplace upgrade pare
+codex plugin add pare@pare
+```
+
+No `codex` command, or rather upload an archive in ChatGPT desktop? Both
+routes, and how to check the install, are in
+[the harness guide](docs/harnesses.md#chatgpt-desktop-and-codex).
+
+### OpenCode
+
+OpenCode has no plugin format, so an installer copies the pieces into place.
+From a clone of this repository:
+
+```sh
+python3 adapters/opencode/install.py
+```
+
+[The harness guide](docs/harnesses.md#opencode) has the options and what has
+been tested there.
 
 ## How it works
 
@@ -175,6 +139,10 @@ first question and every option is a picture. Pare then builds one real
 screen and stops a third time for your reaction, before it builds the rest.
 
 <img src="docs/images/look-decision.png" width="700" alt="A Pare decision about a look: three directions for a home screen, each shown as a wide picture of the real first screen, with the recommended one selected and a reason under it.">
+
+This is how the page looks in ChatGPT and in a browser. In Claude the
+pictures arrive in the chat just above the page, each marked with a letter,
+and the options name them.
 
 In a terminal the pages open in your web browser, and the button copies
 your answers for you to paste back. On a remote machine with no browser, Pare
@@ -255,9 +223,8 @@ While the build is going it holds the plan and the notes a fresh session
 needs. When the last phase is built, Pare closes the run: it adds the outcome
 to `brief.md`, the record of what was decided and what was turned down, and
 removes the temporary planning files, which are by then out of date. In
-ChatGPT/Codex, `run.json` is also kept so release holds and monitoring
-obligations survive closing the plan. Everything removed is still in version
-control history. To pick a run up again, run `/pare:start` on the
+ChatGPT and Codex the run's record, `run.json`, is kept as well. Everything
+removed is still in version control history. To pick a run up again, run `/pare:start` on the
 same work. To see where it stands, run `/pare:status`.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
@@ -300,28 +267,12 @@ planning was about a tenth of the tokens, and in the second about a sixth.
 | Check | The strongest you have, for the reviewers | They are the safety net |
 | Build | The plan suggests one for each phase | The strongest where a phase sets a look or carries the riskiest assumption, a cheaper one where the plan leaves little to judge |
 
-We tested this once. A mid-tier model built a phase from an existing plan as
-well as the strongest model did. Given the planning, it followed every step of
-the process, but its plan drew about three times as many reviewer findings.
-The reviewers caught them, which is why they stay on the strongest model
-whatever the session runs on. [`docs/harnesses.md`](docs/harnesses.md) has the
-detail.
-
-The second run did the same thing for real: 16 phases built on a mid-tier
-model from plans checked by reviewers. One catch: a session started by another
-session usually inherits its model, so a design started from inside a build
-runs on the builder's model unless you choose otherwise.
-
-Later runs showed the other side. Phases that set a look, built on the
-strongest model, cost between two and ten times what mechanical phases cost
-on a mid-tier one, and nobody had chosen that. So the plan now suggests a
-model for each phase, and the preview page shows them where you can change
-them. `Pare build model` still sets one model for everything.
-
 Every phase names a tier: strongest, middle or cheapest. Where the tool has
 one family of models, Pare adds the name. Where you have models from several
 providers, as in OpenCode, there is no order Pare can read off a list, so it
 asks once and you can save the answer as `Pare models`.
+The runs behind this table are in
+[`docs/runs.md`](docs/runs.md#which-model-to-use-where).
 
 ## When not to use it
 
@@ -335,6 +286,42 @@ asks once and you can save the answer as `Pare models`.
   and react to them.
 - **Harnesses without subagents.** The check needs a reviewer that has not
   seen the conversation. Without one, Pare skips the check and says so.
+
+## How Pare differs from similar tools
+
+Several tools now plan before building, and many of Pare's ideas are shared.
+[Spec Kit](https://github.com/github/spec-kit) recommends an answer to each
+question it asks. [Superpowers](https://github.com/obra/superpowers) makes
+small calls itself and has one fresh reader check a design.
+[gstack](https://github.com/garrytan/gstack) decides most questions by fixed
+principles and saves matters of taste for the end. Superpowers and gstack
+both show design options as pictures. Spec Kit marks work that can run in
+parallel.
+
+What Pare does that we have not found elsewhere, as of November 2026:
+
+| | Pare | Others |
+| --- | --- | --- |
+| Answering | Every decision on one page in the chat, recommended answers already selected, one button sends them all | One question at a time, or a list in text; pictures in a separate browser tab |
+| Before building | A picture of how things work today with the problems marked, then a page of today beside after, with the phases | Design options or a written plan; nothing shows today beside after |
+| Afterwards | Only the brief is kept; the plan is removed once built | [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) keep specs as the lasting record by design |
+| Size | About 12,600 words of instructions in total | Single planning skills of 5,000 to 8,000 words in some tools |
+
+Every rule in Pare also comes with the failure on a real run that caused it
+([`docs/runs.md`](docs/runs.md)).
+
+Choose something else if you want:
+
+- **A lasting spec** that records how the system works: Spec Kit or OpenSpec.
+- **Test-first building** and a mature way of running many tasks:
+  Superpowers.
+- **Separate reviews** from a product, design and engineering point of
+  view: gstack.
+- **A team process** with many roles: [BMAD](https://github.com/bmad-code-org/BMAD-METHOD).
+
+Pare is for one or two people who want to decide quickly, looking at
+pictures, in the chat, and keep little paperwork afterwards. It has been
+proven by one person on three projects; the tools above have many users.
 
 ## Settings
 
@@ -420,6 +407,14 @@ commands. An installed copy of Pare is a snapshot: after
 changing files here, raise the version in the three manifests and run
 `claude plugin update pare@pare`.
 
+## Contributing
+
+Pare changes after each real run. If something goes wrong on yours,
+[open an issue](https://github.com/curtgadget/pare/issues) saying what you
+asked for and what Pare did. To change Pare itself, see
+[Working on Pare](#working-on-pare), run the tests, and keep it generic: no
+names from your own projects.
+
 ## Where it comes from
 
 Pare grew out of using Google's
@@ -450,27 +445,32 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.6.
+Version 0.9.7.
 
-- **Proven in Claude Code:** twenty runs on real work, more than 90 phases,
-  on three models. Medium jobs with two reviewers and large ones with three.
-  A trial phase before the build. The wording section, the shipping line
-  and the release route as a decision. The look as the first decision, in
-  pictures, and the stop after the first real screen. A model suggested per
+- **Proven in Claude Code:** twenty-three runs on real work, more than 100
+  phases, on three models. Medium jobs with two reviewers and large ones
+  with three. A trial phase before the build. The wording section, the
+  shipping line and the release route as a decision. The look as the first
+  decision, in pictures, and the stop after the first real screen. In
+  Claude, pictures sent into the chat with the page under them: eight pages
+  in three runs, every one answered from the page. A model suggested per
   phase. The tuning phase. Handing a phase on. Closing a run. A run started
   from inside another.
 - **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
   reviewers and both pages answered in the chat, before the saved record
   existed. See [validation details](docs/codex-validation.md).
 - **Loads and runs one stage:** OpenCode.
-- **Not yet proven on a real run:** in Claude, pictures sent into the chat
-  with the page under them, which replaced a rule that sent such pages to a
-  web browser.
+- **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
+  agent tools and passes each skill's security scan. One live trial was too
+  small to measure anything.
+- **Not yet proven on a real run:** phases marked to run side by side, and
+  a model stepped down when one has run out. A skill stopping when the
+  shared rules are missing. A dropped phase in the ChatGPT record.
   `/pare:status`, used once. The `Pare models` setting. Amending or
-  replacing a run. The saved record in ChatGPT. A whole run in a terminal.
+  replacing a run. A whole run in a terminal.
 
-What goes wrong on each real run is fed back in here. If something goes
-wrong on yours, [open an issue](https://github.com/curtgadget/pare/issues).
+What goes wrong on each real run is fed back in here; see
+[Contributing](#contributing) to report yours.
 
 ## Licence
 

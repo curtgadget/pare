@@ -53,6 +53,9 @@ knows.
 5. Under the table, three lines at most:
 
    - The next move, in one sentence.
+   - What can start now: phases whose dependencies have merged and that the
+     plan's "Alongside" column lets run beside the ones still open. Say
+     "nothing" if that is the answer.
    - If more than one pull request is open, the order to merge them in,
      taken from the plan's "Depends on" column, and which will need
      bringing up to date after the one before it merges.
