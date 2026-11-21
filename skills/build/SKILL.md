@@ -101,6 +101,31 @@ also proves the plan can stand on its own.
     harness can start fresh sessions, offer once to start them, and do it
     when the person says so, never before.
 
+    Merging from here. Most harnesses cannot tell a session when someone
+    merges a pull request elsewhere, so the person ends up coming back to
+    say "merged, start the next". Save them that. When this phase's pull
+    request is open, end your report with one offer, as a button where the
+    harness has one: "Merge it and start phases 3 and 4", naming the phases
+    that its merge lets start. Leave the offer out, and say why in a line,
+    when the project does not let a session merge, when the "Shipping" line
+    or the project says this phase merges alone or waits on something (a
+    database change, a deploy still running, a release, someone's yes), or
+    when it would merge into anything but the main branch the plan names.
+
+    When the person takes the offer:
+
+    - Look at the pull request first. If its checks have not all passed on
+      its latest commit, or it cannot merge cleanly, say so and stop.
+      Nothing is merged.
+    - Merge it the way the project merges, then start the named phases as
+      above, without asking again.
+    - Say in one line what was merged and what started. If the project
+      checks something after every merge, such as a deploy, do that too or
+      say who is doing it.
+
+    Taking the offer is leave for this one merge only, never for the next
+    phase's.
+
     Start each on the model that phase suggests in the plan, or on the
     `Pare build model` if the project sets one. If that model is not
     available, for example because a usage limit has been reached, start it

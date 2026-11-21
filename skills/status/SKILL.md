@@ -52,7 +52,9 @@ knows.
 
 5. Under the table, three lines at most:
 
-   - The next move, in one sentence.
+   - The next move, in one sentence. If it is merging an open pull request
+     and starting what follows, offer that as one action, as the Build
+     stage's "Merging from here" describes.
    - What can start now: phases whose dependencies have merged and that the
      plan's "Alongside" column lets run beside the ones still open. Say
      "nothing" if that is the answer.

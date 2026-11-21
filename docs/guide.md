@@ -243,29 +243,33 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.7.
+Version 0.9.9.
 
-- **Proven in Claude Code:** twenty-three runs on real work, more than 100
+- **Proven in Claude Code:** twenty-five runs on real work, more than 100
   phases, on three models. Medium jobs with two reviewers and large ones
   with three. A trial phase before the build. The wording section, the
   shipping line and the release route as a decision. The look as the first
   decision, in pictures, and the stop after the first real screen. In
-  Claude, pictures sent into the chat with the page under them: eight pages
-  in three runs, every one answered from the page. A model suggested per
-  phase. The tuning phase. Handing a phase on. Closing a run. A run started
-  from inside another.
+  Claude, pictures sent into the chat with the page under them: every page
+  in five runs answered from the page. A model suggested per phase, and
+  phases marked to run side by side. The tuning phase. Handing a phase on.
+  Closing a run. A run started from inside another.
 - **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
   reviewers and both pages answered in the chat, before the saved record
   existed. See [validation details](codex-validation.md).
+- **One whole run in Antigravity:** a two-phase feature, both phases
+  merged, on a Gemini model. Its first reviewers crashed and the page card
+  was easy to miss; both are addressed and not yet tried again.
 - **Loads and runs one stage:** OpenCode.
 - **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.
-- **Not yet proven on a real run:** phases marked to run side by side, and
-  a model stepped down when one has run out. A skill stopping when the
-  shared rules are missing. A dropped phase in the ChatGPT record.
-  `/pare:status`, used once. The `Pare models` setting. Amending or
-  replacing a run. A whole run in a terminal.
+- **Not yet proven on a real run:** merging a phase from its session with
+  one button and starting what follows. A model stepped down when one has
+  run out. A skill stopping when the shared rules are missing. A dropped
+  phase in the ChatGPT record. `/pare:status`, used twice. The
+  `Pare models` setting. Amending or replacing a run. A whole run in a
+  terminal.
 
 What goes wrong on each real run is fed back in here; see
 [Contributing](../README.md#contributing) to report yours.

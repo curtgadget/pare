@@ -6,14 +6,14 @@ are started, and where the decision page is shown.
 
 ## At a glance
 
-| | Claude Code | ChatGPT desktop and Codex | OpenCode |
-| --- | --- | --- | --- |
-| Install | plugin marketplace | plugin marketplace, or an uploaded archive | `adapters/opencode/install.py` |
-| Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` |
-| Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... |
-| Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... |
-| Decision page | in the desktop app, inside the chat, and Send returns the answers. A page there cannot carry embedded pictures, so they are sent into the chat first, lettered, and the page under them names each one. In a terminal, a file opened in the browser, answers pasted back. | inside the chat when the visualize skill and submission bridge are available; otherwise a browser page with answers pasted back. | a file opened in the browser, answers pasted back |
-| Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer |
+| | Claude Code | ChatGPT desktop and Codex | OpenCode | Antigravity |
+| --- | --- | --- | --- | --- |
+| Install | plugin marketplace | plugin marketplace, or an uploaded archive | `adapters/opencode/install.py` | a clone in its plugin folder |
+| Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` | `/start` |
+| Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... | `look`, `decide`, ... |
+| Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` |
+| Decision page | in the desktop app, inside the chat, and Send returns the answers. A page there cannot carry embedded pictures, so they are sent into the chat first, lettered, and the page under them names each one. In a terminal, a file opened in the browser, answers pasted back. | inside the chat when the visualize skill and submission bridge are available; otherwise a browser page with answers pasted back. | a file opened in the browser, answers pasted back | an artifact that opens in the built-in browser, answers pasted back |
+| Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer | Python 3 and Git |
 
 In any terminal harness, a session with no browser to open (over SSH, in a
 container) falls back to a numbered list in the chat. See
@@ -30,6 +30,7 @@ container) falls back to a numbered list in the chat. See
 | Codex CLI 0.166 (bundled with ChatGPT desktop) | yes, skills listed as `pare:<stage>` | a subagent tool with `fork_turns: "none"` is present; not yet run | the decide stage ran unattended up to the built page and chose the inside-the-chat surface; Send not yet pressed in the app | not yet |
 | ChatGPT/Codex, a four-phase feature in a phone app, Nov 17 | yes | three fresh gpt-6.2-astra reviewers; four consolidated findings addressed | decisions and preview answered through run-specific widgets | planning and phases 1–3 observed; phase 4 still in progress at observation |
 | OpenCode 1.19 (loading also checked on 1.2) | yes, six skills listed as `pare-<stage>` | three read-only subagents listed; the `task` tool starts them with no conversation; not yet run | the decide stage ran unattended up to the built page, chose the file surface and opened it with `open`; answers not yet pasted back | not yet |
+| Antigravity, a two-phase feature in a phone app, Nov 21 | yes, all eight skills | two fresh reviewers on the session's Gemini model; the first two attempts crashed because they were built from the reviewer files' Claude tool names, then ran as general helpers | both pages as artifacts in the built-in browser, answered by pasting; the person found the card easy to miss | yes: both phases merged and the run closed |
 
 Last checked 2026-11-14. The Claude Code row is a whole run with a person, on
 real work. The Codex and OpenCode tests were one unattended run of the decide
@@ -158,6 +159,29 @@ this once in `.pare/config.md` or `AGENTS.md`, with the names as
 ```text
 Pare models: strongest <provider/model>; middle <provider/model>; cheapest <provider/model>
 ```
+
+## Antigravity
+
+Clone the whole repository into Antigravity's plugin folder and start a new
+conversation:
+
+```sh
+git clone https://github.com/curtgadget/pare.git ~/.gemini/config/plugins/pare
+```
+
+To update, run `git -C ~/.gemini/config/plugins/pare pull` and start a new
+conversation. Asking Antigravity to install the skill from the repository
+link also works; it does the same thing.
+
+Notes for the agent running Pare here:
+
+- Start a run with `/start`. The stages are `look`, `decide` and so on.
+- The reviewer files' headers name Claude Code's tools. Do not build helpers
+  from them; start a general-purpose helper told to read `agents/<name>.md`.
+- Pages are artifacts. Open each in the built-in browser as well, so the
+  person does not have to find the card; see `shared/surfaces.md`.
+- A fresh session for a phase can be a helper, which is how phase 1 ran on
+  the first real run.
 
 ## Cheaper models
 

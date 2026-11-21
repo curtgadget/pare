@@ -14,6 +14,7 @@ shows you what will change before any code is written.
   - [Claude Code](#claude-code)
   - [ChatGPT and Codex](#chatgpt-and-codex)
   - [OpenCode](#opencode)
+  - [Antigravity](#antigravity)
 - [The basic workflow](#the-basic-workflow)
 - [When not to use it](#when-not-to-use-it)
 - [How Pare differs](#how-pare-differs)
@@ -44,7 +45,8 @@ page: today beside after, the phases, and anything still yours to decide.
 Nothing is built until you say go.
 
 Each phase is built in a fresh session, and Pare tells you which phases can be
-built at the same time. When the last one is done, it keeps a short record of
+built at the same time. When a phase is ready, one button merges it and
+starts the phases that follow. When the last one is done, it keeps a short record of
 what was decided and removes the rest.
 
 On its first real job, the design took 46 minutes, against 7.3 hours for a
@@ -93,6 +95,16 @@ python3 adapters/opencode/install.py
 ```
 
 See [the harness guide](docs/harnesses.md#opencode) for the options.
+
+### Antigravity
+
+```sh
+git clone https://github.com/curtgadget/pare.git ~/.gemini/config/plugins/pare
+```
+
+Start a new conversation, then use `/start`. To update, run
+`git -C ~/.gemini/config/plugins/pare pull`. More in
+[the harness guide](docs/harnesses.md#antigravity).
 
 ## The basic workflow
 

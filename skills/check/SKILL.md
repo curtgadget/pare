@@ -25,7 +25,9 @@ That is worth paying for once.
    The built-in ones are subagents named `pare:<name>`, or `pare-<name>` where
    agents carry no plugin prefix. If your harness has no named Pare reviewers,
    start a general-purpose subagent instead and tell it to read
-   `<Pare root>/agents/<name>.md` before anything else. A project's own
+   `<Pare root>/agents/<name>.md` before anything else. Do not build a new
+   helper from that file's header: the tools it lists are Claude Code's
+   names, and a harness without them refuses to start the helper. A project's own
    reviewers only need to follow `<Pare root>/shared/reviewer-contract.md`.
 
 3. Start them all at once, in parallel. Give each only:

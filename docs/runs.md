@@ -142,5 +142,8 @@ something we measured or something that went wrong.
 | A dropped phase stays in the record, with its reason | When that phase was dropped in review, the ledger had no state for it. The phase was deleted and the rest renumbered, and its history went with it. |
 | The plan marks phases that can run side by side, and sessions offer them | In three runs the person asked five times what else could start while a phase waited on a merge or a deploy, and was running phases in parallel by hand |
 | A model that has run out is stepped down, not asked about | Twice the preview's "Change this first" was used only to say the strongest model had hit its usage limit, which cost a second round of the page each time |
+| A finished phase offers one button that merges it and starts what follows | In two runs, ten of the person's sixteen messages were "merged, start the next". Sessions cannot see a merge done elsewhere, so the merge moved into the session. |
+| Outside Claude Code, reviewers are general helpers told to read the reviewer file | In Antigravity, helpers built from the reviewer files' headers crashed, because those headers name Claude Code's tools |
+| In Antigravity, Pare opens the page in the built-in browser itself | The page arrived as a card; the person found it easy to miss and had to click it to see anything |
 | A skill stops if Pare's shared rules are missing | In a test sandbox that held only the skill's own folder, the agent looked for the rules, hid the error, and wrote the plan without them, never saying so |
 | Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |

@@ -40,6 +40,12 @@ it is clicked, so name the card and tell the person to click it. Do not use
 the system's open command, a browser pane or a local server here. Each has
 failed to show the page.
 
+**In Antigravity,** save the page as an artifact: it appears as a card in
+the chat and under Artifacts in the side panel, and opens in the built-in
+browser when clicked. Then open it in that browser yourself, so it is
+already beside the chat. Say so in one line, and also how to reopen it: the
+card, or Artifacts in the side panel.
+
 **In a terminal:** open it with the system's command.
 
 | System | Command |
