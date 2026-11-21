@@ -6,7 +6,9 @@ description: Start a Pare run, a short design-before-build process. See the thin
 # Pare: start a run
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder. In ChatGPT or
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it. In ChatGPT or
 Codex, read `<Pare root>/shared/codex.md` first.
 
 Pare takes a piece of work from idea to a build plan while spending as little

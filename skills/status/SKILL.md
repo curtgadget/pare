@@ -6,7 +6,9 @@ description: Shows where a Pare run stands, looked up live. Which phases are not
 # Status: where the run stands
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder.
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it.
 
 Status is never remembered and never saved, because a copy goes stale when
 something merges elsewhere. It is looked up, every time, from the place that

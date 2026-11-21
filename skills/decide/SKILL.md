@@ -6,7 +6,9 @@ description: Pare stage 2 of 6. Turns the open questions into one interactive de
 # Decide: one page, your picks marked
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder.
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it.
 
 Asked on one page, with your pick selected and a reason beside it, people
 read the reasons and change only the answers they disagree with.

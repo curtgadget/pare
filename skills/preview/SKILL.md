@@ -6,7 +6,9 @@ description: Pare stage 5 of 6. Shows the finished plan as one visual page befor
 # Preview: see the build before agreeing to it
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder. In ChatGPT or
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it. In ChatGPT or
 Codex, read `<Pare root>/shared/codex.md` first.
 
 The plan file is for the builder. The person deciding needs to see what will

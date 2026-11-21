@@ -6,7 +6,9 @@ description: Pare stage 1 of 6. Looks at how the thing works today (screens, flo
 # Look: see it before discussing it
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder.
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it.
 
 Before any proposal, show the thing as it is today, so the conversation
 starts from something both of you can point at.

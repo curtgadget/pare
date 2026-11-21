@@ -6,7 +6,9 @@ description: Pare stage 4 of 6. Has a few fresh reviewers, who have not seen the
 # Check: fresh eyes, once
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a placeholder and not a real
-folder, it is the folder two levels above this skill's folder.
+folder, it is the folder two levels above this skill's folder. If
+`<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
+stop and tell the person so, and do not carry on without it.
 
 The author of a plan cannot see its gaps, because memory fills them in. A
 reviewer with no memory of the conversation reads what the builder will read.
