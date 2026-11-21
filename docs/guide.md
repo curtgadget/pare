@@ -1,0 +1,271 @@
+# Pare in depth
+
+The [README](../README.md) covers what Pare is, how to install it and the
+basic workflow. This page has the rest: what the pages look like, how a run
+goes after it starts, models, settings, changing Pare, and where it stands.
+
+## The pages
+
+It stops for you twice: at the decision page, and at the preview page. The
+preview shows today and after side by side, then the phases:
+
+<img src="images/preview-what-changes.png" width="700" alt="A Pare preview page: a summary, a button saying one question needs your answer, today and after paired row by row with problems marked and each step tagged changed, moved or removed, and the build listed as three phases.">
+
+It ends with the one part of the page drawn to stand out: anything still yours
+to decide, and the go-ahead.
+
+<img src="images/preview-go-ahead.png" width="700" alt="The end of a Pare preview page: one question left by the reviewers with a recommended answer selected, a one-line recap, a ticked box to save the plan files, and two buttons, Go ahead and build, and Change this first.">
+
+When the work is judged by how it looks, such as a redesign, the look is the
+first question and every option is a picture. Pare then builds one real
+screen and stops a third time for your reaction, before it builds the rest.
+
+<img src="images/look-decision.png" width="700" alt="A Pare decision about a look: three directions for a home screen, each shown as a wide picture of the real first screen, with the recommended one selected and a reason under it.">
+
+This is how the page looks in ChatGPT and in a browser. In Claude the
+pictures arrive in the chat just above the page, each marked with a letter,
+and the options name them.
+
+In a terminal the pages open in your web browser, and the button copies
+your answers for you to paste back. On a remote machine with no browser, Pare
+asks the same questions as a short numbered list.
+
+To try the pages without installing anything, open
+[`examples/decisions.html`](../examples/decisions.html),
+[`examples/look.html`](../examples/look.html) and
+[`examples/preview.html`](../examples/preview.html) in a browser.
+
+## While a run is going
+
+Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
+While the build is going it holds the plan and the notes a fresh session
+needs. When the last phase is built, Pare closes the run: it adds the outcome
+to `brief.md`, the record of what was decided and what was turned down, and
+removes the temporary planning files, which are by then out of date. In
+ChatGPT and Codex the run's record, `run.json`, is kept as well. Everything
+removed is still in version control history. To pick a run up again, run `/pare:start` on the
+same work. To see where it stands, run `/pare:status`.
+
+Any stage also works alone. `/pare:decide` is useful whenever several
+decisions need your answer at once, and `/pare:check` will read any plan.
+
+If you change your mind once the build has started, say so. Pare either
+amends the run in place, when what is built still stands, or closes it as
+"replaced by" and starts a new one that keeps your earlier answers.
+
+## Which model to use where
+
+Planning is a small part of a run's cost and most of its judgment. Building is
+most of the cost and, with a clear plan, the least judgment. In the first run
+planning was about a tenth of the tokens, and in the second about a sixth.
+
+| Stage | Model | Why |
+| --- | --- | --- |
+| Look | Any capable model | It gathers and draws |
+| Decide, Plan | The strongest you have | What to recommend, and being right about the existing code |
+| Check | The strongest you have, for the reviewers | They are the safety net |
+| Build | The plan suggests one for each phase | The strongest where a phase sets a look or carries the riskiest assumption, a cheaper one where the plan leaves little to judge |
+
+Every phase names a tier: strongest, middle or cheapest. Where the tool has
+one family of models, Pare adds the name. Where you have models from several
+providers, as in OpenCode, there is no order Pare can read off a list, so it
+asks once and you can save the answer as `Pare models`.
+The runs behind this table are in
+[`docs/runs.md`](runs.md#which-model-to-use-where).
+
+## ChatGPT and Codex runs
+
+Here Pare also keeps a small `run.json` beside the plan, so a fresh chat can
+check phase pull requests, branches, tested commits and release holds
+against current facts. Ready for review, allowed to merge and ready to
+release are kept apart: a finished pull request can be ready for review
+while its release is held. This record has not yet been through a whole run.
+`/pare:status` works here as everywhere, and where the record and the code
+host disagree, the code host is right.
+
+Decision and preview pages share the original Pare design with Claude.
+ChatGPT adds saved-choice restoration and submission through its chat bridge,
+with a copy fallback if submission is unavailable. A **Start phase N in a fresh chat** action sends
+a request back to the current chat. The agent creates the new chat only after
+your explicit request, carrying the plan location and chosen build model.
+The originating chat can continue monitoring an authorized deployment.
+
+See [the Codex workflow](../shared/codex.md) for ledger commands and recovery,
+and [compatibility checks](codex-validation.md) for what is tested.
+
+## How Pare differs from similar tools
+
+Several tools now plan before building, and many of Pare's ideas are shared.
+[Spec Kit](https://github.com/github/spec-kit) recommends an answer to each
+question it asks. [Superpowers](https://github.com/obra/superpowers) makes
+small calls itself and has one fresh reader check a design.
+[gstack](https://github.com/garrytan/gstack) decides most questions by fixed
+principles and saves matters of taste for the end. Superpowers and gstack
+both show design options as pictures. Spec Kit marks work that can run in
+parallel.
+
+What Pare does that we have not found elsewhere, as of November 2026:
+
+| | Pare | Others |
+| --- | --- | --- |
+| Answering | Every decision on one page in the chat, recommended answers already selected, one button sends them all | One question at a time, or a list in text; pictures in a separate browser tab |
+| Before building | A picture of how things work today with the problems marked, then a page of today beside after, with the phases | Design options or a written plan; nothing shows today beside after |
+| Afterwards | Only the brief is kept; the plan is removed once built | [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) keep specs as the lasting record by design |
+| Size | About 12,600 words of instructions in total | Single planning skills of 5,000 to 8,000 words in some tools |
+
+Every rule in Pare also comes with the failure on a real run that caused it
+([`docs/runs.md`](runs.md)).
+
+Choose something else if you want:
+
+- **A lasting spec** that records how the system works: Spec Kit or OpenSpec.
+- **Test-first building** and a mature way of running many tasks:
+  Superpowers.
+- **Separate reviews** from a product, design and engineering point of
+  view: gstack.
+- **A team process** with many roles: [BMAD](https://github.com/bmad-code-org/BMAD-METHOD).
+
+Pare is for one or two people who want to decide quickly, looking at
+pictures, in the chat, and keep little paperwork afterwards. It has been
+proven by one person on three projects; the tools above have many users.
+
+## Settings
+
+Optional. Put one line per setting in `.pare/config.md` at the project root,
+or in the project's `CLAUDE.md` or `AGENTS.md`, or in the message that starts
+the run.
+
+```text
+Pare folder: docs/design
+Pare reviewers: code-truth, build-ready, smaller, release-safety
+Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
+Pare reviewer model: opus
+Pare build model: sonnet
+Pare models: strongest <provider/model>; middle <provider/model>; cheapest <provider/model>
+Pare surface: file
+Pare plan view: text
+Pare keep: all
+Pare budgets: reviewers 2; plan words per phase 400
+```
+
+`release-safety` stands for a reviewer of your own (see
+[Making it yours](#making-it-yours)). The three built in are `code-truth`,
+`build-ready` and `smaller`.
+
+The full list and the defaults are in [`shared/rules.md`](../shared/rules.md).
+Prefer text to pages? `Pare plan view: text` summarises the plan in the chat
+with the same go-ahead question.
+
+## Making it yours
+
+Pare is meant to be taken apart.
+
+- **Add a reviewer.** Write a subagent that follows
+  [`shared/reviewer-contract.md`](../shared/reviewer-contract.md) and add its
+  name to `Pare reviewers`. A project-level agent works; it does not have to
+  live in this plugin.
+- **Replace a stage.** Each stage reads and writes plain files in the run
+  folder (listed in `shared/rules.md`). Any skill that leaves the same files
+  behind can stand in for it.
+- **Change the pages.** The decision page and the preview page share one
+  template, [`templates/page.html`](../templates/page.html), and one script,
+  [`templates/page.js`](../templates/page.js).
+  [`scripts/build_page.py`](../scripts/build_page.py) fills them from a small
+  JSON file into a single self-contained page. Pass `--template` to use your
+  own; it must contain the `/*PARE_DATA*/` marker.
+- **Run somewhere else.** What differs between harnesses (how a page is shown,
+  how answers come back) is kept in
+  [`shared/surfaces.md`](../shared/surfaces.md).
+
+## Layout
+
+```text
+.claude-plugin/   Claude Code plugin and marketplace manifests
+.codex-plugin/    ChatGPT and Codex manifest (.agents/plugins/ is its catalog)
+plugin.json       the portable manifest
+adapters/         installers for harnesses with no plugin format (OpenCode)
+docs/             this guide, the run history, each harness, and the README's images
+skills/           start, look, decide, plan, check, preview, build, status
+agents/           the three built-in reviewers
+shared/           house rules, reviewer contract, surfaces, the ChatGPT guide
+templates/        the page behind the decision page and the preview page
+scripts/          build_page.py, pack.py, run_state.py, screenshots.py (Python standard library only)
+examples/         sample data for the pages, and the pages built from it
+tests/            checks for the pages, the saved record and the browser behaviour
+```
+
+## Working on Pare
+
+```sh
+python3 scripts/build_page.py examples/decisions.json examples/decisions.html
+python3 scripts/build_page.py examples/preview.json examples/preview.html
+python3 scripts/build_page.py examples/look.json examples/look.html
+python3 scripts/screenshots.py
+python3 -m unittest discover -s tests
+node --check templates/page.js
+claude plugin validate .
+```
+
+`screenshots.py` remakes the README's images from the example data, and
+needs Chrome or Chromium. The browser checks in `tests/browser.cjs` need
+Playwright; [`docs/codex-validation.md`](codex-validation.md) has the
+commands. An installed copy of Pare is a snapshot: after
+changing files here, raise the version in the three manifests and run
+`claude plugin update pare@pare`.
+
+## Where it comes from
+
+Pare grew out of using Google's
+[Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)
+(EGM), which builds on Dave Rensin's article "Elephants, Goldfish, and the New
+Golden Age of Software Engineering". It is the "heavier process" in the
+comparison in [the run history](runs.md#the-first-run). Pare contains no text from EGM. It keeps these ideas from
+it:
+
+- reviewers that start with no memory of the conversation
+- a design settled before code is written
+- plain language, and critique before praise
+- a written record of what was turned down and why
+- a cap on how often anything is re-reviewed
+
+And it changes these:
+
+- it recommends an answer every time, where EGM forbids ranking options
+- it batches decisions on one visual page, where EGM asks one per turn
+- it runs two or three reviewers once, where a full EGM review runs about ten
+  across five stages
+- it writes a short brief and a short plan, with word budgets
+- it shows the finished plan as a picture before anything is built
+- it stops for the person twice, not after every stage
+
+EGM is the better fit for a team that reviews design documents together. Pare
+is for one or two people who need to get to a good plan quickly.
+
+## Status
+
+Version 0.9.7.
+
+- **Proven in Claude Code:** twenty-three runs on real work, more than 100
+  phases, on three models. Medium jobs with two reviewers and large ones
+  with three. A trial phase before the build. The wording section, the
+  shipping line and the release route as a decision. The look as the first
+  decision, in pictures, and the stop after the first real screen. In
+  Claude, pictures sent into the chat with the page under them: eight pages
+  in three runs, every one answered from the page. A model suggested per
+  phase. The tuning phase. Handing a phase on. Closing a run. A run started
+  from inside another.
+- **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
+  reviewers and both pages answered in the chat, before the saved record
+  existed. See [validation details](codex-validation.md).
+- **Loads and runs one stage:** OpenCode.
+- **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
+  agent tools and passes each skill's security scan. One live trial was too
+  small to measure anything.
+- **Not yet proven on a real run:** phases marked to run side by side, and
+  a model stepped down when one has run out. A skill stopping when the
+  shared rules are missing. A dropped phase in the ChatGPT record.
+  `/pare:status`, used once. The `Pare models` setting. Amending or
+  replacing a run. A whole run in a terminal.
+
+What goes wrong on each real run is fed back in here; see
+[Contributing](../README.md#contributing) to report yours.

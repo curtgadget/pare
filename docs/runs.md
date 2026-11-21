@@ -1,8 +1,46 @@
 # What happened when we used Pare
 
-The [README](../README.md#what-happened-when-we-used-it) describes the first
-run, with its comparison, and the fourth, which failed. This page has the
-other runs, and every rule that came out of them.
+Every real run of Pare, what went wrong, and the rule each failure produced.
+
+## The first run
+
+Pare's first real run was a four-phase feature in a web and phone app: an
+interactive walkthrough for a complex editor.
+
+- **46 minutes** from `/pare:start` to the go-ahead. About half of that was
+  the person reading the two pages.
+- **Three messages typed.** One was the decision page's answers and one was
+  "go ahead".
+- **One reviewer, four real faults**, one of which would have wiped a user's
+  work. Three more things it could not confirm also turned out to be real.
+- **The plan survived the build.** The builders hit 12 places where it was
+  wrong or incomplete, fixed and recorded each one, and needed the person
+  once.
+
+For scale, here is the design stage of that first run beside the design stage of a
+similar feature in the same codebase, done earlier with the heavier process
+Pare grew out of (see [Where it comes from](guide.md#where-it-comes-from)).
+
+| Design stage | Heavier process | Pare |
+| --- | --- | --- |
+| Working time | 7.3 hours | 0.5 hours |
+| Times stopped to decide | 45 prompts | 2 pages |
+| Reviewer runs | 28 | 1 |
+| Words written to files | 39,000 | 5,900 |
+| Tokens | 16 times as many | 1 |
+
+This is one run of each, on different features, so read it as a direction and
+not a benchmark. The build stages are not compared.
+
+## The fourth run
+
+The fourth run failed, and it is the most useful one here. It was a
+redesign of a personal site. Pare asked eleven questions. The only one about
+the look came last, in words, and the answer Pare had pre-selected was to
+let a design tool choose at random. Five phases were built before the person
+saw a single screen, and they hated it. The reviewers had passed the plan,
+correctly: it could be built. Nobody had asked the only question that
+mattered in a way that could be answered.
 
 ## The other runs
 
@@ -40,7 +78,7 @@ now a rule below.
 
 ## Which model to use where
 
-The table in the README comes from these runs.
+The table in [the guide](guide.md#which-model-to-use-where) comes from these runs.
 
 We tested this once. A mid-tier model built a phase from an existing plan as
 well as the strongest model did. Given the planning, it followed every step of
