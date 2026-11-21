@@ -474,4 +474,4 @@ What goes wrong on each real run is fed back in here; see
 
 ## Licence
 
-Apache 2.0. See [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).

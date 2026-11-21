@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
 TARGETS = {
     "openai": {
-        "files": ("plugin.json", ".codex-plugin/plugin.json", "LICENSE", "NOTICE", "README.md"),
+        "files": ("plugin.json", ".codex-plugin/plugin.json", "LICENSE", "README.md"),
         "folders": ("skills", "agents", "shared", "templates", "scripts", "examples", "docs"),
     },
 }

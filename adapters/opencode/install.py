@@ -90,7 +90,7 @@ def main(argv):
 
     for folder in BUNDLE:
         shutil.copytree(ROOT / folder, bundle / folder, ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("LICENSE", "NOTICE", "README.md"):
+    for name in ("LICENSE", "README.md"):
         shutil.copy2(ROOT / name, bundle / name)
 
     (config / "agents").mkdir(exist_ok=True)
