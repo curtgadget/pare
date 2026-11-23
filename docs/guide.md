@@ -243,7 +243,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.9.
+Version 0.9.10.
 
 - **Proven in Claude Code:** twenty-five runs on real work, more than 100
   phases, on three models. Medium jobs with two reviewers and large ones
@@ -264,8 +264,9 @@ Version 0.9.9.
 - **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.
-- **Not yet proven on a real run:** merging a phase from its session with
-  one button and starting what follows. A model stepped down when one has
+- **Not yet proven on a real run:** the session where the plan was agreed
+  handing phases on when each one reports back, and merging from there
+  with one button. A model stepped down when one has
   run out. A skill stopping when the shared rules are missing. A dropped
   phase in the ChatGPT record. `/pare:status`, used twice. The
   `Pare models` setting. Amending or replacing a run. A whole run in a

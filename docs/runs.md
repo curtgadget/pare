@@ -76,6 +76,17 @@ small detail, and the person reversed it six phases later. The second design
 ran its reviewers on the cheaper model without saying so. Each of those is
 now a rule below.
 
+Ten runs between 21 and 23 November, 38 phases in Claude, were read back
+for how one phase led to the next. The person still typed "merged, start
+the next" twenty times, and each new phase started under whichever session
+they typed it into: eleven times the one where the plan was agreed, nine
+times a phase. Sessions ended up nested five deep. The button that merges a
+phase and starts what follows was offered in two phases. In most of the
+others someone else had to approve the work first, so the offer was left
+out and nothing was left to press. All the while, the session where the
+plan was agreed was being told each time a phase reported. It answered with
+a status paragraph, forty times, and offered nothing.
+
 ## Which model to use where
 
 The table in [the guide](guide.md#which-model-to-use-where) comes from these runs.
@@ -142,7 +153,13 @@ something we measured or something that went wrong.
 | A dropped phase stays in the record, with its reason | When that phase was dropped in review, the ledger had no state for it. The phase was deleted and the rest renumbered, and its history went with it. |
 | The plan marks phases that can run side by side, and sessions offer them | In three runs the person asked five times what else could start while a phase waited on a merge or a deploy, and was running phases in parallel by hand |
 | A model that has run out is stepped down, not asked about | Twice the preview's "Change this first" was used only to say the strongest model had hit its usage limit, which cost a second round of the page each time |
-| A finished phase offers one button that merges it and starts what follows | In two runs, ten of the person's sixteen messages were "merged, start the next". Sessions cannot see a merge done elsewhere, so the merge moved into the session. |
+| A finished phase gets one button that merges it and starts what follows | In two runs, ten of the person's sixteen messages were "merged, start the next". Sessions cannot see a merge done elsewhere, so the merge moved into the session. |
+| One session hands a run's phases on, and a phase never starts the next | In ten runs each next phase started under whichever session the person typed "merged, start the next" into, eleven times the one where the plan was agreed and nine times a phase. Sessions ended up nested five deep. |
+| The session that hands on acts on every phase's report | It was told forty times that a phase had reported, and offered nothing. The person came back and typed. |
+| Where the merge cannot be offered, the phases it would start are offered anyway | The merge button was offered in 2 of 38 phases. Most of the rest waited on someone else's yes, so the offer was left out and nothing was left to press. |
+| With nothing to offer, a report gets one line | Those forty reports drew about 4,800 words of status, retelling what the phase had just said |
+| The first phase is offered once, with a brief that says where the plan is | In six of ten runs the offer was made twice within seconds. The first relied on the new session being cut from the plan's branch, and the app cuts it from the main branch. Once the person had already taken the first. |
+| A phase commits, pushes and opens its pull request without asking | Four phases stopped to ask, and the person asked back why |
 | Outside Claude Code, reviewers are general helpers told to read the reviewer file | In Antigravity, helpers built from the reviewer files' headers crashed, because those headers name Claude Code's tools |
 | In Antigravity, Pare opens the page in the built-in browser itself | The page arrived as a card; the person found it easy to miss and had to click it to see anything |
 | A skill stops if Pare's shared rules are missing | In a test sandbox that held only the skill's own folder, the agent looked for the rules, hid the error, and wrote the plan without them, never saying so |

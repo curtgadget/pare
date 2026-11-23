@@ -37,8 +37,13 @@ also proves the plan can stand on its own.
 
 4. Build the phase and write the tests it names. Use the plan's "Wording"
    for any text people will see, and build to the picture the phase names,
-   if it names one. Put this line in the pull request's description, so the
-   run can be found later: `Pare: <run name>, phase N`.
+   if it names one.
+
+   Commit on the phase's own branch, push it and open the pull request
+   without asking. The go-ahead on the plan was the yes for all three, and
+   the project's own rules for them still apply. Only the merge waits for
+   the person. Put this line in the pull request's description, so the run
+   can be found later: `Pare: <run name>, phase N`.
 
 5. When the plan turns out to be wrong, for example a "Relies on" fact is
    false:
@@ -90,49 +95,26 @@ also proves the plan can stand on its own.
 8. If this was the last phase, close the run as "Closing a run" in
    `<Pare root>/shared/rules.md` describes.
 
-9. Report in under 100 words: what works now, the "done when" results,
-   anything you changed in the plan, and the next phase's start prompt, or
-   that the run is closed. Then stop. The next phase starts fresh.
+9. Report in under 100 words. Open with one line that the session handing
+   the run on can act on without reading further: where this phase stands
+   (its pull request, and open, merged or held, and on what) and which
+   phases its merge lets start. Then what works now, the "done when"
+   results, anything you changed in the plan, and the next phase's start
+   prompt, or that the run is closed. Then stop. The next phase starts
+   fresh.
 
-10. Handing on. When this phase is merged, or is waiting on something
-    slow such as a deploy or a review, work out what can start now: every
-    phase whose dependencies have merged and that the "Alongside" column
-    lets run beside the ones still open. Name them all in one line. If your
-    harness can start fresh sessions, offer once to start them, and do it
-    when the person says so, never before.
+10. Handing on. One session hands a run's phases on: its home, usually
+    the session where the plan was agreed. A phase started from another
+    phase nests inside it, and the run turns into a chain the person
+    cannot read.
 
-    Merging from here. Most harnesses cannot tell a session when someone
-    merges a pull request elsewhere, so the person ends up coming back to
-    say "merged, start the next". Save them that. When this phase's pull
-    request is open, end your report with one offer, as a button where the
-    harness has one: "Merge it and start phases 3 and 4", naming the phases
-    that its merge lets start. Leave the offer out, and say why in a line,
-    when the project does not let a session merge, when the "Shipping" line
-    or the project says this phase merges alone or waits on something (a
-    database change, a deploy still running, a release, someone's yes), or
-    when it would merge into anything but the main branch the plan names.
+    If another session started this one and is told when your turn ends,
+    that session is the home and your report is the hand-over. Offer no
+    merge and start no phase here. If the person asks you for the next
+    phase, say in one line that it starts from the home session, name that
+    session, and pass their words to it. Hand on yourself only when there
+    is no home to report to.
 
-    When the person takes the offer:
-
-    - Look at the pull request first. If its checks have not all passed on
-      its latest commit, or it cannot merge cleanly, say so and stop.
-      Nothing is merged.
-    - Merge it the way the project merges, then start the named phases as
-      above, without asking again.
-    - Say in one line what was merged and what started. If the project
-      checks something after every merge, such as a deploy, do that too or
-      say who is doing it.
-
-    Taking the offer is leave for this one merge only, never for the next
-    phase's.
-
-    Start each on the model that phase suggests in the plan, or on the
-    `Pare build model` if the project sets one. If that model is not
-    available, for example because a usage limit has been reached, start it
-    on the next one down and say which in the same line. Do not ask first.
-    If the plan gives only a tier and you cannot tell which model that is,
-    start it on this session's model and say so. Give the new session the
-    plan's start prompt and at most three lines the plan does not hold:
-    where this phase stands (merged, open, held) and anything the person
-    has just decided. Better still, write that into `plan.md` first. Do
-    not retell the plan: a retelling from memory is where a plan drifts.
+    If the person started this session themselves, it is the home for the
+    phases that follow. Read `<Pare root>/shared/handing-on.md` and hand on
+    as it describes.

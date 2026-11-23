@@ -55,6 +55,14 @@ claude plugin install pare@pare
 
 Start a new session. Commands are `/pare:start`, `/pare:look` and so on.
 
+Notes for the agent running Pare in the Claude desktop app:
+
+- A session you start sits under yours in the sidebar, and you are told
+  each time its turn ends. That is what makes the session where the plan
+  was agreed the run's home; see `shared/handing-on.md`.
+- A session started from a card is cut from the main branch. The card drops
+  any branch you name, so the brief has to say where the plan files are.
+
 ## ChatGPT desktop and Codex
 
 Use a local project chat. Pare reads project files and runs a small Python

@@ -45,9 +45,10 @@ page: today beside after, the phases, and anything still yours to decide.
 Nothing is built until you say go.
 
 Each phase is built in a fresh session, and Pare tells you which phases can be
-built at the same time. When a phase is ready, one button merges it and
-starts the phases that follow. When the last one is done, it keeps a short record of
-what was decided and removes the rest.
+built at the same time. When a phase is ready, the session where you agreed
+the plan offers one button that merges it and starts the phases that follow.
+When the last one is done, it keeps a short record of what was decided and
+removes the rest.
 
 On its first real job, the design took 46 minutes, against 7.3 hours for a
 similar feature with the heavier process Pare grew out of. What happened on

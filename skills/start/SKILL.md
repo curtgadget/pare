@@ -68,8 +68,9 @@ whenever the person asks what is built, what is left or what to merge next.
 6. Between stages, say in a sentence or two what was produced and what comes
    next, then carry on. The run stops for the person only where the house
    rules say. After the go-ahead on the preview page, hand over the phase 1
-   start prompt from `plan.md` and end the run. Building starts in a fresh
-   session.
+   start prompt from `plan.md` and stop designing. Building starts in a
+   fresh session, and this one stays the run's home: the preview stage
+   says how.
 
 ## Changing direction
 

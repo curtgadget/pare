@@ -78,9 +78,19 @@ them that as a picture, and asks once.
      one of their own. On "no", or with no box, say in one line that a
      fresh session started somewhere else may not see the plan.
 
-     Give the phase 1 start prompt and end the run. Building starts in a
-     fresh session, on the model the plan suggests for phase 1, or on the
-     `Pare build model` if the project sets one.
+     Give the phase 1 start prompt. The design ends here: building starts
+     in a fresh session, on the model the plan suggests for phase 1, or on
+     the `Pare build model` if the project sets one.
+
+     If your harness can start that session, offer it once. A session
+     started from an offer may be cut from the main branch whatever branch
+     you name, so its brief names the branch that holds the plan files and
+     says to bring it in if `plan.md` is not there. Get the brief right
+     before you offer, and never replace an offer: the person may already
+     have taken the first one.
+
+     This session is now the run's home. When a phase reports back, hand
+     on as `<Pare root>/shared/handing-on.md` describes. Read it now.
 
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check
