@@ -138,6 +138,8 @@ its merge, since the history is published whole.
   - `docs/runs.md` changed.
   - `skills/status/SKILL.md` not changed: a closed run still reads as
     closed. Batches are the recipe's business.
+  - `skills/preview/SKILL.md` changed: step 7's offer to start phase 1 and
+    its "run's home" lines. See "Changed while building" below.
 - Relies on:
   - The three cases the hand-on works through, and "offer the phases it
     would start now, marked after #12 merges": `shared/handing-on.md:14-23`.
@@ -157,6 +159,10 @@ its merge, since the history is published whole.
   - In runs 1 and 2 the session that hands on did show each phase's
     pictures, from files the phase's report named: `look.md`, under the
     table of runs.
+  - The offer to start phase 1, and "This session is now the run's home.
+    When a phase reports back": `skills/preview/SKILL.md:85-93`.
+  - A session the person started themselves is the home for the phases
+    that follow: `skills/build/SKILL.md:118-120`.
 - Tests: none; these files are instructions. `claude plugin validate .`
   passes.
 - Done when:
@@ -170,9 +176,25 @@ its merge, since the history is published whole.
     runs are told apart by kind, not named or numbered.
   - The report's first line tells the session that hands on to pull `main`
     and read `shared/handing-on.md` again once this merges.
+  - A dry run made as phase 1's second one was (`claude -p` in a throwaway
+    project, `--plugin-dir` at this branch, `--permission-prompts none`,
+    `--settings '{"disableAllHooks": true}'`, the allowed tools phase 1
+    lists, a clean environment) reaches the go-ahead, and its closing
+    message neither calls a helper a session nor promises a report from a
+    phase the person starts themselves.
 - Model: strongest. The instructions are the product, and a loose sentence
   here costs a whole run later.
 - Start prompt: `Build phase 2 of docs/pare/launch/plan.md`
+- Changed while building: this phase also fixes the fault phase 1's dry run
+  found, because Ian said on 2026-11-29 "fix the hand-on fault first, in
+  phase 2". In `skills/preview/SKILL.md` step 7, an offer to start phase 1
+  says so when what it starts is a helper inside this session, which the
+  person cannot open or talk to. And the session promises to hand on only
+  for phases it starts: of a phase the person starts themselves, by pasting
+  the start prompt, it says that session hands on next, as
+  `skills/build/SKILL.md` step 10 already has it. That choice of home was
+  Pare's, not Ian's: it is the one the build stage already names, so only
+  the promise changes.
 
 ## Phase 3: honest docs, a changelog, a bug form
 
@@ -233,8 +255,8 @@ its merge, since the history is published whole.
   talk to, and it promised to hand on "when the phase reports back". A phase the
   person starts by pasting the start prompt into a terminal of their own
   never reports back to it, and by `skills/build/SKILL.md` step 10 counts
-  itself the home. If Ian's answer under phase 5 is to ship with it, the
-  terminal row names it.
+  itself the home. Ian's answer, 2026-11-29: fix it first, in phase 2. So
+  the terminal row does not name it.
 
 ## Phase 4: README, recording, announcement
 
@@ -318,8 +340,10 @@ its merge, since the history is published whole.
   back; a phase the person starts by pasting the start prompt never reports
   to it and counts itself the home (`skills/preview/SKILL.md` step 7
   against `skills/build/SKILL.md` step 10). Evidence is in phase 1's pull
-  request. This holds phase 5 until Ian says: fix it first, or ship with it
-  named in the table. Ian's answer: not yet asked.
+  request. This held phase 5 until Ian said: fix it first, or ship with it
+  named in the table. Ian's answer, 2026-11-29: "fix the hand-on fault
+  first, in phase 2". It is now in phase 2's changes, which phase 5 already
+  waits on through phase 4.
 
 ## After phase 5 merges
 

@@ -36,6 +36,8 @@ has got through a run. The evidence is in `look.md`.
 | This run's folder | Closed before the repository goes public, leaving this brief | Pare |
 | Other tools | None added before launch. OpenCode is the answer for models from several providers and is marked "loads" until a whole run is done in it | Pare, after Ian asked |
 | Extras | No website, no logo, no separate contributing file | Pare |
+| The fault the terminal dry run found: at the go-ahead a terminal session offers to start phase 1 without saying it would be a helper, and promises a report it will not get | Fixed first, in phase 2 | Ian, 2026-11-29 |
+| Which session hands on when the person starts a phase by pasting its start prompt | The one they started, as the build stage already says; the first session stops promising otherwise | Pare |
 
 ## Turned down
 
