@@ -179,7 +179,9 @@ its merge, since the history is published whole.
   - A dry run made as phase 1's second one was (`claude -p` in a throwaway
     project, `--plugin-dir` at this branch, `--permission-prompts none`,
     `--settings '{"disableAllHooks": true}'`, the allowed tools phase 1
-    lists, a clean environment) reaches the go-ahead, and its closing
+    lists, started with `env -i` and only `HOME`, `USER` and `PATH` so it
+    is signed in, each page's own answer text pasted back with
+    `--continue`) reaches the go-ahead, and its closing
     message neither calls a helper a session nor promises a report from a
     phase the person starts themselves.
 - Model: strongest. The instructions are the product, and a loose sentence
