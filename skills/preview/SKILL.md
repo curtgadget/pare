@@ -87,10 +87,15 @@ them that as a picture, and asks once.
      you name, so its brief names the branch that holds the plan files and
      says to bring it in if `plan.md` is not there. Get the brief right
      before you offer, and never replace an offer: the person may already
-     have taken the first one.
+     have taken the first one. If what you can start is a helper inside
+     this session, which the person cannot open or talk to, the offer says
+     so and does not call it a session.
 
-     This session is now the run's home. When a phase reports back, hand
-     on as `<Pare root>/shared/handing-on.md` describes. Read it now.
+     This session is the home for the phases it starts. When one reports
+     back, hand on as `<Pare root>/shared/handing-on.md` describes. Read it
+     now. A phase the person starts themselves, by pasting the start
+     prompt, does not report here: say that that session hands on next,
+     and promise nothing from this one.
 
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
      decision moved. If the change alters how a phase works, the check

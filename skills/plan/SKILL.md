@@ -55,7 +55,9 @@ and the builder has to decide. Too long, and nobody can hold it.
    - Tests: the cases to add or change, by name.
    - Done when: checks someone can actually perform, including one in the
      running product. Name the check, not today's number: "the full check
-     passes", not "14 of 14 pass".
+     passes", not "14 of 14 pass". A check that needs the person's own
+     phone or other device names the command that puts the build on it,
+     the checkout that command runs from, and what the person will see.
    - Builds to: the picture this phase follows, if there is one.
    - Model: the model you suggest for this phase, and why in a few words.
    - Start prompt: one line that begins this phase in a fresh session,
@@ -86,7 +88,9 @@ and the builder has to decide. Too long, and nobody can hold it.
    Cite the release document or the command. A step nobody has done here,
    such as a test channel or a staged rollout, is marked "not done here
    before" and listed under "Risks we accepted", so the person sees it on
-   the preview page.
+   the preview page. In the same way, a phase that adds to what ships with
+   an app (bundled files, native code, a build target) names each release
+   route it has not been tried against, as "not tried since this change".
 
    **Wording.** Write the words once, here, following the project's copy
    rules, so the preview page can show them and the builder does not invent
@@ -101,9 +105,12 @@ and the builder has to decide. Too long, and nobody can hold it.
    **Repeating work.** When most of the work is one step done many times,
    such as hundreds of items to convert, do not make each batch a phase. Plan
    the machinery, one batch small enough to learn from, and a last phase that
-   writes the recipe down: the steps, the checks, and a start prompt for one
-   batch. Each later batch then starts in a fresh session from the recipe,
-   which outlives the run, so it is a project document, not one of Pare's
+   writes the recipe down: the steps, the checks, the batches in order, the
+   line each batch's pull request carries (`Pare batch: <recipe name>,
+   <batch>`), and a start prompt for one batch that ends "report and start
+   nothing". Each later batch then starts in a fresh session from the
+   recipe, handed on as `<Pare root>/shared/handing-on.md` describes. The
+   recipe outlives the run, so it is a project document, not one of Pare's
    files.
 
    **Model.** Every phase gets one, in the glance table and in its own

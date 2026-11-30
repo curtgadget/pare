@@ -87,6 +87,35 @@ out and nothing was left to press. All the while, the session where the
 plan was agreed was being told each time a phase reported. It answered with
 a status paragraph, forty times, and offered nothing.
 
+The four runs after 0.9.10 were all in the Claude desktop app, by one
+person, on a phone app and its site. The design half held. All eight pages,
+four decision and four preview, showed in the chat and were answered from
+the page, and the reviewers ran on the strongest model every time. Start to
+go-ahead took 32, 35 and 66 minutes in three of them, the longest with the
+look reworked twice. In the other the page was ready in 43 minutes and the
+go-ahead came 48 minutes later.
+
+The build half still leaked. Of 23 times a next phase or batch started, 12
+were typed by hand. Two runs started every phase from a button, 5 and 4
+times. The run with repeated batches was typed all 10 times, 7 of them
+"merge N, start the next" for a batch: a batch is not a phase, so the rules
+for handing on did not apply. In that run, five reports from phases waiting
+on the person's look or on someone's yes drew paragraphs and a table, and
+nothing to press. In three of the four the look was answered in the phase's
+own session while the next phase started from another, so the person
+answered twice or the answer was relayed. Release steps broke in two. A
+tester build took four tries (the wrong checkout, an archive over the upload
+limit, the order of a project file, a build number the phone already had),
+and its checklist did not say how the build reaches the phone. An
+over-the-air update was refused for a file limit that an earlier run had
+pushed the app over. Each of these is now a rule below.
+
+In three of the four, the session where the plan was agreed also ran out of
+room, after about 3.7, 6 and 16 hours, and carried on from a summary. It
+holds the design, every phase report, the checks after each deploy and then
+the release. So far that is a cost and not a failure, and it has no rule
+yet.
+
 ## Which model to use where
 
 The table in [the guide](guide.md#which-model-to-use-where) comes from these runs.
@@ -164,3 +193,8 @@ something we measured or something that went wrong.
 | In Antigravity, Pare opens the page in the built-in browser itself | The page arrived as a card; the person found it easy to miss and had to click it to see anything |
 | A skill stops if Pare's shared rules are missing | In a test sandbox that held only the skill's own folder, the agent looked for the rules, hid the error, and wrote the plan without them, never saying so |
 | Once the build is done, keep the brief and any durable run ledger | Two runs left 26 files and half a megabyte behind, half of it pages that could be rebuilt, and a finished plan reads as current to whoever finds it |
+| Repeated batches are handed on like phases, from the recipe | In the run with repeated batches, all 7 batch starts were typed as "merge N, start the next". A batch was not a phase, so the rules for handing on did not apply and nothing was offered. |
+| A phase that waits on a look or a yes still ends with something to press, a button before a card | In one run, 5 reports from waiting phases drew paragraphs and a table and no offer. Across the four runs after 0.9.10, 12 of 23 starts were typed. A card for a new session cannot be seen from a phone; a button can. |
+| A look is answered once, in the session that hands on | In 3 of those 4 runs the look was answered in the phase's own session and the next phase started from another, so the person answered twice or the answer was relayed |
+| A plan says how a test build reaches a real device, and which release routes a change has not been tried against | Release steps broke in 2 of those 4 runs. A tester build took four tries, and the person had to ask "is this a simulator walk or my real device?". An over-the-air update was refused for a file limit that an earlier run had pushed the app over. |
+| An offer to start a phase says when it starts a helper, and a session promises to hand on only for the phases it starts | In a dry run in a terminal with nobody there, the session offered to start phase 1 "as a separate session" and promised to act when it reported back. There it could only start a helper inside itself, which the person cannot open, and a phase started by pasting the start prompt never reports back to it. |

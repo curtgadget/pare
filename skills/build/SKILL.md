@@ -80,10 +80,15 @@ also proves the plan can stand on its own.
    the reader works, not that the data will ever be there. If the real path
    cannot be run here, report that line as could not check and say why.
 
-   If this is phase 1 of work judged by looking, stop here and wait for the
-   person's reaction, and do not hand on. If they do not like it, the
-   direction has changed: take what they said back to the look question in
-   Decide. Do not go on to phase 2 and do not patch the look phase by phase.
+   A look is answered once, by the session that hands on. When a "Done
+   when" line is the person's own look or yes and another session started
+   this one, do not ask them: report the line as waiting on them. If the
+   person started this session themselves, show the picture and ask here.
+
+   If this is phase 1 of work judged by looking, nothing follows it until
+   the person has reacted. If they do not like it, the direction has
+   changed: what they said goes back to the look question in Decide. Do not
+   go on to phase 2 and do not patch the look phase by phase.
 
    A reaction to something an earlier phase built is not this phase's work.
    Fix it here only if it is a line or two in a file you are already
@@ -100,8 +105,10 @@ also proves the plan can stand on its own.
    (its pull request, and open, merged or held, and on what) and which
    phases its merge lets start. Then what works now, the "done when"
    results, anything you changed in the plan, and the next phase's start
-   prompt, or that the run is closed. Then stop. The next phase starts
-   fresh.
+   prompt, or that the run is closed. If the phase has pictures, say where
+   they are: their paths, or the pull request. If a line waits on the
+   person's look or yes and another session started this one, say that
+   session will ask. Then stop. The next phase starts fresh.
 
 10. Handing on. One session hands a run's phases on: its home, usually
     the session where the plan was agreed. A phase started from another

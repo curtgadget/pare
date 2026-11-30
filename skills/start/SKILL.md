@@ -69,8 +69,8 @@ whenever the person asks what is built, what is left or what to merge next.
    next, then carry on. The run stops for the person only where the house
    rules say. After the go-ahead on the preview page, hand over the phase 1
    start prompt from `plan.md` and stop designing. Building starts in a
-   fresh session, and this one stays the run's home: the preview stage
-   says how.
+   fresh session. The preview stage says which session hands the phases
+   on.
 
 ## Changing direction
 
