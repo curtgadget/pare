@@ -194,9 +194,9 @@ its merge, since the history is published whole.
   person cannot open or talk to. And the session promises to hand on only
   for phases it starts: of a phase the person starts themselves, by pasting
   the start prompt, it says that session hands on next, as
-  `skills/build/SKILL.md` step 10 already has it. That choice of home was
-  Pare's, not Ian's: it is the one the build stage already names, so only
-  the promise changes.
+  `skills/build/SKILL.md` step 10 already has it. Ian was asked about that
+  choice of home the same day and said "keep it as the build stage has it",
+  so only the promise changes.
 
 ## Phase 3: honest docs, a changelog, a bug form
 
