@@ -3,6 +3,15 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.10.0 (2026-11-29)
+
+A public beta. Repeated batches are handed on like phases, from the recipe.
+A phase waiting on a look or a yes still ends with something to press, and
+a look is answered once. A plan says how a test build reaches a real
+device. In a terminal, the offer at the go-ahead says when it would start a
+helper. One table of what is proven where, a bug form, and a README for
+someone new to Pare.
+
 ## 0.9.10 (2026-11-23)
 
 The session where the plan was agreed hands every phase on; a phase started
