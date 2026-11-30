@@ -1,0 +1,190 @@
+{
+  "title": "Pare: getting ready to go public",
+  "intro": "My picks are already selected. Change only the ones you disagree with, then send.",
+  "decisions": [
+    {
+      "id": "d1",
+      "question": "How should Pare reach its first strangers?",
+      "context": "Every run so far was yours, in the Claude desktop app. Making the repository public cannot be taken back; announcing it is where the attention gets spent.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Public quietly, announce later",
+          "detail": "Make it public once the fixes are in. Tell only two or three people you ask to try it. Announce after one of them has got through a run.",
+          "recommended": true,
+          "why": "The install commands only work for a stranger once it is public, and a quiet week finds first-run failures before the audience arrives."
+        },
+        {
+          "id": "b",
+          "label": "Public and announced the same day",
+          "detail": "Fastest. The first strangers are also the audience, so a broken first run is the first impression."
+        },
+        {
+          "id": "c",
+          "label": "Stay private, invite testers first",
+          "detail": "Nothing public until outsiders have run it. Each tester needs an invitation, and whether the install commands work for an invited person on a private repository is not checked."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "What has to be proven in a terminal before you announce?",
+      "context": "Most people will install Pare in Claude Code in a terminal. There the pages open in a browser, answers are pasted back, and each phase is started by pasting a prompt. No whole run there is on record.",
+      "options": [
+        {
+          "id": "a",
+          "label": "One whole run by you, on real work",
+          "detail": "You take one medium job from start to its last merged phase in a terminal. I do an unattended dry run first to clear out crashes. About an hour of your attention for the design, plus the build.",
+          "recommended": true,
+          "why": "The docs' own rule is that a tool counts as supported only after a whole run with a person, and this is the tool the README leads with."
+        },
+        {
+          "id": "b",
+          "label": "My unattended dry run only",
+          "detail": "I run Pare in a throwaway project in a terminal as far as it goes with nobody there: the look, and the decision page built and opened. Catches crashes, not whether pasting answers back is bearable. The docs say so."
+        },
+        {
+          "id": "c",
+          "label": "Nothing, and say so plainly",
+          "detail": "No terminal test. The README says Pare is proven in the Claude desktop app and untried in a terminal."
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "Which lessons from the last four runs go in before launch?",
+      "context": "Four fixes to how a build is carried along, each a few lines of instruction text. None can be proven until the next real run.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The three with a counted failure",
+          "detail": "Repeated batches are handed on like phases (7 typed starts). A phase waiting on your look still ends with a button, and you answer the look once (5 reports with nothing to press). A plan says how a test build reaches a real phone (2 broken releases).",
+          "recommended": true,
+          "why": "Each is a few lines with a number behind it. The fourth, the long-lived session running out of room, cost tokens but each time carried on without harm, and Pare's rule is that a rule needs a failure."
+        },
+        {
+          "id": "b",
+          "label": "All four",
+          "detail": "Also moves the after-deploy checks and release work out of the session where the plan was agreed, so it stays small. More untried text at launch, and one part with no failure behind it yet."
+        },
+        {
+          "id": "c",
+          "label": "None: launch what is proven",
+          "detail": "0.9.10 goes out as it is and the fixes follow in the first update. No untried text at launch, but anyone using the desktop app meets the typing problem you met."
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "What is it called on launch day?",
+      "options": [
+        {
+          "id": "a",
+          "label": "0.10, a public beta",
+          "detail": "Says plainly that nobody outside has run it yet. 1.0 follows after a few outside runs.",
+          "recommended": true,
+          "why": "A 1.0 can be announced only once, and the honest state today is: proven by one person."
+        },
+        {
+          "id": "b",
+          "label": "1.0",
+          "detail": "Reads as finished and draws more attention. Twenty-five real runs stand behind it, all of them yours."
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "How much of the history goes public?",
+      "context": "All 33 changes carry your e-mail address, and a few older ones link to issues in a private repository. I searched every change for keys and tokens and found none. Whether that address is already public elsewhere is not checked.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The history as it is",
+          "detail": "33 changes, each rule arriving after the run that caused it.",
+          "recommended": true,
+          "why": "The history is the evidence for the README's claim that every rule comes from a real failure, and nothing in it is secret."
+        },
+        {
+          "id": "b",
+          "label": "One fresh change",
+          "detail": "Everything squashed into a single change under a no-reply address. The trail of how each rule arrived is gone, and your own installed copies need adding again."
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "question": "What launch material should this run make?",
+      "options": [
+        {
+          "id": "a",
+          "label": "README, a short recording, a draft post",
+          "detail": "The README reworked for a stranger, a recording of about a minute showing a decision page being answered (scripted from the example pages, so it can be remade), and one announcement for you to post where you like.",
+          "recommended": true,
+          "why": "Pare's pitch is something you see, and still pictures do not show that one press answers everything."
+        },
+        {
+          "id": "b",
+          "label": "README only",
+          "detail": "The repository is ready for a stranger. The recording and the announcement are yours to do later."
+        },
+        {
+          "id": "c",
+          "label": "All of that, plus Claude's plugin directory",
+          "detail": "Also submit Pare for listing. What its safety scan and policy review would say, and how long they take, are not checked."
+        }
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "id": "m0",
+      "what": "This is a large job: three reviewers will read the plan once.",
+      "why": "Going public cannot be taken back. Files are kept in docs/pare/launch."
+    },
+    {
+      "id": "m1",
+      "what": "The docs say what is proven where, one plain word each: proven, ran once, or loads.",
+      "why": "The table of what has been tested is dated 14 November and lists one run, while the guide counts twenty-five. Both are replaced by one honest table."
+    },
+    {
+      "id": "m2",
+      "what": "The README's headline number becomes the range across runs, with the 46-minutes-against-7.3-hours comparison kept lower down as one example.",
+      "why": "One run against one run is the weakest claim on the page. The last four designs took 32 to 66 minutes to a go-ahead."
+    },
+    {
+      "id": "m3",
+      "what": "Launch gets a tag, a GitHub release and a short changelog made from the history.",
+      "why": "Update commands and bug reports need a version to point at."
+    },
+    {
+      "id": "m4",
+      "what": "A bug form asks four things: what you asked for, what Pare did, which tool, which version.",
+      "why": "The README already asks for the first two in words; the other two are what I needed first when reading your runs."
+    },
+    {
+      "id": "m5",
+      "what": "Two leftover branches on GitHub and one on this machine are deleted.",
+      "why": "Both pull requests they belong to are merged, and the local one has nothing main lacks."
+    },
+    {
+      "id": "m6",
+      "what": "Private product names stay out of everything public; runs are described as \"a phone app\", as they are now.",
+      "why": "The files as they stand already do this. The new numbers follow the same habit."
+    },
+    {
+      "id": "m7",
+      "what": "This run's own folder is closed before the repository goes public, leaving only its brief.",
+      "why": "A real brief is the best example of what Pare leaves behind."
+    },
+    {
+      "id": "m9",
+      "what": "No new tools are added before launch. OpenCode is the answer for people who want models from several providers, and it is marked \"loads\" until someone finishes a whole run in it.",
+      "why": "Four tools are listed and two have never had a whole run. OpenCode's one test stopped at the built page. A chat-only product with no local files cannot run Pare at all; tick this to bring it back as a question."
+    },
+    {
+      "id": "m8",
+      "what": "No website, no logo, no separate contributing file.",
+      "why": "The guide already has a section on working on Pare, and none of these changes whether a stranger gets through a first run."
+    }
+  ]
+}
