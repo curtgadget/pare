@@ -245,7 +245,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.9.10.
+Version 0.10.0.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
@@ -277,8 +277,13 @@ skills and built a page, and nobody has finished a run in it.
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.
 - **Not yet proven on a real run:** the session where the plan was agreed
-  handing phases on when each one reports back, and merging from there
-  with one button. A model stepped down when one has
+  handing every phase on when each one reports back. Two of the four runs
+  after 0.9.10 started every phase from a button there, and one of them
+  also merged from there; in the other two, 12 of 14 starts were typed.
+  The rules 0.10.0 adds for this are not yet tried on a real run:
+  repeated batches handed on from a recipe, a phase waiting on a look or
+  a yes still ending with something to press, and handing on in a
+  terminal. A model stepped down when one has
   run out. A skill stopping when the shared rules are missing. A dropped
   phase in the ChatGPT record. `/pare:status`, used twice. The
   `Pare models` setting. Amending or replacing a run. A whole run in a

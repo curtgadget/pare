@@ -83,3 +83,53 @@ has got through a run. The evidence is in `look.md`.
   a look, the next start is a press, not a typed message.
 - Every claim in the README and guide about what is tested matches the
   table.
+
+## Outcome
+
+2026-11-29. Pare is ready to go public as 0.10.0, a public beta. A
+terminal dry run went from `/pare:start` to an accepted go-ahead with
+nobody there; the three lessons and the fault that dry run found are in
+Pare's instructions; one table says what is proven where, with a
+changelog and a bug form; the README is written for a stranger, with a
+recording of a decision page; the version is 0.10.0. Pull requests
+curtgadget/pare#3 (phase 1), #4 (phase 3), #5 (phase 2), #6 (phase 4) and
+phase 5's own, which closes this run.
+
+Changed during the build:
+
+- The dry run found one fault, in both of its runs, and left it unfixed.
+  In a terminal, at the go-ahead, the session where the plan was agreed
+  offered to start phase 1 itself without saying this is a helper the
+  person cannot open or talk to, and promised to hand on when the phase
+  reported back; a phase the person starts by pasting the start prompt
+  never reports to it and counts itself the home. Ian's answer,
+  2026-11-29: "fix the hand-on fault first, in phase 2". It was fixed
+  there, and phase 2's own terminal dry run checked it.
+- The guide's "Status" no longer lists handing on from the session where
+  the plan was agreed as wholly unproven: two of the four runs after
+  0.9.10 started every phase from a button there. The rules phase 2 added
+  are listed as not yet tried on a real run.
+
+Waiting outside the run: the steps below, each on Ian's yes, and the
+quiet week before the announcement. `announcement.md` beside this brief
+is Ian's draft to post.
+
+### Still to do
+
+Done by the session that hands on, in this order, each on Ian's yes:
+
+1. Delete the two merged branches on GitHub
+   (`codex/readme-chatgpt-codex-install`, `codex/chatgpt-workflow-support`)
+   and the local branch `claude/dazzling-curran-29e353` with its worktree,
+   which was clean and held nothing `main` lacks on 2026-11-29.
+2. Tag `v0.10.0` on `main` and publish a GitHub release titled "Pare
+   0.10.0, a public beta", with the changelog entry.
+3. Make the repository public. Ian does this in GitHub's settings, or says
+   yes to it here.
+4. With `CLAUDE_CONFIG_DIR` set to an empty temporary folder, run the
+   README's two Claude Code install commands and `claude plugin details
+   pare`; it should list eight skills. Open the "New issue" page and look
+   at the bug form.
+5. The quiet week: Ian's whole run in a terminal on real work, and two or
+   three people asked to try it, one of them in OpenCode. The table is
+   updated as each finishes. The announcement waits for one outside run.
