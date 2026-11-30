@@ -21,30 +21,26 @@ container) falls back to a numbered list in the chat. See
 
 ## What has been tested
 
-"Loads" means the harness accepted the package and listed what it should.
-"Runs" means a whole run, from start to a checked plan, with a person.
+One word for each tool:
 
-| | Loads | Reviewers | Decision page | Runs |
-| --- | --- | --- | --- | --- |
-| Claude Code 2.1 | yes | one reviewer (`code-truth`) run in a real plan; its four findings held | both pages shown inside the chat and answered there | yes: one whole run on a four-phase feature, all phases merged |
-| Codex CLI 0.166 (bundled with ChatGPT desktop) | yes, skills listed as `pare:<stage>` | a subagent tool with `fork_turns: "none"` is present; not yet run | the decide stage ran unattended up to the built page and chose the inside-the-chat surface; Send not yet pressed in the app | not yet |
-| ChatGPT/Codex, a four-phase feature in a phone app, Nov 17 | yes | three fresh gpt-6.2-astra reviewers; four consolidated findings addressed | decisions and preview answered through run-specific widgets | planning and phases 1–3 observed; phase 4 still in progress at observation |
-| OpenCode 1.19 (loading also checked on 1.2) | yes, six skills listed as `pare-<stage>` | three read-only subagents listed; the `task` tool starts them with no conversation; not yet run | the decide stage ran unattended up to the built page, chose the file surface and opened it with `open`; answers not yet pasted back | not yet |
-| Antigravity, a two-phase feature in a phone app, Nov 21 | yes, all eight skills | two fresh reviewers on the session's Gemini model; the first two attempts crashed because they were built from the reviewer files' Claude tool names, then ran as general helpers | both pages as artifacts in the built-in browser, answered by pasting; the person found the card easy to miss | yes: both phases merged and the run closed |
+**Proven**: several whole runs with a person, from start to the last merged
+phase, on real work. **Ran once**: one such run. **Loads**: the tool lists
+Pare's skills and built a page; nobody has finished a run in it.
 
-Last checked 2026-11-14. The Claude Code row is a whole run with a person, on
-real work. The Codex and OpenCode tests were one unattended run of the decide
-stage each, on OpenAI models, in a throwaway project.
+| Tool | Status | Note |
+| --- | --- | --- |
+| Claude desktop app | proven | About twenty-five runs on real work, more than 100 phases, on three models. Both pages shown inside the chat and answered there; reviewers run as named subagents. The runs are in [`docs/runs.md`](runs.md). |
+| Claude Code in a terminal | loads | On 2026-11-29 a dry run in Claude Code 2.1.314 (`claude -p`, a throwaway to-do project, a medium job), with nobody able to answer a permission prompt, went from `/pare:start` through the decision page, a two-phase plan, two fresh reviewers and the preview page to an accepted go-ahead in three turns, with each page's own answer text pasted back. Nothing was built. Making a temporary folder outside the project needs an approval there; with nobody to give one, the pages were built into a folder inside the project that git ignores, and the run said so. |
+| ChatGPT desktop | ran once | A four-phase feature in a phone app, started on 17 November 2026; the fourth phase merged on 18 November. Three fresh reviewers on gpt-6.2-astra, both pages answered in the chat. It used run-specific widgets and came before the saved run record, so neither the maintained page renderer nor `run.json` went through it. See [Codex validation](codex-validation.md). |
+| Antigravity | ran once | A two-phase feature in a phone app, 21 November 2026, both phases merged and the run closed, on the session's Gemini model. The first two reviewer helpers crashed because they were built from the reviewer files' Claude tool names, and the person found the page card easy to miss; both are addressed and not yet tried again. |
+| Codex CLI | loads | Version 0.166, bundled with ChatGPT desktop: skills listed as `pare:<stage>`, and the decide stage ran once unattended up to the built page, choosing the inside-the-chat surface. Send was not pressed and no reviewer was run. |
+| OpenCode | loads | Version 1.19 (loading also checked on 1.2): skills listed as `pare-<stage>` and the three reviewers as read-only subagents. The decide stage ran once unattended up to the built page and opened it with `open`; no answers were pasted back and no reviewer was run. |
 
-Update this table when a run is done. A harness counts as supported only
-after a whole run.
+Last checked 2026-11-29. The Codex CLI and OpenCode lines were one unattended
+run of the decide stage each, on OpenAI models, in a throwaway project.
 
-The November 17 row is a later observation, not a retest of the older CLI
-row. See [Codex validation](codex-validation.md) for the source record and the
-maintained renderer/ledger tests added in 0.8.0. A decision submission from
-the shared Pare design was also received in ChatGPT during review. A complete
-end-to-end run of the new workflow, including a live fresh-chat handoff,
-remains to be checked.
+Update this table when a run is done. A tool counts as supported only after
+a whole run.
 
 ## Claude Code
 
