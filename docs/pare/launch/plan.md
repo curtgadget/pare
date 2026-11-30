@@ -218,16 +218,19 @@ its merge, since the history is published whole.
 - Model: middle. The words are in "Wording" below; little is left to judge.
 - Start prompt: `Build phase 3 of docs/pare/launch/plan.md`
 - Changed while building: the terminal row reads "loads", with this note:
-  on 2026-11-29 an unattended dry run in Claude Code 2.1.314 (`claude -p`,
-  a throwaway to-do project, a medium job) went from `/pare:start` through
-  the decision page, a one-phase plan, two fresh reviewers and the preview
-  page to an accepted go-ahead in three turns, with each page's own answer
-  text pasted back. Nobody was there and nothing was built.
-- Changed while building: the dry run found one fault and left it unfixed,
-  because the fix decides who hands phases on in a terminal. At the
-  go-ahead the session offered to start phase 1 itself without saying that
-  this would be a helper inside it, which the person cannot open or talk
-  to, and it promised to hand on "when the phase reports back". A phase the
+  on 2026-11-29 a dry run in Claude Code 2.1.314 (`claude -p`, a throwaway
+  to-do project, a medium job), with nobody able to answer a permission
+  prompt, went from `/pare:start` through the decision page, a two-phase
+  plan, two fresh reviewers and the preview page to an accepted go-ahead in
+  three turns, with each page's own answer text pasted back. Nothing was
+  built. Making a temporary folder outside the project needs an approval
+  there; with nobody to give one, the pages were built into a folder inside
+  the project that git ignores, and the run said so.
+- Changed while building: the dry run found one fault, twice, and left it
+  unfixed, because the fix decides who hands phases on in a terminal. At
+  the go-ahead the session offered to start phase 1 itself without saying
+  that this would be a helper inside it, which the person cannot open or
+  talk to, and it promised to hand on "when the phase reports back". A phase the
   person starts by pasting the start prompt into a terminal of their own
   never reports back to it, and by `skills/build/SKILL.md` step 10 counts
   itself the home. If Ian's answer under phase 5 is to ship with it, the
@@ -308,8 +311,8 @@ its merge, since the history is published whole.
     copied from the lines under this phase.
 - Model: middle. Every step is named.
 - Start prompt: `Build phase 5 of docs/pare/launch/plan.md`
-- Changed while building: the dry run found one fault and left it unfixed.
-  In a terminal, at the go-ahead, the session where the plan was agreed
+- Changed while building: the dry run found one fault, in both of its runs,
+  and left it unfixed. In a terminal, at the go-ahead, the session where the plan was agreed
   offers to start phase 1 itself without saying this is a helper the person
   cannot open or talk to, and promises to hand on when the phase reports
   back; a phase the person starts by pasting the start prompt never reports
