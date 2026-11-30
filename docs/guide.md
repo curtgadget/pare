@@ -189,7 +189,7 @@ skills/           start, look, decide, plan, check, preview, build, status
 agents/           the three built-in reviewers
 shared/           house rules, reviewer contract, surfaces, the ChatGPT guide
 templates/        the page behind the decision page and the preview page
-scripts/          build_page.py, pack.py, run_state.py, screenshots.py (Python standard library only)
+scripts/          build_page.py, pack.py, run_state.py, screenshots.py (Python standard library only), recording.cjs
 examples/         sample data for the pages, and the pages built from it
 tests/            checks for the pages, the saved record and the browser behaviour
 ```
@@ -209,7 +209,9 @@ claude plugin validate .
 `screenshots.py` remakes the README's images from the example data, and
 needs Chrome or Chromium. The browser checks in `tests/browser.cjs` need
 Playwright; [`docs/codex-validation.md`](codex-validation.md) has the
-commands. An installed copy of Pare is a snapshot: after
+commands. `node scripts/recording.cjs` remakes the README's recording from
+the same example data; it needs Playwright, found the same way, and `ffmpeg`.
+An installed copy of Pare is a snapshot: after
 changing files here, raise the version in the three manifests and run
 `claude plugin update pare@pare`.
 

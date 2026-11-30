@@ -5,7 +5,16 @@ it. It shows you how things work today, puts every decision on one page with
 its recommended answer already picked, has the plan checked by fresh eyes, and
 shows you what will change before any code is written.
 
-<img src="docs/images/decision-page.png" width="700" alt="A Pare decision page: two decisions, each with a recommended option already selected and a one-line reason, a list of small choices made for you, and one button to send your answers.">
+**Public beta (0.10).** Pare has been shaped by about twenty-five real runs,
+all by one person and nearly all in the Claude desktop app. If your first run
+goes wrong, that is the most useful thing you can
+[tell us](https://github.com/curtgadget/pare/issues/new?template=bug.yml).
+
+<img src="docs/images/decision-page.gif" width="700" alt="A Pare decision page being answered: two picks are changed, a note is typed, and one button sends every answer back to the chat.">
+
+On the last four jobs, getting from an idea to a checked plan took 32 to 66
+minutes, and each needed two answers from the person: one decision page and
+one go-ahead.
 
 ## Table of contents
 
@@ -44,23 +53,31 @@ conversation check it against the code, once. Then you see the result on one
 page: today beside after, the phases, and anything still yours to decide.
 Nothing is built until you say go.
 
-Each phase is built in a fresh session, and Pare tells you which phases can be
-built at the same time. When a phase is ready, the session where you agreed
-the plan offers one button that merges it and starts the phases that follow.
-When the last one is done, it keeps a short record of what was decided and
-removes the rest.
+For scale: on its first real job the design took 46 minutes, against 7.3
+hours for a similar feature with the heavier process Pare grew out of. One
+run of each, so read it as a direction. What happened on every run since is
+in [docs/runs.md](docs/runs.md).
 
-On its first real job, the design took 46 minutes, against 7.3 hours for a
-similar feature with the heavier process Pare grew out of. What happened on
-every run since is in [docs/runs.md](docs/runs.md).
+Each phase is built in a fresh session, and Pare tells you which phases can be
+built at the same time. When a phase is ready, the session that started it
+offers to merge it and start the phases that follow. In the Claude desktop
+app that is the session where you agreed the plan, and the offer is one
+button. In a terminal you start a phase by pasting its start prompt, and
+that phase's own session makes the offer. When the last phase is done, Pare
+keeps a short record of what was decided and removes the rest.
 
 ## Installation
 
 You need Python 3 and one of the tools below. Install the whole plugin, not
 single skills: the skills share rules, reviewers and page templates, and stop
-if those are missing.
+if those are missing. How far Pare has been tried in each tool is in
+[one table](docs/harnesses.md#what-has-been-tested).
 
 ### Claude Code
+
+Proven in the Claude desktop app, where the pages show inside the chat. In a
+terminal the pages open in your browser and you paste your answers back;
+nobody has finished a whole run that way yet.
 
 ```sh
 claude plugin marketplace add curtgadget/pare
@@ -174,7 +191,7 @@ The full list, and how to add your own reviewers or replace a stage, are in
 ## Contributing
 
 Pare changes after each real run. If something goes wrong on yours,
-[open an issue](https://github.com/curtgadget/pare/issues) saying what you
+[open an issue](https://github.com/curtgadget/pare/issues/new?template=bug.yml) saying what you
 asked for and what Pare did. To work on Pare itself, see
 [the guide](docs/guide.md#working-on-pare).
 
