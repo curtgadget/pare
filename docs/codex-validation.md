@@ -4,8 +4,8 @@
 
 One real run, a four-phase feature in a phone app, supplied five chats: one
 for planning and one for each build phase. These
-are one run, not five independent trials. The fourth phase was still in
-progress when the observations below were collected.
+are one run, not five independent trials. The observations below were
+collected while the fourth phase was still in progress.
 
 - Three fresh reviewers ran on gpt-6.2-astra. Four consolidated findings were
   addressed, including draft-loss and Android Back risks. Two reviewers had
@@ -19,9 +19,11 @@ progress when the observations below were collected.
   questioned a draft PR, and later overrode a phase-specific release hold.
 
 Evidence: that project's planning issue, its pull requests for phases 1 to
-3, and the run's own `check.md`. The project is private, so they are not
-linked here. Do not label a complete end-to-end run proven from this
-partial record.
+3, and the run's own `check.md`. The fourth phase merged on 18 November
+2026 (checked on that project's code host on 2026-11-29), so the run was
+whole, from planning to its last merged phase: "ran once" in the
+[table of what is proven where](harnesses.md#what-has-been-tested). The
+project is private, so none of this is linked here.
 
 ## Shared-design review — November 17, 2026
 

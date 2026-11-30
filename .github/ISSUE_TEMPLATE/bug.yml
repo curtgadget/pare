@@ -1,0 +1,37 @@
+name: Something went wrong on a run
+description: Tell us what you asked for and what Pare did. Runs that go wrong are how Pare gets better.
+labels: [bug]
+body:
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask Pare for?
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What did it do?
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool were you in?
+      options:
+        - Claude desktop app
+        - Claude Code in a terminal
+        - ChatGPT
+        - Codex
+        - OpenCode
+        - Antigravity
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version of Pare?
+      description: "`plugin.json` says"
+    validations:
+      required: true

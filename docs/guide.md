@@ -245,22 +245,32 @@ is for one or two people who need to get to a good plan quickly.
 
 Version 0.9.10.
 
-- **Proven in Claude Code:** twenty-five runs on real work, more than 100
-  phases, on three models. Medium jobs with two reviewers and large ones
-  with three. A trial phase before the build. The wording section, the
-  shipping line and the release route as a decision. The look as the first
-  decision, in pictures, and the stop after the first real screen. In
-  Claude, pictures sent into the chat with the page under them: every page
-  in five runs answered from the page. A model suggested per phase, and
-  phases marked to run side by side. The tuning phase. Handing a phase on.
-  Closing a run. A run started from inside another.
-- **Observed in ChatGPT/Codex:** one run of four phases, with three fresh
-  reviewers and both pages answered in the chat, before the saved record
-  existed. See [validation details](codex-validation.md).
-- **One whole run in Antigravity:** a two-phase feature, both phases
-  merged, on a Gemini model. Its first reviewers crashed and the page card
-  was easy to miss; both are addressed and not yet tried again.
-- **Loads and runs one stage:** OpenCode.
+What is proven where is one table, with one word for each tool:
+[What has been tested](harnesses.md#what-has-been-tested). **Proven** means
+several whole runs with a person, from start to the last merged phase, on
+real work; **ran once**, one such run; **loads**, the tool lists Pare's
+skills and built a page, and nobody has finished a run in it.
+
+- **Proven in the Claude desktop app:** about twenty-five runs on real
+  work, more than 100 phases, on three models. Medium jobs with two
+  reviewers and large ones with three. A trial phase before the build. The
+  wording section, the shipping line and the release route as a decision.
+  The look as the first decision, in pictures, and the stop after the first
+  real screen. Pictures sent into the chat with the page under them: every
+  page in five runs answered from the page. A model suggested per phase,
+  and phases marked to run side by side. The tuning phase. Handing a phase
+  on. Closing a run. A run started from inside another.
+- **Ran once in ChatGPT desktop:** one run of four phases, all merged, with
+  three fresh reviewers and both pages answered in the chat, before the
+  saved record existed. See [validation details](codex-validation.md).
+- **Ran once in Antigravity:** a two-phase feature, both phases merged, on a
+  Gemini model. Its first reviewers crashed and the page card was easy to
+  miss; both are addressed and not yet tried again.
+- **Loads in Claude Code in a terminal:** a dry run with nobody there went
+  from `/pare:start` to an accepted go-ahead on 29 November 2026. Nothing
+  was built.
+- **Loads in Codex CLI and OpenCode:** each ran the decide stage once,
+  unattended, up to the built page.
 - **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.

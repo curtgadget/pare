@@ -1,0 +1,91 @@
+# Changelog
+
+One entry for each version, newest first. Every rule's reason, with the run
+that showed it, is in [`docs/runs.md`](docs/runs.md).
+
+## 0.9.10 (2026-11-23)
+
+The session where the plan was agreed hands every phase on; a phase started
+from another session offers no merge and starts nothing.
+
+## 0.9.9 (2026-11-21)
+
+Antigravity support. A finished phase's report offers to merge it and start
+the next phases.
+
+## 0.9.7 (2026-11-20)
+
+Phases that can be built side by side, and a step down when a model runs
+out. A tidier README, and the licence changed from Apache 2.0 to MIT.
+
+## 0.9.6 (2026-11-20)
+
+A dropped phase is recorded, not deleted. Plans trace who records the data
+they rely on, and a skill stops when Pare's shared rules are missing.
+
+## 0.9.5 (2026-11-19)
+
+In Claude, the page is always shown in the chat, with its pictures sent
+first and lettered.
+
+## 0.9.3 (2026-11-18)
+
+Every phase names a model, and the `Pare models` setting says which of yours
+is which.
+
+## 0.9.2 (2026-11-17)
+
+Four rules that disagreed are settled.
+
+## 0.9.1 (2026-11-17)
+
+The instructions pruned from about 11,600 words to 10,300, with no rule
+added or dropped.
+
+## 0.9.0 (2026-11-17)
+
+`/pare:status`, painted looks chosen from real mock-ups, a tuning phase for
+look-first work, and a model suggested for each phase.
+
+## 0.8.0 (2026-11-17)
+
+ChatGPT and Codex keep a saved record of each run, show pages as widgets,
+and start each phase in a fresh chat.
+
+## 0.7.0 (2026-11-15)
+
+Work judged by looking asks about the look first, in pictures, and stops
+after the first real screen.
+
+## 0.6.0 (2026-11-15)
+
+From the second real run: recipes for repeated work, reviewers on a named
+model, and runs started from inside another.
+
+## 0.5.0 (2026-11-14)
+
+The run folder is working material: built pages go to a temporary folder,
+and a finished run is closed, keeping only its brief.
+
+## 0.4.2 (2026-11-14)
+
+How Pare works in a terminal: pages open in the browser and answers are
+pasted back.
+
+## 0.4.1 (2026-11-14)
+
+From the first real run and a cheaper-model test: a wording table, a
+shipping line, and two reviewers on medium jobs.
+
+## 0.3.2 (2026-11-13)
+
+The Preview stage, and one page design for both the decisions and the plan.
+
+## 0.2.1 (2026-11-13)
+
+Runs in ChatGPT, Codex and OpenCode as well as Claude Code.
+
+## 0.1.0 (2026-11-13)
+
+First version: the start, look, decide, plan, check and build stages, three
+reviewers and the decision page.
