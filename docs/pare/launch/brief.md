@@ -110,26 +110,32 @@ Changed during the build:
   0.9.10 started every phase from a button there. The rules phase 2 added
   are listed as not yet tried on a real run.
 
-Waiting outside the run: the steps below, each on Ian's yes, and the
-quiet week before the announcement. `announcement.md` beside this brief
-is Ian's draft to post.
+Waiting outside the run: the quiet week before the announcement, below.
+`announcement.md` beside this brief is Ian's draft to post.
+
+### Done after the last merge
+
+Done on 2026-11-29 by the session that handed the phases on, each on
+Ian's yes:
+
+1. The merged branches were deleted on GitHub: the two old ones
+   (`codex/readme-chatgpt-codex-install`, `codex/chatgpt-workflow-support`)
+   and the four this run left, so `main` is the only branch. The local
+   branch `claude/dazzling-curran-29e353` was deleted too; the folder that
+   had been its worktree was by then in use by phase 2's session, and was
+   left for that session to give back.
+2. `v0.10.0` was tagged on `main` and the release "Pare 0.10.0, a public
+   beta" published, with the changelog entry.
+3. The repository was made public.
+4. In an empty `CLAUDE_CONFIG_DIR`, the README's two Claude Code install
+   commands installed Pare 0.10.0, and `claude plugin details pare` listed
+   eight skills, once with a GitHub key and once with none. The README's
+   pictures and links answer for a visitor who is not signed in. The bug
+   form was not looked at from there, because GitHub shows the "New issue"
+   page only to someone signed in; Ian looks at it.
 
 ### Still to do
 
-Done by the session that hands on, in this order, each on Ian's yes:
-
-1. Delete the two merged branches on GitHub
-   (`codex/readme-chatgpt-codex-install`, `codex/chatgpt-workflow-support`)
-   and the local branch `claude/dazzling-curran-29e353` with its worktree,
-   which was clean and held nothing `main` lacks on 2026-11-29.
-2. Tag `v0.10.0` on `main` and publish a GitHub release titled "Pare
-   0.10.0, a public beta", with the changelog entry.
-3. Make the repository public. Ian does this in GitHub's settings, or says
-   yes to it here.
-4. With `CLAUDE_CONFIG_DIR` set to an empty temporary folder, run the
-   README's two Claude Code install commands and `claude plugin details
-   pare`; it should list eight skills. Open the "New issue" page and look
-   at the bug form.
-5. The quiet week: Ian's whole run in a terminal on real work, and two or
-   three people asked to try it, one of them in OpenCode. The table is
-   updated as each finishes. The announcement waits for one outside run.
+The quiet week: Ian's whole run in a terminal on real work, and two or
+three people asked to try it, one of them in OpenCode. The table is
+updated as each finishes. The announcement waits for one outside run.
