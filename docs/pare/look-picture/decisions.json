@@ -1,10 +1,14 @@
 {
   "title": "Pare: the picture of today",
   "intro": "My picks are already selected. Change only the ones you disagree with, then send. The picture these rest on is just above this page: its worst problem is that the lines explaining the numbers were written in 0 of 30 looks.",
+  "today": "today.json",
   "decisions": [
     {
       "id": "d1",
       "question": "Where should the picture of today be put in front of you?",
+      "answers": [
+        2
+      ],
       "context": "Today it appears once, in the middle of the turn, and the decision page lands under it about five minutes later. You said something in between in 1 run of 30. In the small drawings, the thick box is where the session stops for you.",
       "options": [
         {
@@ -38,6 +42,9 @@
     {
       "id": "d2",
       "question": "What should the picture be made of?",
+      "answers": [
+        1
+      ],
       "context": "This applies wherever you put it. Today it is drawn by hand each time: by a rough count, 13 of 19 numbered drawings had fewer notes inside than marks.",
       "options": [
         {
@@ -59,6 +66,9 @@
     {
       "id": "d3",
       "question": "How should the problems in the picture be tied to the decisions?",
+      "answers": [
+        3
+      ],
       "context": "Today nothing connects them. A problem the look found can be left out of the decisions without anyone seeing that it was.",
       "options": [
         {
@@ -138,6 +148,9 @@
     {
       "id": "m1",
       "what": "The look's record becomes one data file: the steps, and each numbered problem with what is wrong, its evidence, and whether it was checked. It replaces look.md.",
+      "answers": [
+        4
+      ],
       "why": "A builder can check data and cannot check prose, and the decision and preview pages then read the same numbers."
     },
     {
@@ -168,6 +181,9 @@
     {
       "id": "m7",
       "what": "Screenshots still go into the chat above the page, lettered. Today names the picture and carries its key.",
+      "answers": [
+        5
+      ],
       "why": "A page in Claude cannot carry images, and sending them above it is what works there."
     }
   ]

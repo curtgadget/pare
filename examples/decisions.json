@@ -1,10 +1,14 @@
 {
   "title": "Reading list app: first-run setup",
   "intro": "My picks are already selected. Change only the ones you disagree with, then send.",
+  "today": "today.json",
   "decisions": [
     {
       "id": "d1",
       "question": "When should a new person's first book be saved?",
+      "answers": [
+        2
+      ],
       "context": "Today nothing is saved until the last setup screen, so anyone who quits early starts again from nothing.",
       "options": [
         {
@@ -24,6 +28,9 @@
     {
       "id": "d2",
       "question": "How many setup screens should there be?",
+      "answers": [
+        1
+      ],
       "previously": "In March you chose five screens, to introduce every feature up front. Since then the numbers show most people leave on screen three.",
       "options": [
         {
@@ -81,6 +88,12 @@
       "id": "m2",
       "what": "Setup screens keep the existing Back button.",
       "why": "Nothing in this change affects it."
+    }
+  ],
+  "notInRun": [
+    {
+      "problem": 3,
+      "why": "The notification prompt is shared with the rest of the app, so it gets a run of its own."
     }
   ]
 }

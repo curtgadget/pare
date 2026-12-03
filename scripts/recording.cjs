@@ -4,8 +4,8 @@
 // usage: PARE_PLAYWRIGHT_MODULE=<path to playwright-core> node scripts/recording.cjs [--out FILE] [--no-preview]
 //
 // Builds examples/decisions.json and examples/preview.json as a person in a
-// terminal gets them (a file in the browser), then drives them: two picks
-// are changed, a note is typed, "Send my answers" is pressed and the answer
+// terminal gets them (a file in the browser), then drives them: the page
+// opens on Today and holds there, two picks are changed, a note is typed, "Send my answers" is pressed and the answer
 // text appears; then the preview page scrolls to its go-ahead. Writes
 // docs/images/decision-page.gif.
 //
@@ -125,10 +125,15 @@ function build(name, dir) {
       await shot(hold);
     }
 
-    // The decision page: two picks changed, a note typed, every answer sent with one button.
+    // The decision page opens with Today, the picture of how it works now: hold on it.
+    // Then two picks changed, a note typed, every answer sent with one button.
     await open(build('decisions', scratch));
-    await shot(2200);
+    await shot(2600);
+    await bring(page.locator('#pare-today .p-prob').nth(1), 120);
+    await shot(2400);
     const cards = page.locator('fieldset');
+    await bring(cards.nth(0));
+    await shot(500);
     const option = (card, id) => card.locator(`label.p-opt:has(input[value="${id}"])`);
     const clear = {x: 0.82, y: 0.8};   // a spot on an option where the pointer covers no words
     await click(option(cards.nth(0), 'b'), 900, clear);
