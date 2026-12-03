@@ -6,7 +6,7 @@ usage: screenshots.py [--chrome PATH]
 Builds the example pages, opens them in headless Chrome and writes four
 images to docs/images/:
 
-  decision-page.png         the decision page
+  decision-page.png         the decision page, opening with Today
   preview-what-changes.png  the preview page, from the top to the phases
   preview-go-ahead.png      the preview page's "your call" and go-ahead region
   look-decision.png         a decision about a look, each option a picture
@@ -90,9 +90,12 @@ def main(argv):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         # The decision shot leaves out the last example decision so the page fits one image.
+        # The two it keeps still account for every problem in Today, which the
+        # builder checks; its record is read from beside the data file, so copy it too.
         decisions = json.loads((ROOT / "examples" / "decisions.json").read_text(encoding="utf-8"))
         decisions["decisions"] = decisions["decisions"][:2]
         (tmp / "decisions.json").write_text(json.dumps(decisions), encoding="utf-8")
+        shutil.copy(ROOT / "examples" / decisions["today"], tmp / decisions["today"])
         sources = {
             "decision-page": tmp / "decisions.json",
             "preview-what-changes": ROOT / "examples" / "preview.json",

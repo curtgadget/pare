@@ -12,7 +12,7 @@
   function count(n,one,many){return n+' '+(n===1?one:many)}
   function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
   var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
-  if(!data||(!data.decisions&&!data.phases&&!data.handoff)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
+  if(!data||(!data.decisions&&!data.phases&&!data.handoff&&!data.steps)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
   async function deliver(text,out,title){
     if(sending)return;
     sending=true;
@@ -47,13 +47,65 @@
     start.addEventListener('click',function(){deliver('Pare handoff: '+data.title+'\nRequest: Start phase '+next.phase+' in a fresh chat.\n'+next.prompt,output,'Start phase '+next.phase)});
     root.appendChild(start);root.appendChild(output);return;
   }
-  var isPlan=!!data.phases;
+  var isPlan=!!data.phases,isToday=!data.decisions&&!isPlan&&!!data.steps;
   var decisions=data.decisions||(data.check&&data.check.calls)||[];
   if(document.title==='Pare'&&data.title)document.title=data.title;
   root.appendChild(h('h1',{text:data.title||'Pare'}));
   var lead=data.intro||data.summary;
   if(lead)root.appendChild(h('p',{cls:isPlan?'p-lead':'p-muted',text:lead}));
-  var act=null;
+  var act=null,todayNote=null;
+  function and(ns){return ns.length<2?String(ns[0]):ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1]}
+
+  // Today: the look's record, steps in order with each numbered problem under its step.
+  // On a decision page each problem also says where it is dealt with, and a note box ends it.
+  var rec=isToday?data:(!isPlan&&data.today&&typeof data.today==='object'?data.today:null);
+  if(rec&&Array.isArray(rec.steps)){
+    var onPage=!isToday,problems=Array.isArray(rec.problems)?rec.problems:[],dealt={};
+    if(onPage){
+      decisions.forEach(function(d,n){(d.answers||[]).forEach(function(a){(dealt[a]=dealt[a]||{q:[]}).q.push(n+1)})});
+      (data.decided||[]).forEach(function(m){(m.answers||[]).forEach(function(a){(dealt[a]=dealt[a]||{q:[]}).mine=true})});
+      (data.notInRun||[]).forEach(function(x){(dealt[x.problem]=dealt[x.problem]||{q:[]}).out=x.why});
+    }
+    function where(n){
+      var w=dealt[n],parts=[];if(!w)return '';
+      if(w.q.length)parts.push('Answered by '+(w.q.length===1?'question ':'questions ')+and(w.q));
+      if(w.mine)parts.push('Decided for you, below');
+      if(w.out)parts.push('Not in this run: '+w.out);
+      return parts.join(' · ');
+    }
+    var sec=h('section',{cls:'p-today',id:'pare-today','aria-labelledby':'pare-today-h'});
+    sec.appendChild(h('h2',{id:'pare-today-h',text:'Today'}));
+    sec.appendChild(h('p',{cls:'p-muted',text:'How it works now, with the problems numbered worst first.'}));
+    if(rec.picture)sec.appendChild(h('p',{cls:'p-detail',text:'Picture '+rec.picture+', above this page'}));
+    var steps=h('ol',{cls:'p-steps'});
+    rec.steps.forEach(function(s){
+      var mine=problems.filter(function(p){return p.step===s.id});
+      var li=h('li',{cls:mine.length?'p-step p-hurt':'p-step'},h('span',{cls:'p-label',text:s.label}));
+      if(s.note)li.appendChild(h('p',{cls:'p-detail',text:s.note}));
+      if(mine.length){
+        var ul=h('ul',{cls:'p-probs'});
+        mine.forEach(function(p){
+          var body=h('div',null,h('p',{cls:'p-what',text:p.what}));
+          var ev=h('p',{cls:'p-detail',text:'Evidence: '+p.evidence});
+          if(p.checked===false)ev.appendChild(h('span',{cls:'p-unchecked',text:' Not checked.'}));
+          body.appendChild(ev);
+          var w=onPage?where(p.n):'';
+          if(w)body.appendChild(h('p',{cls:'p-dealt',text:w}));
+          ul.appendChild(h('li',{cls:'p-prob'},h('span',{cls:'p-pn','aria-label':'Problem '+p.n,text:String(p.n)}),body));
+        });
+        li.appendChild(ul);
+      }
+      steps.appendChild(li);
+    });
+    sec.appendChild(steps);
+    if(onPage){
+      todayNote=h('textarea',{id:'pare-today-note',rows:'2',placeholder:'For example: step 3 only runs for people who turned on sync'});
+      sec.appendChild(h('div',{cls:'p-tnote'},h('label',{for:'pare-today-note',text:'Anything wrong or missing in this picture?'}),todayNote));
+    }
+    root.appendChild(sec);
+  }
+  if(isToday)return;
+  function answersLine(a,tag){return Array.isArray(a)&&a.length?h(tag||'p',{cls:'p-ans',text:(a.length===1?'Answers problem ':'Answers problems ')+and(a)}):null}
 
   if(isPlan){
     act=h('section',{cls:'p-act',id:'pare-act'});
@@ -147,6 +199,7 @@
     var pick=null;(d.options||[]).forEach(function(o){if(o.recommended)pick=o});
     var fs=h('fieldset',{id:'pare-'+d.id});
     fs.appendChild(h('legend',null,decisions.length>1?h('span',{cls:'p-num',text:String(n+1)}):null,h('span',{text:d.question})));
+    if(!isPlan&&rec){var chip=answersLine(d.answers);if(chip)fs.appendChild(chip)}
     if(d.context)fs.appendChild(h('p',{cls:'p-ctx',text:d.context}));
     if(d.previously)fs.appendChild(h('p',{cls:'p-prev',text:'Decided before: '+d.previously}));
     if(d.visual)fs.appendChild(h('div',{cls:'p-visual',html:d.visual}));
@@ -178,7 +231,7 @@
     hint.style.marginBottom='10px';root.appendChild(hint);
     data.decided.forEach(function(m){
       var box=h('input',{type:'checkbox',value:m.id});
-      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null);
+      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null,rec?answersLine(m.answers,'span'):null);
       root.appendChild(h('label',{cls:'p-row'},box,body));
       reopen.push({m:m,box:box});
     });
@@ -246,7 +299,7 @@
   function snapshot(){
     return {pageKey:data._pare_page_key,choices:cards.map(function(c){return {id:c.d.id,value:chosen(c),note:c.note.value}}),
       reopen:reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id}),
-      save:saveBox?saveBox.checked:null,changeNote:changeNote?changeNote.value:''};
+      save:saveBox?saveBox.checked:null,changeNote:changeNote?changeNote.value:'',todayNote:todayNote?todayNote.value:''};
   }
   function restore(state){
     if(dirty||!state||state.pageKey!==data._pare_page_key||!Array.isArray(state.choices))return;
@@ -258,6 +311,7 @@
     reopen.forEach(function(r){r.box.checked=Array.isArray(state.reopen)&&state.reopen.includes(r.m.id)});
     if(saveBox&&typeof state.save==='boolean')saveBox.checked=state.save;
     if(changeNote&&typeof state.changeNote==='string')changeNote.value=state.changeNote;
+    if(todayNote&&typeof state.todayNote==='string')todayNote.value=state.todayNote;
     refresh();
   }
   function persist(){
@@ -277,6 +331,8 @@
     var bad=null,focus=null,lines=[(isPlan?'Pare plan: ':'Pare answers: ')+(data.title||'')];
     var note=answer==='change first'?changeNote.value.trim():'';
     if(answer)lines.push('Answer: '+answer);
+    var told=todayNote?todayNote.value.trim():'';
+    if(told)lines.push('Today note: '+told);
     cards.forEach(function(c){
       var v=chosen(c),n=c.note.value.trim(),line;
       if(!v){c.err.textContent='Choose an option first.';if(!bad){bad=c.fs;focus=c.fs.querySelector('input[type=radio]')}return}
