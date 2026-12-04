@@ -95,7 +95,9 @@ read the reasons and change only the answers they disagree with.
    A, send it again just before the page, in the one call that also sends
    any option pictures, which then start at B. In chat say only: "The
    decision page is just above: <N> decisions, my picks selected. The worst
-   problem it starts from: <problem 1>."
+   problem it starts from: <problem 1>." Where the page opens in a browser
+   instead, say "open in your browser" for "just above", with its path and
+   what its button does, and nothing more.
 
    In a run begun before 0.11.0 the look left `look.md` and no
    `today.json`. Leave `today`, `answers` and `notInRun` out; the page

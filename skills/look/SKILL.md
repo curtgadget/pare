@@ -64,7 +64,9 @@ starts from something both of you can point at.
    `<Pare root>/shared/surfaces.md`). If it has a picture A, send that first
    and the page under it. In chat say one line: "Here is how it works today,
    with the problems numbered worst first. The decision page will open with
-   it." The builder refuses a problem with no `what` or no `evidence`: fix
+   it." Say it before Decide starts, even when Decide follows in the same
+   turn: it is what the person reads while the page is made, and with no
+   line a picture opened in a browser arrives unexplained. The builder refuses a problem with no `what` or no `evidence`: fix
    the record, not the page.
 
 5. Do not propose solutions here and do not ask anything. Go on to Decide.
