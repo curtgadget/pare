@@ -6,8 +6,16 @@ goes after it starts, models, settings, changing Pare, and where it stands.
 
 ## The pages
 
-It stops for you twice: at the decision page, and at the preview page. The
-preview shows today and after side by side, then the phases:
+It stops for you twice: at the decision page, and at the preview page.
+
+The decision page opens with Today, the picture the look showed you a few
+minutes earlier: the steps in order, and under each one its numbered
+problems, worst first, each with its evidence and where it is dealt with (a
+question, a choice made for you, or not in this run). A box under it is for
+saying the picture is wrong; Pare corrects it and asks again only the
+questions the correction touches. Then come the questions.
+
+The preview shows today and after side by side, then the phases:
 
 <img src="images/preview-what-changes.png" width="700" alt="A Pare preview page: a summary, a button saying one question needs your answer, today and after paired row by row with problems marked and each step tagged changed, moved or removed, and the build listed as three phases.">
 
@@ -31,6 +39,7 @@ your answers for you to paste back. On a remote machine with no browser, Pare
 asks the same questions as a short numbered list.
 
 To try the pages without installing anything, open
+[`examples/today.html`](../examples/today.html),
 [`examples/decisions.html`](../examples/decisions.html),
 [`examples/look.html`](../examples/look.html) and
 [`examples/preview.html`](../examples/preview.html) in a browser.
@@ -197,6 +206,7 @@ tests/            checks for the pages, the saved record and the browser behavio
 ## Working on Pare
 
 ```sh
+python3 scripts/build_page.py examples/today.json examples/today.html
 python3 scripts/build_page.py examples/decisions.json examples/decisions.html
 python3 scripts/build_page.py examples/preview.json examples/preview.html
 python3 scripts/build_page.py examples/look.json examples/look.html
@@ -245,7 +255,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.10.0.
+Version 0.11.0.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
@@ -287,7 +297,9 @@ skills and built a page, and nobody has finished a run in it.
   run out. A skill stopping when the shared rules are missing. A dropped
   phase in the ChatGPT record. `/pare:status`, used twice. The
   `Pare models` setting. Amending or replacing a run. A whole run in a
-  terminal.
+  terminal. The picture of today opening the decision page, and its note
+  box (0.11.0): one unattended run in a terminal built it, and nobody has
+  answered it yet.
 
 What goes wrong on each real run is fed back in here; see
 [Contributing](../README.md#contributing) to report yours.

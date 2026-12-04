@@ -98,6 +98,12 @@ the data, checks it, and fills the template. If Python is not available, copy
 the template, replace `/*PARE_DATA*/` with the JSON, and replace
 `/*PARE_SCRIPT*/` with the contents of `templates/page.js`.
 
+The look's picture is built the same way from `today.json`, as a today page:
+the steps with each numbered problem under its step, and nothing to answer.
+On the decision page, `"today": "today.json"` makes the same picture open
+the page, with a note box under it and each problem's place in the
+decisions.
+
 The same script builds the hand-over page from the data that
 `scripts/run_state.py handoff --page` writes; see `shared/codex.md`.
 
@@ -108,7 +114,9 @@ ChatGPT the widget shows them inside the page.
 
 In Claude, put the pictures in the chat and the page under them:
 
-1. Make each picture with its letter drawn in a corner: A, B, C.
+1. Make each picture with its letter drawn in a corner: A, B, C. A is
+   kept for the look's own drawing or screenshots, when `today.json` names
+   one; the options then start at B.
 2. Send them with the file-sending tool, in one call, in order. Pictures
    sent this way show as pictures.
 3. In the page data give each option `"picture": "A"` in place of `visual`.
@@ -129,9 +137,12 @@ they have seen the page.
 
 ## Pictures
 
-The same order applies to the look stage's picture: an inline diagram if the
-harness can draw one, otherwise an HTML, SVG or Mermaid file in the run
-folder, otherwise a short indented outline in chat.
+The look stage's picture is the today page, shown as soon as the look is
+ready, by the same surfaces in the same order: a widget, otherwise the full
+page as a file (it has no button, so say only where it is), otherwise a
+short indented outline in chat, each step with its numbered problems under
+it. Its picture A, when there is one, goes in the chat just above it, as
+with any page. The decision page opens with the same picture.
 
 ## What comes back
 
@@ -139,11 +150,15 @@ The page returns plain text in this shape. Ids match `decisions.json`.
 
 ```
 Pare answers: <title>
+Today note: <what they typed under the picture of today>
 d1 = a · <option label> (your pick)
 d2 = b · <option label> (changed from: <label of your pick>)
 d3 = other · note: <what they typed>
 Reopen: <decided-for-you id>, <id>
 ```
+
+The `Today note:` line comes only when something was typed in the box under
+the picture of today.
 
 The preview page returns the same lines under a different heading, with the
 person's answer first:

@@ -217,6 +217,9 @@ you" item; `notInRun: [{problem, why}]` at the top level.
     mark "Removed" removed, `look.md` with them.
   - Open the pull request from `pare/look-picture` into `main`, and report.
     This phase merges nothing and tags nothing.
+  - Changed while building phase 2: `CHANGELOG.md` heads the entry
+    "0.11.0 (unreleased)", because the release date is not known until the
+    merge. The session that hands on sets the date when it tags.
 - Files: `docs/pare/look-picture/` (outcome added, planning files removed).
 - Relies on: the closing steps in `shared/rules.md:124-148`.
 - Done when: the pull request into `main` is open with its checks passing,

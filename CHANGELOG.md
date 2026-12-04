@@ -3,6 +3,15 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.11.0 (unreleased)
+
+The look's picture of today is a record, `today.json`, that the page
+builder draws and checks: each numbered problem sits under its step with
+its evidence. The look shows it as soon as it is ready, and the decision
+page opens with it, each problem saying where it is dealt with. The builder
+refuses a page that leaves a problem out. A note box under the picture
+says when it is wrong, and only the questions it touches are asked again.
+
 ## 0.10.0 (2026-11-29)
 
 A public beta. Repeated batches are handed on like phases, from the recipe.
