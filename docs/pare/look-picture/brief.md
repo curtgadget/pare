@@ -70,3 +70,29 @@ look finishes. The evidence is in `look.md`.
   page.
 - The note under Today comes back in the answer text when something is typed
   in it.
+
+## Outcome
+
+2026-12-03. The look now records today as `today.json`, which the page
+builder draws and checks. The look shows that picture as soon as it is
+ready, and the decision page opens with it: each numbered problem sits
+under its step with its evidence, says where it is dealt with, and a page
+that leaves one out is refused. A note box under it lets the person say the
+picture is wrong. Built in curtgadget/pare#8 (the page) and #9 (the
+stages), held on `pare/look-picture`, and brought to `main` as 0.11.0 by
+the pull request from that branch.
+
+Changed during the build:
+
+- The changelog entry was headed "0.11.0 (unreleased)" in phase 2, since
+  the release date is only known at the tag. The session that hands on
+  sets it then.
+- Sending answers from the chat widget was first tried for real in Ian's
+  own run, not in phase 1, because a build session cannot see or press its
+  own widget.
+- Ian's run found the decision page still refers to a picture above it for
+  screenshots and option pictures. He judged that acceptable; nothing was
+  changed for it.
+
+Waiting outside the run: the merge into `main`, the `v0.11.0` tag and the
+release, on Ian's yes; then Ian's Pare folder goes back to `main`.
