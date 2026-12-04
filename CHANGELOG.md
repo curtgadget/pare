@@ -3,7 +3,7 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
-## 0.11.0 (unreleased)
+## 0.11.0 (2026-12-03)
 
 The look's picture of today is a record, `today.json`, that the page
 builder draws and checks: each numbered problem sits under its step with
