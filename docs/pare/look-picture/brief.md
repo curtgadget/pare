@@ -24,6 +24,7 @@ look finishes. The evidence is in `look.md`.
 | How the person says the picture is wrong | A note box under Today, sent with the answers; the record is corrected and only the decisions the correction touches are asked again | Ian, on Pare's pick |
 | How this reaches people | Held on one branch until Ian has done a run with it, then released before the announcement | Ian, on Pare's pick |
 | Who merges each phase into `pare/look-picture` | The session that hands the phases on, on Ian's yes there; the hand-on rule against merging into a branch other than `main` is set aside for this branch only | Ian, 2026-12-03, on the preview page, on Pare's pick |
+| Ian's run on the branch | Good. A look-first run on real work in the desktop app, with Pare read from the branch: the picture of today showed in the chat when the look finished, the decision page opened with Today, picture A was sent again just above it, and the chat line named the worst problem. The decision page still refers to a picture above it for screenshots and option pictures, which Ian finds acceptable. Nothing to fix before release | Ian, 2026-12-03 |
 | Size | Medium: two reviewers read the plan once | Pare |
 | The look's record | One data file, `today.json`: steps, and numbered problems with what is wrong, evidence, and checked or not. Replaces `look.md`. Named so it is not confused with `examples/look.json`, the example of a decision about a visual style | Pare |
 | The chat line with the decision page | Names the worst problem | Pare |
