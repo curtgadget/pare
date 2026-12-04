@@ -29,9 +29,11 @@ them that as a picture, and asks once.
    - **change**: the difference in a few words, such as "Setup goes from five
      screens to two."
    - **today** and **after**: the same steps in the same order, because the
-     page pairs them row by row. Reuse the Look stage's picture for today,
-     with its problems. In after, mark each step `new`, `changed`, `moved`,
-     `removed` or `same`. Use small visuals where the change is about how
+     page pairs them row by row. Copy today from the look's record,
+     `today.json`: each step's `label` and `note`, and as its `problem` the
+     numbered problems on that step, joined ("1 · what; 3 · what"). In a
+     run begun before 0.11.0, take them from `look.md`. In after, mark
+     each step `new`, `changed`, `moved`, `removed` or `same`. Use small visuals where the change is about how
      something looks. For work judged by looking, the first "after" step
      carries the picture of the direction the person chose.
    - **phases**: one entry per phase of `plan.md`: its name, what people get

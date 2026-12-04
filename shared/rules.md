@@ -107,7 +107,7 @@ work gets its own folder, so nothing is overwritten.
 | --- | --- | --- | --- |
 | `brief.md` | decide | What and why, decisions, what was turned down | Kept, with an outcome added |
 | `reading-list.md` | look | The files worth reading, one line each on why | Removed |
-| `look.md`, sometimes `look.html` | look | How things are today: the steps and the numbered problems | Removed |
+| `today.json` (`look.md` in runs begun before 0.11.0) | look | How things are today: the steps and the numbered problems | Removed |
 | `decisions.json` | decide | The decision page's data | Removed |
 | `plan.md` | plan | The build plan, in phases | Removed |
 | `check.md` | check | What the reviewers found and what was done about it | Removed |

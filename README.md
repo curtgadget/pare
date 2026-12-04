@@ -5,7 +5,7 @@ it. It shows you how things work today, puts every decision on one page with
 its recommended answer already picked, has the plan checked by fresh eyes, and
 shows you what will change before any code is written.
 
-**Public beta (0.10).** Pare has been shaped by about twenty-five real runs,
+**Public beta (0.11).** Pare has been shaped by about twenty-five real runs,
 all by one person and nearly all in the Claude desktop app. If your first run
 goes wrong, that is the most useful thing you can
 [tell us](https://github.com/curtgadget/pare/issues/new?template=bug.yml).
@@ -40,8 +40,9 @@ You start it with what you want:
 ```
 
 Your agent doesn't start writing code. It first looks at how that part of your
-product works today and shows it to you as one picture, with the problems
-marked on it.
+product works today and shows it to you as one picture, each problem numbered
+on its step with its evidence. The same picture opens the decision page,
+and each problem says which question deals with it.
 
 Then it asks what only you can decide, all on one page. Every question already
 has its recommended answer selected, with the reason beside it, so you change
@@ -128,7 +129,8 @@ Start a new conversation, then use `/start`. To update, run
 
 1. **start**: Sizes the job and runs the stages below in order. For a small
    job it tells you to skip Pare and just build.
-2. **look**: One picture of how things work today, with the problems marked.
+2. **look**: One picture of how things work today, each problem numbered
+   with its evidence. It opens the decision page.
 3. **decide**: The decision page. Your recommended answers are already
    selected; the small calls are made for you and listed.
 4. **plan**: A short plan in phases: what each changes, the exact words
