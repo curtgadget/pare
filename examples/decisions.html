@@ -42,6 +42,26 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare .p-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--p-soft);color:var(--p-ink);white-space:nowrap}
 .pare .p-gone .p-chip{color:var(--p-ink2)}
 .pare .p-problem{color:var(--p-warn)}
+.pare .p-today{margin-top:20px;padding:18px 18px 16px;border-radius:12px;background:var(--p-soft)}
+.pare .p-today h2{font-size:17px;margin:0 0 2px}
+.pare ol.p-steps{list-style:none;margin:14px 0 0;padding:0}
+.pare .p-step{position:relative;max-width:none;padding:0 0 14px 24px}
+.pare .p-step::before{content:"";position:absolute;left:5px;top:18px;bottom:0;width:2px;background:var(--p-line)}
+.pare .p-step:last-child{padding-bottom:4px}
+.pare .p-step:last-child::before{display:none}
+.pare .p-step::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--p-ink2);background:var(--p-soft);box-sizing:border-box}
+.pare .p-step.p-hurt::after{border-color:var(--p-warn);background:var(--p-warn)}
+.pare ul.p-probs{list-style:none;margin:0;padding:0}
+.pare .p-prob{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;max-width:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--p-card)}
+.pare .p-pn{width:24px;height:24px;border-radius:50%;background:var(--p-warn);color:var(--p-card);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.pare .p-what{font-weight:500;max-width:38em}
+.pare .p-unchecked{font-weight:500;color:var(--p-ink)}
+.pare .p-dealt{font-size:14px;color:var(--p-pick);margin-top:4px;max-width:38em}
+.pare .p-ans{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;border:1px solid var(--p-warn);color:var(--p-warn);font-size:12px;font-weight:500}
+.pare .p-row .p-ans{margin-left:6px}
+.pare .p-tnote{margin-top:12px;padding-top:12px;border-top:1px solid var(--p-line)}
+.pare .p-tnote label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.pare .p-tnote textarea{display:block;width:100%}
 .pare ol.p-phases{list-style:none;margin:0;padding:0}
 .pare ol.p-phases>li{border-top:1px solid var(--p-line);max-width:none}
 .pare .p-ph{display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;column-gap:10px;align-items:start;padding:11px 0;min-height:44px;color:inherit}
@@ -108,7 +128,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 @media (max-width:480px){.pare .p-act{padding:18px 16px 20px}.pare h1{font-size:23px}}
 </style>
 <div class="pare" id="pare"></div>
-<script type="application/json" id="pare-data">{"title": "Reading list app: first-run setup", "intro": "My picks are already selected. Change only the ones you disagree with, then send.", "decisions": [{"id": "d1", "question": "When should a new person's first book be saved?", "context": "Today nothing is saved until the last setup screen, so anyone who quits early starts again from nothing.", "options": [{"id": "a", "label": "As soon as they pick it", "detail": "Quitting early loses nothing. One more save for the server.", "recommended": true, "why": "A third of new people quit before the last screen, and this is the only option that keeps their work."}, {"id": "b", "label": "At the end of setup", "detail": "Works as it does today. Nothing to build."}]}, {"id": "d2", "question": "How many setup screens should there be?", "previously": "In March you chose five screens, to introduce every feature up front. Since then the numbers show most people leave on screen three.", "options": [{"id": "a", "label": "Two", "detail": "Pick a book, set a reminder. Everything else is found later.", "recommended": true, "why": "Shortest path to the one thing people came for.", "visual": "<svg viewBox='0 0 120 36' width='120' height='36' role='img' aria-label='Two screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}, {"id": "b", "label": "Three", "detail": "Adds the reading-goal screen. About ten more seconds.", "visual": "<svg viewBox='0 0 120 36' width='120' height='36' role='img' aria-label='Three screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='58' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}, {"id": "c", "label": "Keep all five", "detail": "No change. The drop-off on screen three stays.", "visual": "<svg viewBox='0 0 150 36' width='150' height='36' role='img' aria-label='Five screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='58' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='86' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='114' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}]}, {"id": "d3", "question": "What should the reminder say on the lock screen?", "context": "This one is taste. I have no strong view.", "options": [{"id": "a", "label": "\"Ten minutes with your book?\"", "detail": "A question. Softer."}, {"id": "b", "label": "\"Time to read\"", "detail": "Shorter. More like an alarm."}]}], "decided": [{"id": "m0", "what": "This is a medium job: two reviewers will read the plan once.", "why": "It has real choices, but it is on familiar ground and touches no stored data or sign-in. Files are kept in docs/pare/first-run."}, {"id": "m1", "what": "The reminder defaults to 8pm.", "why": "It is the most common time people already choose, and they can change it on the same screen."}, {"id": "m2", "what": "Setup screens keep the existing Back button.", "why": "Nothing in this change affects it."}], "_pare_page_key": "55a8cb4fa3e2e4a7cb69aed5c4acd07d6e43c85f7580cabf55f6d1c49ecb1f50"}</script>
+<script type="application/json" id="pare-data">{"title": "Reading list app: first-run setup", "intro": "My picks are already selected. Change only the ones you disagree with, then send.", "today": {"title": "Reading list app: first-run setup today", "steps": [{"id": "welcome", "label": "Welcome"}, {"id": "pick", "label": "Pick a book", "note": "Nothing saved yet"}, {"id": "goal", "label": "Reading goal"}, {"id": "tour", "label": "Feature tour"}, {"id": "reminder", "label": "Reminder", "note": "Everything saved here"}], "problems": [{"n": 1, "step": "goal", "what": "Most people quit setup on this screen.", "evidence": "52 of every 100 new people leave here, more than all the other screens together (setup funnel, last 30 days).", "checked": true}, {"n": 2, "step": "reminder", "what": "Nothing is saved before this last screen, so quitting earlier loses the book they picked.", "evidence": "The save runs only from this screen's Done button.", "checked": true}, {"n": 3, "step": "reminder", "what": "The phone asks to allow notifications before the app says why.", "evidence": "Store reviews mention it; how many tap Don't Allow is not recorded.", "checked": false}]}, "decisions": [{"id": "d1", "question": "When should a new person's first book be saved?", "answers": [2], "context": "Today nothing is saved until the last setup screen, so anyone who quits early starts again from nothing.", "options": [{"id": "a", "label": "As soon as they pick it", "detail": "Quitting early loses nothing. One more save for the server.", "recommended": true, "why": "A third of new people quit before the last screen, and this is the only option that keeps their work."}, {"id": "b", "label": "At the end of setup", "detail": "Works as it does today. Nothing to build."}]}, {"id": "d2", "question": "How many setup screens should there be?", "answers": [1], "previously": "In March you chose five screens, to introduce every feature up front. Since then the numbers show most people leave on screen three.", "options": [{"id": "a", "label": "Two", "detail": "Pick a book, set a reminder. Everything else is found later.", "recommended": true, "why": "Shortest path to the one thing people came for.", "visual": "<svg viewBox='0 0 120 36' width='120' height='36' role='img' aria-label='Two screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}, {"id": "b", "label": "Three", "detail": "Adds the reading-goal screen. About ten more seconds.", "visual": "<svg viewBox='0 0 120 36' width='120' height='36' role='img' aria-label='Three screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='58' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}, {"id": "c", "label": "Keep all five", "detail": "No change. The drop-off on screen three stays.", "visual": "<svg viewBox='0 0 150 36' width='150' height='36' role='img' aria-label='Five screens'><rect x='2' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='30' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='58' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='86' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><rect x='114' y='4' width='22' height='28' rx='4' fill='none' stroke='currentColor'/><\/svg>"}]}, {"id": "d3", "question": "What should the reminder say on the lock screen?", "context": "This one is taste. I have no strong view.", "options": [{"id": "a", "label": "\"Ten minutes with your book?\"", "detail": "A question. Softer."}, {"id": "b", "label": "\"Time to read\"", "detail": "Shorter. More like an alarm."}]}], "decided": [{"id": "m0", "what": "This is a medium job: two reviewers will read the plan once.", "why": "It has real choices, but it is on familiar ground and touches no stored data or sign-in. Files are kept in docs/pare/first-run."}, {"id": "m1", "what": "The reminder defaults to 8pm.", "why": "It is the most common time people already choose, and they can change it on the same screen."}, {"id": "m2", "what": "Setup screens keep the existing Back button.", "why": "Nothing in this change affects it."}], "notInRun": [{"problem": 3, "why": "The notification prompt is shared with the rest of the app, so it gets a run of its own."}], "_pare_page_key": "0d01d84b98bd2bc7be11135bd9049d8804ff06b447d1ecbd1b58e65bbec5340d"}</script>
 <script>
 (function(){
   var root=document.getElementById('pare'),data;
@@ -124,7 +144,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
   function count(n,one,many){return n+' '+(n===1?one:many)}
   function icon(path){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
   var DOWN='M8 3v10M4 9l4 4 4-4',RIGHT='M3 8h10M9 4l4 4-4 4';
-  if(!data||(!data.decisions&&!data.phases&&!data.handoff)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
+  if(!data||(!data.decisions&&!data.phases&&!data.handoff&&!data.steps)){root.appendChild(h('p',{cls:'p-muted',text:'Nothing was loaded into this page.'}));return}
   async function deliver(text,out,title){
     if(sending)return;
     sending=true;
@@ -159,13 +179,65 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     start.addEventListener('click',function(){deliver('Pare handoff: '+data.title+'\nRequest: Start phase '+next.phase+' in a fresh chat.\n'+next.prompt,output,'Start phase '+next.phase)});
     root.appendChild(start);root.appendChild(output);return;
   }
-  var isPlan=!!data.phases;
+  var isPlan=!!data.phases,isToday=!data.decisions&&!isPlan&&!!data.steps;
   var decisions=data.decisions||(data.check&&data.check.calls)||[];
   if(document.title==='Pare'&&data.title)document.title=data.title;
   root.appendChild(h('h1',{text:data.title||'Pare'}));
   var lead=data.intro||data.summary;
   if(lead)root.appendChild(h('p',{cls:isPlan?'p-lead':'p-muted',text:lead}));
-  var act=null;
+  var act=null,todayNote=null;
+  function and(ns){return ns.length<2?String(ns[0]):ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1]}
+
+  // Today: the look's record, steps in order with each numbered problem under its step.
+  // On a decision page each problem also says where it is dealt with, and a note box ends it.
+  var rec=isToday?data:(!isPlan&&data.today&&typeof data.today==='object'?data.today:null);
+  if(rec&&Array.isArray(rec.steps)){
+    var onPage=!isToday,problems=Array.isArray(rec.problems)?rec.problems:[],dealt={};
+    if(onPage){
+      decisions.forEach(function(d,n){(d.answers||[]).forEach(function(a){(dealt[a]=dealt[a]||{q:[]}).q.push(n+1)})});
+      (data.decided||[]).forEach(function(m){(m.answers||[]).forEach(function(a){(dealt[a]=dealt[a]||{q:[]}).mine=true})});
+      (data.notInRun||[]).forEach(function(x){(dealt[x.problem]=dealt[x.problem]||{q:[]}).out=x.why});
+    }
+    function where(n){
+      var w=dealt[n],parts=[];if(!w)return '';
+      if(w.q.length)parts.push('Answered by '+(w.q.length===1?'question ':'questions ')+and(w.q));
+      if(w.mine)parts.push('Decided for you, below');
+      if(w.out)parts.push('Not in this run: '+w.out);
+      return parts.join(' · ');
+    }
+    var sec=h('section',{cls:'p-today',id:'pare-today','aria-labelledby':'pare-today-h'});
+    sec.appendChild(h('h2',{id:'pare-today-h',text:'Today'}));
+    sec.appendChild(h('p',{cls:'p-muted',text:'How it works now, with the problems numbered worst first.'}));
+    if(rec.picture)sec.appendChild(h('p',{cls:'p-detail',text:'Picture '+rec.picture+', above this page'}));
+    var steps=h('ol',{cls:'p-steps'});
+    rec.steps.forEach(function(s){
+      var mine=problems.filter(function(p){return p.step===s.id});
+      var li=h('li',{cls:mine.length?'p-step p-hurt':'p-step'},h('span',{cls:'p-label',text:s.label}));
+      if(s.note)li.appendChild(h('p',{cls:'p-detail',text:s.note}));
+      if(mine.length){
+        var ul=h('ul',{cls:'p-probs'});
+        mine.forEach(function(p){
+          var body=h('div',null,h('p',{cls:'p-what',text:p.what}));
+          var ev=h('p',{cls:'p-detail',text:'Evidence: '+p.evidence});
+          if(p.checked===false)ev.appendChild(h('span',{cls:'p-unchecked',text:' Not checked.'}));
+          body.appendChild(ev);
+          var w=onPage?where(p.n):'';
+          if(w)body.appendChild(h('p',{cls:'p-dealt',text:w}));
+          ul.appendChild(h('li',{cls:'p-prob'},h('span',{cls:'p-pn','aria-label':'Problem '+p.n,text:String(p.n)}),body));
+        });
+        li.appendChild(ul);
+      }
+      steps.appendChild(li);
+    });
+    sec.appendChild(steps);
+    if(onPage){
+      todayNote=h('textarea',{id:'pare-today-note',rows:'2',placeholder:'For example: step 3 only runs for people who turned on sync'});
+      sec.appendChild(h('div',{cls:'p-tnote'},h('label',{for:'pare-today-note',text:'Anything wrong or missing in this picture?'}),todayNote));
+    }
+    root.appendChild(sec);
+  }
+  if(isToday)return;
+  function answersLine(a,tag){return Array.isArray(a)&&a.length?h(tag||'p',{cls:'p-ans',text:(a.length===1?'Answers problem ':'Answers problems ')+and(a)}):null}
 
   if(isPlan){
     act=h('section',{cls:'p-act',id:'pare-act'});
@@ -259,6 +331,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     var pick=null;(d.options||[]).forEach(function(o){if(o.recommended)pick=o});
     var fs=h('fieldset',{id:'pare-'+d.id});
     fs.appendChild(h('legend',null,decisions.length>1?h('span',{cls:'p-num',text:String(n+1)}):null,h('span',{text:d.question})));
+    if(!isPlan&&rec){var chip=answersLine(d.answers);if(chip)fs.appendChild(chip)}
     if(d.context)fs.appendChild(h('p',{cls:'p-ctx',text:d.context}));
     if(d.previously)fs.appendChild(h('p',{cls:'p-prev',text:'Decided before: '+d.previously}));
     if(d.visual)fs.appendChild(h('div',{cls:'p-visual',html:d.visual}));
@@ -290,7 +363,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     hint.style.marginBottom='10px';root.appendChild(hint);
     data.decided.forEach(function(m){
       var box=h('input',{type:'checkbox',value:m.id});
-      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null);
+      var body=h('span',null,h('span',{text:m.what}),m.why?h('span',{cls:'p-muted',text:' '+m.why}):null,rec?answersLine(m.answers,'span'):null);
       root.appendChild(h('label',{cls:'p-row'},box,body));
       reopen.push({m:m,box:box});
     });
@@ -358,7 +431,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
   function snapshot(){
     return {pageKey:data._pare_page_key,choices:cards.map(function(c){return {id:c.d.id,value:chosen(c),note:c.note.value}}),
       reopen:reopen.filter(function(r){return r.box.checked}).map(function(r){return r.m.id}),
-      save:saveBox?saveBox.checked:null,changeNote:changeNote?changeNote.value:''};
+      save:saveBox?saveBox.checked:null,changeNote:changeNote?changeNote.value:'',todayNote:todayNote?todayNote.value:''};
   }
   function restore(state){
     if(dirty||!state||state.pageKey!==data._pare_page_key||!Array.isArray(state.choices))return;
@@ -370,6 +443,7 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     reopen.forEach(function(r){r.box.checked=Array.isArray(state.reopen)&&state.reopen.includes(r.m.id)});
     if(saveBox&&typeof state.save==='boolean')saveBox.checked=state.save;
     if(changeNote&&typeof state.changeNote==='string')changeNote.value=state.changeNote;
+    if(todayNote&&typeof state.todayNote==='string')todayNote.value=state.todayNote;
     refresh();
   }
   function persist(){
@@ -389,6 +463,8 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
     var bad=null,focus=null,lines=[(isPlan?'Pare plan: ':'Pare answers: ')+(data.title||'')];
     var note=answer==='change first'?changeNote.value.trim():'';
     if(answer)lines.push('Answer: '+answer);
+    var told=todayNote?todayNote.value.trim():'';
+    if(told)lines.push('Today note: '+told);
     cards.forEach(function(c){
       var v=chosen(c),n=c.note.value.trim(),line;
       if(!v){c.err.textContent='Choose an option first.';if(!bad){bad=c.fs;focus=c.fs.querySelector('input[type=radio]')}return}

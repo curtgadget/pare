@@ -15,10 +15,11 @@ read the reasons and change only the answers they disagree with.
 
 1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
-2. Work out the direction you would take, from the picture and the person's
-   goal. Then try to break it before showing it: what is the strongest reason
-   not to do this, what smaller version gets most of the value, what already
-   exists that does the job. Keep what survives.
+2. Work out the direction you would take, from the look's record of today
+   (`today.json` in the run folder) and the person's goal. Then try to
+   break it before showing it: what is the strongest reason not to do
+   this, what smaller version gets most of the value, what already exists
+   that does the job. Keep what survives.
 
 3. Sort every open choice into "decided for you" and "their call", as the
    house rules draw the line. Give each decided item one line: what, and
@@ -78,22 +79,46 @@ read the reasons and change only the answers they disagree with.
    If two decisions depend on each other, say so in the second one's context
    ("this depends on your answer to the one above"), or merge them.
 
-5. Build the page. Write `decisions.json` in the run folder, following
-   `<Pare root>/examples/decisions.json`, then build and show it as
-   `<Pare root>/shared/surfaces.md` describes. In chat say only how many
-   decisions there are, that your picks are already selected, and that they
-   need to change only what they disagree with.
+5. Account for every problem in the record. Each numbered problem is dealt
+   with in one of three places: a decision that chooses how to deal with it,
+   a "decided for you" item that already does, or "not in this run" with one
+   line on why. Give each decision and decided item that deals with problems
+   `"answers": [n, ...]`, and list the rest at the top level as
+   `"notInRun": [{"problem": n, "why": "..."}]`. A problem dropped without a
+   word is a problem the person never hears about again, so the page builder
+   refuses a page that leaves one out.
 
-6. Stop and wait for the answers.
+6. Build the page. Write `decisions.json` in the run folder, following
+   `<Pare root>/examples/decisions.json`, with `"today": "today.json"`, so
+   the page opens with the picture of today. Then build and show it as
+   `<Pare root>/shared/surfaces.md` describes. If the record has a picture
+   A, send it again just before the page, in the one call that also sends
+   any option pictures, which then start at B. In chat say only: "The
+   decision page is just above: <N> decisions, my picks selected. The worst
+   problem it starts from: <problem 1>." Where the page opens in a browser
+   instead, say "open in your browser" for "just above", with its path and
+   what its button does, and nothing more.
 
-7. Apply the answers. Read every note. If the person replies in chat without
+   In a run begun before 0.11.0 the look left `look.md` and no
+   `today.json`. Leave `today`, `answers` and `notInRun` out; the page
+   builds without them.
+
+7. Stop and wait for the answers.
+
+8. Apply the answers. Read the `Today note:` line first, if there is one:
+   it says the picture is wrong. Correct `today.json`, and the `answers` and
+   `notInRun` it moves. Then ask again, in chat with your pick, only the
+   decisions the correction touches, and say in a line which those are. Do
+   not issue a second page for it.
+
+   Then read every other note. If the person replies in chat without
    using the page ("all your picks", "go ahead"), take your pick for anything
    they did not answer, and say which picks you took. Anything under "Reopen"
    becomes an ordinary question in chat, with your pick. If a note changes
    the direction, say what changed in a sentence. Do not issue a second full
    page for it.
 
-8. Write `brief.md`, within budget:
+9. Write `brief.md`, within budget:
 
    ```
    # <name>

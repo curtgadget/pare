@@ -16,7 +16,7 @@ spec.loader.exec_module(pages)
 class PageTests(unittest.TestCase):
     def test_examples_render_on_both_surfaces_without_external_pare_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look"):
+            for name in ("decisions", "preview", "look", "today"):
                 for surface in ("default", "chatgpt"):
                     out = Path(tmp) / f"{name}-{surface}.html"
                     self.assertEqual(pages.main([str(ROOT / f"examples/{name}.json"), str(out), "--surface", surface]), 0)
@@ -27,7 +27,7 @@ class PageTests(unittest.TestCase):
 
     def test_claude_and_chatgpt_share_identical_pare_fragments(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look"):
+            for name in ("decisions", "preview", "look", "today"):
                 source = str(ROOT / f"examples/{name}.json")
                 claude, chatgpt = Path(tmp) / "claude.html", Path(tmp) / "chatgpt.html"
                 self.assertEqual(pages.main([source, str(claude), "--fragment"]), 0)
@@ -64,6 +64,104 @@ class PageTests(unittest.TestCase):
             source.write_text(json.dumps(data))
             pages.main([str(source), str(out), "--surface", "chatgpt"])
             self.assertNotIn(old, out.read_text())
+
+    def decision_page_with_today(self):
+        data = json.loads((ROOT / "examples/decisions.json").read_text())
+        data["today"] = json.loads((ROOT / "examples/today.json").read_text())
+        return data
+
+    def test_today_problem_needs_what_and_evidence(self):
+        for key in ("what", "evidence"):
+            data = json.loads((ROOT / "examples/today.json").read_text())
+            data["problems"][0][key] = " "
+            errors, _, _ = pages.check(data)
+            self.assertTrue(any(key in e for e in errors), errors)
+            page = self.decision_page_with_today()
+            del page["today"]["problems"][1][key]
+            errors, _, _ = pages.check(page)
+            self.assertTrue(any(key in e for e in errors), errors)
+
+    def test_today_steps_and_numbers_must_hold_together(self):
+        data = json.loads((ROOT / "examples/today.json").read_text())
+        self.assertEqual(pages.check(data)[0], [])
+        data["problems"][0]["step"] = "nowhere"
+        self.assertTrue(any("names no step" in e for e in pages.check(data)[0]))
+        data = json.loads((ROOT / "examples/today.json").read_text())
+        data["problems"][0]["n"], data["problems"][1]["n"] = 2, 1
+        self.assertTrue(any("in order" in e for e in pages.check(data)[0]))
+        data = json.loads((ROOT / "examples/today.json").read_text())
+        del data["problems"][2]["checked"]
+        self.assertTrue(any("checked" in e for e in pages.check(data)[0]))
+
+    def test_every_problem_is_accounted_for(self):
+        page = self.decision_page_with_today()
+        self.assertEqual(pages.check(page)[0], [])
+        page["notInRun"] = []
+        errors, _, _ = pages.check(page)
+        self.assertEqual(errors, [errors[0]])
+        self.assertIn("problem 3", errors[0])
+        page["decided"][1]["answers"] = [3]
+        self.assertEqual(pages.check(page)[0], [], "a decided item can account for a problem")
+
+    def test_answers_must_name_a_problem(self):
+        page = self.decision_page_with_today()
+        page["decisions"][2]["answers"] = [4]
+        self.assertTrue(any("answers 4" in e for e in pages.check(page)[0]))
+        page = self.decision_page_with_today()
+        page["notInRun"][0]["problem"] = 9
+        self.assertTrue(any("problem 9" in e for e in pages.check(page)[0]))
+        page = json.loads((ROOT / "examples/decisions.json").read_text())
+        del page["today"], page["notInRun"]
+        self.assertTrue(pages.check(page)[0], "answers with no today name nothing")
+
+    def test_today_path_is_read_beside_the_data_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "run"
+            folder.mkdir()
+            data = json.loads((ROOT / "examples/decisions.json").read_text())
+            (folder / "decisions.json").write_text(json.dumps(data))
+            (folder / "today.json").write_text((ROOT / "examples/today.json").read_text())
+            out = Path(tmp) / "elsewhere" / "page.html"
+            self.assertEqual(pages.main([str(folder / "decisions.json"), str(out), "--fragment"]), 0)
+            html = out.read_text()
+            self.assertIn("Most people quit setup on this screen.", html)
+            self.assertNotIn('"today": "today.json"', html)
+            first = html.split('"_pare_page_key": "')[1].split('"')[0]
+            record = json.loads((folder / "today.json").read_text())
+            record["problems"][0]["what"] = "Most people quit here."
+            (folder / "today.json").write_text(json.dumps(record))
+            self.assertEqual(pages.main([str(folder / "decisions.json"), str(out), "--fragment"]), 0)
+            self.assertNotIn(first, out.read_text(), "a changed picture is a new page")
+
+    def test_missing_today_file_is_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, out = Path(tmp) / "decisions.json", Path(tmp) / "page.html"
+            source.write_text((ROOT / "examples/decisions.json").read_text())
+            self.assertEqual(pages.main([str(source), str(out)]), 1)
+            self.assertFalse(out.exists())
+
+    def test_today_budget_warns(self):
+        data = json.loads((ROOT / "examples/today.json").read_text())
+        self.assertEqual(pages.check(data)[1], [])
+        data["steps"] += [{"id": f"s{i}", "label": f"Step {i}"} for i in range(4)]
+        data["problems"] += [{"n": n, "step": "goal", "what": "Wrong.", "evidence": "Seen.", "checked": True} for n in range(4, 9)]
+        data["problems"][0]["evidence"] += " It has been this way since the first release, and nobody has measured it since."
+        errors, warnings, _ = pages.check(data)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 3, warnings)
+
+    def test_decision_page_without_today_still_builds(self):
+        data = json.loads((ROOT / "examples/decisions.json").read_text())
+        del data["today"], data["notInRun"]
+        for d in data["decisions"]:
+            d.pop("answers", None)
+        errors, _, described = pages.check(data)
+        self.assertEqual(errors, [])
+        self.assertNotIn("today", described)
+        with tempfile.TemporaryDirectory() as tmp:
+            source, out = Path(tmp) / "input.json", Path(tmp) / "out.html"
+            source.write_text(json.dumps(data))
+            self.assertEqual(pages.main([str(source), str(out), "--fragment"]), 0)
 
     def test_invalid_handoff_does_not_render(self):
         errors, _, _ = pages.check({"title": "Run", "handoff": {"phase": 0}})

@@ -42,6 +42,26 @@ body{margin:0;padding:32px 16px 80px;background:#faf9f7;font-family:system-ui,-a
 .pare .p-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--p-soft);color:var(--p-ink);white-space:nowrap}
 .pare .p-gone .p-chip{color:var(--p-ink2)}
 .pare .p-problem{color:var(--p-warn)}
+.pare .p-today{margin-top:20px;padding:18px 18px 16px;border-radius:12px;background:var(--p-soft)}
+.pare .p-today h2{font-size:17px;margin:0 0 2px}
+.pare ol.p-steps{list-style:none;margin:14px 0 0;padding:0}
+.pare .p-step{position:relative;max-width:none;padding:0 0 14px 24px}
+.pare .p-step::before{content:"";position:absolute;left:5px;top:18px;bottom:0;width:2px;background:var(--p-line)}
+.pare .p-step:last-child{padding-bottom:4px}
+.pare .p-step:last-child::before{display:none}
+.pare .p-step::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--p-ink2);background:var(--p-soft);box-sizing:border-box}
+.pare .p-step.p-hurt::after{border-color:var(--p-warn);background:var(--p-warn)}
+.pare ul.p-probs{list-style:none;margin:0;padding:0}
+.pare .p-prob{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;max-width:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--p-card)}
+.pare .p-pn{width:24px;height:24px;border-radius:50%;background:var(--p-warn);color:var(--p-card);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.pare .p-what{font-weight:500;max-width:38em}
+.pare .p-unchecked{font-weight:500;color:var(--p-ink)}
+.pare .p-dealt{font-size:14px;color:var(--p-pick);margin-top:4px;max-width:38em}
+.pare .p-ans{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;border:1px solid var(--p-warn);color:var(--p-warn);font-size:12px;font-weight:500}
+.pare .p-row .p-ans{margin-left:6px}
+.pare .p-tnote{margin-top:12px;padding-top:12px;border-top:1px solid var(--p-line)}
+.pare .p-tnote label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.pare .p-tnote textarea{display:block;width:100%}
 .pare ol.p-phases{list-style:none;margin:0;padding:0}
 .pare ol.p-phases>li{border-top:1px solid var(--p-line);max-width:none}
 .pare .p-ph{display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;column-gap:10px;align-items:start;padding:11px 0;min-height:44px;color:inherit}

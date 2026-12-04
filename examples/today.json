@@ -1,0 +1,50 @@
+{
+  "title": "Reading list app: first-run setup today",
+  "steps": [
+    {
+      "id": "welcome",
+      "label": "Welcome"
+    },
+    {
+      "id": "pick",
+      "label": "Pick a book",
+      "note": "Nothing saved yet"
+    },
+    {
+      "id": "goal",
+      "label": "Reading goal"
+    },
+    {
+      "id": "tour",
+      "label": "Feature tour"
+    },
+    {
+      "id": "reminder",
+      "label": "Reminder",
+      "note": "Everything saved here"
+    }
+  ],
+  "problems": [
+    {
+      "n": 1,
+      "step": "goal",
+      "what": "Most people quit setup on this screen.",
+      "evidence": "52 of every 100 new people leave here, more than all the other screens together (setup funnel, last 30 days).",
+      "checked": true
+    },
+    {
+      "n": 2,
+      "step": "reminder",
+      "what": "Nothing is saved before this last screen, so quitting earlier loses the book they picked.",
+      "evidence": "The save runs only from this screen's Done button.",
+      "checked": true
+    },
+    {
+      "n": 3,
+      "step": "reminder",
+      "what": "The phone asks to allow notifications before the app says why.",
+      "evidence": "Store reviews mention it; how many tap Don't Allow is not recorded.",
+      "checked": false
+    }
+  ]
+}

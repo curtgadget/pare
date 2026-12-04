@@ -20,7 +20,7 @@ function build(name, surface='chatgpt') {
   try {
     const page = await browser.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    const decisions=build('decisions'), preview=build('preview');
+    const decisions=build('decisions'), preview=build('preview'), today=build('today');
     async function show(html, state=null, mode='success') {
       await page.goto('about:blank');
       await page.evaluate(({state,mode})=>{
@@ -69,6 +69,38 @@ function build(name, surface='chatgpt') {
     await page.evaluate(()=>{window.openai.sendFollowUpMessage=async value=>window.calls.push(value);});
     await page.getByRole('button',{name:'Send my answers'}).click();
     assert.equal(await page.evaluate(()=>window.calls.length),2,'Rejected send can be retried');
+    // Today opens the decision page; its note comes back with the answers, through both chat bridges.
+    await show(decisions);
+    assert.equal(await page.locator('#pare-today').evaluate(el=>el.tagName),'SECTION','Today is not a fieldset');
+    assert.equal(await page.evaluate(()=>!!(document.getElementById('pare-today').compareDocumentPosition(document.querySelector('fieldset'))&Node.DOCUMENT_POSITION_FOLLOWING)),true,'Today comes before the decisions');
+    assert.equal(await page.locator('#pare-today .p-prob').count(),3);
+    assert.match(await page.locator('#pare-today').innerText(),/Answered by question 2/);
+    assert.match(await page.locator('#pare-today').innerText(),/Not in this run: /);
+    assert.match(await page.locator('#pare-today').innerText(),/Not checked\./);
+    assert.match(await page.locator('fieldset').first().innerText(),/Answers problem 2/);
+    await chooseAll();
+    await page.getByRole('button',{name:'Send my answers'}).click();
+    assert.doesNotMatch(await page.evaluate(()=>window.calls[0].prompt),/Today note:/,'An empty note sends no line');
+    await page.getByRole('textbox',{name:'Anything wrong or missing in this picture?'}).fill('Step 2 only runs on phones');
+    const todaySaved=await page.evaluate(()=>window.saved.at(-1).modelContent);
+    assert.equal(todaySaved.todayNote,'Step 2 only runs on phones');
+    await page.getByRole('button',{name:'Send my answers'}).click();
+    assert.match(await page.evaluate(()=>window.calls[1].prompt),/\nToday note: Step 2 only runs on phones\n/);
+    await show(decisions,todaySaved);
+    assert.equal(await page.getByRole('textbox',{name:'Anything wrong or missing in this picture?'}).inputValue(),'Step 2 only runs on phones','The note is restored');
+    await show(build('decisions','default'));
+    await page.evaluate(()=>{window.openai=undefined;window.sendPrompt=value=>window.calls.push({prompt:value});});
+    await chooseAll();
+    await page.getByRole('button',{name:'Send my answers'}).click();
+    assert.doesNotMatch(await page.evaluate(()=>window.calls[0].prompt),/Today note:/);
+    await page.getByRole('textbox',{name:'Anything wrong or missing in this picture?'}).fill('The tour can be skipped');
+    await page.getByRole('button',{name:'Send my answers'}).click();
+    assert.match(await page.evaluate(()=>window.calls[1].prompt),/\nToday note: The tour can be skipped\n/,'Claude bridge carries the note');
+    // The today page alone: the picture and nothing to press or type into.
+    await show(today);
+    assert.equal(await page.locator('#pare-today .p-prob').count(),3);
+    assert.equal(await page.locator('button,textarea,input').count(),0,'The today page has no controls');
+    assert.equal(await page.locator('.p-dealt').count(),0,'The today page says nothing about decisions');
     await show(preview);
     await page.getByRole('button',{name:'Change this first',exact:true}).click();
     await page.getByRole('button',{name:'Send this change',exact:true}).click();
@@ -95,7 +127,7 @@ function build(name, surface='chatgpt') {
     assert.equal(await page.evaluate(()=>window.calls.length),0,'Handoff never dispatches on render');
     await page.getByRole('button',{name:'Start phase 1 in a fresh chat'}).click();
     assert.match(await page.evaluate(()=>window.calls[0].prompt),/Request: Start phase 1 in a fresh chat/);
-    for (const [name,content] of [['preview',preview],['decisions',decisions],['look',build('look')],['handoff',fs.readFileSync(html,'utf8')]]) {
+    for (const [name,content] of [['preview',preview],['decisions',decisions],['today',today],['look',build('look')],['handoff',fs.readFileSync(html,'utf8')]]) {
       await show(content);
       if(name==='handoff')await page.locator('summary').click();
       for(const width of [320,360,736]) {
