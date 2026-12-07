@@ -255,7 +255,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.11.0.
+Version 0.11.1.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
