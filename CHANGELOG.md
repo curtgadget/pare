@@ -3,6 +3,12 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.11.1 (2026-12-06)
+
+In Antigravity, a page's card says "Click to open", and the short message
+above it says the card is below. Pare no longer asks the session to open
+the page in the built-in browser itself, which a run skipped.
+
 ## 0.11.0 (2026-12-03)
 
 The look's picture of today is a record, `today.json`, that the page

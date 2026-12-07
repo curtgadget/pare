@@ -40,11 +40,17 @@ it is clicked, so name the card and tell the person to click it. Do not use
 the system's open command, a browser pane or a local server here. Each has
 failed to show the page.
 
-**In Antigravity,** save the page as an artifact: it appears as a card in
-the chat and under Artifacts in the side panel, and opens in the built-in
-browser when clicked. Then open it in that browser yourself, so it is
-already beside the chat. Say so in one line, and also how to reopen it: the
-card, or Artifacts in the side panel.
+**In Antigravity,** save the page as an artifact. It appears as a small
+card below your message, and under Artifacts in the side panel, and shows
+nothing until it is clicked. The card's only words are the summary you give
+the artifact when you save it, so make the summary ask for the click:
+"Click to open: the decision page, 6 decisions, my picks selected", or
+"Click to open: how it works today, 7 problems marked". The card comes
+after all of your message, so keep the message to two or three lines and
+end it with one that names the card and says it is below, such as "Click
+the card below to open the decision page." Do not say the page is above, or
+that you have opened it. Do not embed a whole page in the chat: an inline
+embed clips past a few hundred pixels.
 
 **In a terminal:** open it with the system's command.
 
@@ -126,8 +132,8 @@ In Claude, put the pictures in the chat and the page under them:
 ## While a page is waiting
 
 The page is where the person answers. Show it last, and after it write one
-or two lines at most, saying it is just above. A long message under a page
-pushes it out of sight.
+or two lines at most, saying it is just above (in Antigravity, the card
+below). A long message under a page pushes it out of sight.
 
 If your harness makes you end the turn with a question and buttons, a button
 may only help the person reach the page: "Show the page again", "I can't see
