@@ -31,10 +31,13 @@ and the builder has to decide. Too long, and nobody can hold it.
    chose, and its "Done when" ends with "shown to the person, and they said
    to carry on". Every later phase depends on it.
 
-   Such a plan also ends with a tuning phase, because reactions to the real
-   thing arrive while other phases are still building. It fixes them
-   together, in a fresh session, once the phases they touch have merged. It
-   lists no changes in advance: it works through the tuning list.
+   Whenever `brief.md` chooses a fresh-eyes trial and tuning phase (true by
+   default for look-first runs and any run with a runnable user-facing flow),
+   the plan ends with a final Tuning phase that depends on all phases before
+   it. In a fresh session, it starts by running one fresh-eyes trial of the
+   assembled product cold, then fixes verified trial findings together with
+   any reactions collected on the tuning list in one pull request (or closes
+   the run if both are empty). It lists no code changes in advance.
 
 4. Write `plan.md`:
 
@@ -62,6 +65,14 @@ and the builder has to decide. Too long, and nobody can hold it.
    - Model: the model you suggest for this phase, and why in a few words.
    - Start prompt: one line that begins this phase in a fresh session,
      for example "Build phase 2 of docs/pare/<name>/plan.md".
+
+   ## Trial brief
+   Included whenever the plan ends with a tuning phase. Give concrete launch
+   and setup steps plus one concrete user goal for a fresh tester to try the
+   running product end-to-end cold. Include no persona and no link to
+   `brief.md` (`pare:trial` copies `Turned down` and `Not doing` from
+   `brief.md` inline as exclusions). Leave the section out if there is no
+   tuning phase.
 
    ## Wording
    | Where | Words |

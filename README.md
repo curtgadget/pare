@@ -5,7 +5,7 @@ it. It shows you how things work today, puts every decision on one page with
 its recommended answer already picked, has the plan checked by fresh eyes, and
 shows you what will change before any code is written.
 
-**Public beta (0.11).** Pare has been shaped by about twenty-five real runs,
+**Public beta (0.12).** Pare has been shaped by about twenty-five real runs,
 all by one person and nearly all in the Claude desktop app. If your first run
 goes wrong, that is the most useful thing you can
 [tell us](https://github.com/curtgadget/pare/issues/new?template=bug.yml).
@@ -141,13 +141,18 @@ Start a new conversation, then use `/start`. To update, run
 6. **preview**: One page of today beside after, then the go-ahead.
 7. **build**: One phase per fresh session, checked against its own "done
    when" list. When work is judged by how it looks, the first phase is one
-   real screen, and Pare stops for your reaction before the rest.
+   real screen, and Pare stops for your reaction before the rest. Runs with a
+   runnable user-facing flow end with a tuning phase that starts with one
+   fresh-eyes trial of the assembled product.
 
 **status** works at any point: which phases are built, open, merged or
 waiting, and what can start now. Asking "where are we?" works too.
+**trial** runs one fresh-eyes walkthrough of the running product cold, with
+no code context, at the start of tuning or on its own.
 
 Each stage is its own skill, so you can run one alone: `/pare:decide` whenever
-several decisions need your answer, or `/pare:check` on any plan.
+several decisions need your answer, `/pare:check` on any plan, or `/pare:trial`
+on any runnable build.
 
 <img src="docs/images/preview-what-changes.png" width="700" alt="A Pare preview page: today and after paired row by row with problems marked, and the build listed as three phases.">
 
