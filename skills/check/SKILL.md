@@ -43,9 +43,12 @@ That is worth paying for once.
    `fork_context: false` or `fork_turns: "none"`).
 
    Name the model in every reviewer call: the `Pare reviewer model` if one is
-   set, otherwise the strongest your harness lets you choose. A reviewer
-   left to inherit runs on this session's model, which may be a builder's
-   cheaper one, and a cheaper model is wrong about the code more often.
+   set, otherwise the strongest from `Pare models` or a single-family harness.
+   In a multi-provider harness where neither `Pare reviewer model` nor
+   `Pare models` is set, stay on this session's provider and model rather than
+   guessing a model from another provider. A reviewer left to inherit runs on
+   this session's model, which may be a builder's cheaper one, and a cheaper
+   model is wrong about the code more often.
 
    If the harness has no subagents, say so and skip this stage. Reviewing your
    own plan in the same context is not a fresh read.

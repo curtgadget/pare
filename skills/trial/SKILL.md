@@ -24,8 +24,15 @@ the work ships.
      for the launch/setup steps and user goal, and copy the items under
      `Turned down` and `Not doing` from `brief.md` inline as exclusions.
    - Standalone: build the launch/setup steps, user goal, and any exclusions
-     from the person's prompt. Ask only if the goal or how to launch the
-     product is missing and cannot be seen from the prompt.
+     from the person's prompt. If the repository already has a recent
+     `brief.md` for that feature in the Pare folder, copy its `Turned down` and
+     `Not doing` items inline as exclusions so intentional trade-offs are not
+     reported as bugs. Ask only if the goal or how to launch the product is
+     missing and cannot be seen from the prompt.
+
+   When writing launch and interaction steps for a simulator or browser, prefer
+   fast interaction tools or batched step examples over single-tap cold-start
+   CLI commands (such as one-action Maestro runs per tap).
 
    Pass all three inline in the tester's prompt. Never pass paths to `plan.md`,
    `brief.md`, source files, or git diffs.
@@ -57,8 +64,14 @@ the work ships.
    `fork_context: false` or `fork_turns: "none"`).
 
    Name the model in the call: `Pare reviewer model` if set, otherwise the
-   strongest model the harness lets you choose. If the harness does not let you
-   pick a model, note that in your report.
+   strongest model from `Pare models` or a single-family harness. In a
+   multi-provider harness where neither `Pare reviewer model` nor `Pare models`
+   is set, stay on this session's provider and model rather than guessing a
+   model from another provider. If the harness does not let you pick a model,
+   note that in your report.
+
+   When launching a live UI or simulator trial that may take several minutes,
+   say so in one line so the wait does not look hung.
 
    Run the trial once. Never re-run it in a loop.
 
@@ -68,10 +81,15 @@ the work ships.
      is real; do not invent findings or inspect code as a substitute.
    - For every reported finding, reproduce it yourself against the running
      product before accepting it. Testers can misread output or stumble on
-     something outside scope.
+     something outside scope. Note when a reproduced issue depends on local
+     development flags or missing keys rather than production defaults, so fix
+     priority is clear.
    - Drop false alarms, duplicates, and anything excluded by `Turned down` or
      `Not doing`. Follow up any item on the `Could not run` line yourself if
      this environment can actually run it.
+   - Keep anything the person flagged outside the trial in a separate short
+     "Also flagged by you" note rather than blending it into the tester's
+     numbered findings or 7-finding cap.
 
 6. Write no file in the run folder. A trial leaves no saved report behind.
 
@@ -82,4 +100,8 @@ the work ships.
      alongside the tuning list.
    - Standalone: report the verdict and each verified finding (at most 7, worst
      first, with steps to reproduce and observed evidence)—or the plain
-     `could not run` reason—in chat, then stop without editing code.
+     `could not run` reason—in chat without editing code. When issues are
+     found, end with one recommended next move: offer to fix them directly if
+     all are clear-cut bugs, or recommend starting `pare:start` (or
+     `pare:decide`) seeded from any findings that involve product or UX
+     choices, splitting out mechanical bug fixes if cleaner.

@@ -19,6 +19,10 @@ first time would, without reading the code or knowing how it was built.
 - Launches and drives the running product cold using whatever tools the harness
   already has (shell, browser, simulator), working through the user goal
   end-to-end.
+- Batches routine UI or CLI actions instead of paying full tool startup on
+  every trivial tap or step. Stops once seven findings are confirmed or the
+  core end-to-end path is walked; does not exhaustively repeat identical
+  sub-flows once a pattern is clear.
 - Never reads source code, repository docs, git history, diffs, `plan.md`, or
   `brief.md`. Treat the product as a black box.
 - Never modifies or creates files inside the repository. Temporary outputs

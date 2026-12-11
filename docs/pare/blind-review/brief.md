@@ -47,6 +47,8 @@ Today Pare verifies each build phase against its own "Done when" list, so nobody
 
 ## Outcome
 
-2026-12-11. Added the cold trial contract (`shared/trial-contract.md`) and standalone `trial` skill (`skills/trial/SKILL.md`), broadened the final tuning phase to any run with a runnable user-facing flow (opted in under "decided for you" on the decision page with a `## Trial brief` in the plan), and wired Decide, Plan, Build, Start, house rules, docs, changelog (`0.12.0 (unreleased)`), and all three manifests (`0.12.0`). Built on `pare/blind-review` in curtgadget/pare#12 (phase 1, `9e57ee8`) and phase 2's pull request, which closes this run.
+2026-12-11. Added the cold trial contract (`shared/trial-contract.md`) and standalone `trial` skill (`skills/trial/SKILL.md`), broadened the final tuning phase to any run with a runnable user-facing flow (opted in under "decided for you" on the decision page with a `## Trial brief` in the plan), and wired Decide, Plan, Build, Start, house rules, docs, changelog (`0.12.0 (unreleased)`), and all three manifests (`0.12.0`). Built on `pare/blind-review` in curtgadget/pare#12 (phase 1, `9e57ee8`) and curtgadget/pare#13 (phase 2, `950db6d`), which closed this run.
 
-Waiting outside the run: trying `pare/blind-review` on one real user-facing feature run, then merging to `main` and tagging `v0.12.0` on the person's yes.
+Follow-up after first standalone live trial (2026-12-11, TheraBasics Vision Board Guide on iOS simulator): 6 of 6 cold findings reproduced with zero repo files read, confirming black-box isolation. Tightened `shared/trial-contract.md`, `skills/trial/SKILL.md`, `skills/check/SKILL.md`, and `docs/runs.md` to batch UI actions and cap exploration, stay on the session's provider when no reviewer model is set, pull exclusions from existing feature `brief.md`s, keep user-flagged items separate from the 7-finding cap, note local-dev flag triggers, and always end standalone `pare:trial` with a recommended next move.
+
+Waiting outside the run: trying `pare/blind-review` inside a full Pare run (or deciding this live trial is enough), then merging to `main` and tagging `v0.12.0` on the person's yes.
