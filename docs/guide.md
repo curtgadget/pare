@@ -48,7 +48,11 @@ To try the pages without installing anything, open
 
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
-needs. When the last phase is built, Pare closes the run: it adds the outcome
+needs. Runs with a runnable user-facing flow end with a tuning phase (opted in
+under "decided for you" on the decision page so you can opt out) that starts
+by running `/pare:trial` once cold against the running product before fixing
+verified findings and any tuning list items together. When the last phase is
+built, Pare closes the run: it adds the outcome
 to `brief.md`, the record of what was decided and what was turned down, and
 removes the temporary planning files, which are by then out of date. In
 ChatGPT and Codex the run's record, `run.json`, is kept as well. Everything
@@ -56,7 +60,8 @@ removed is still in version control history. To pick a run up again, run `/pare:
 same work. To see where it stands, run `/pare:status`.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
-decisions need your answer at once, and `/pare:check` will read any plan.
+decisions need your answer at once, `/pare:check` will read any plan, and
+`/pare:trial` runs one fresh-eyes walkthrough cold on any runnable build.
 
 If you change your mind once the build has started, say so. Pare either
 amends the run in place, when what is built still stands, or closes it as
@@ -73,6 +78,7 @@ planning was about a tenth of the tokens, and in the second about a sixth.
 | Look | Any capable model | It gathers and draws |
 | Decide, Plan | The strongest you have | What to recommend, and being right about the existing code |
 | Check | The strongest you have, for the reviewers | They are the safety net |
+| Trial | The strongest you have | One cold pass over the assembled product before tuning |
 | Build | The plan suggests one for each phase | The strongest where a phase sets a look or carries the riskiest assumption, a cheaper one where the plan leaves little to judge |
 
 Every phase names a tier: strongest, middle or cheapest. Where the tool has
@@ -194,9 +200,9 @@ Pare is meant to be taken apart.
 plugin.json       the portable manifest
 adapters/         installers for harnesses with no plugin format (OpenCode)
 docs/             this guide, the run history, each harness, and the README's images
-skills/           start, look, decide, plan, check, preview, build, status
+skills/           start, look, decide, plan, check, preview, build, status, trial
 agents/           the three built-in reviewers
-shared/           house rules, reviewer contract, surfaces, the ChatGPT guide
+shared/           house rules, reviewer and trial contracts, surfaces, the ChatGPT guide
 templates/        the page behind the decision page and the preview page
 scripts/          build_page.py, pack.py, run_state.py, screenshots.py (Python standard library only), recording.cjs
 examples/         sample data for the pages, and the pages built from it
@@ -255,7 +261,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.11.1.
+Version 0.12.0.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
@@ -299,7 +305,8 @@ skills and built a page, and nobody has finished a run in it.
   `Pare models` setting. Amending or replacing a run. A whole run in a
   terminal. The picture of today opening the decision page, and its note
   box (0.11.0): one unattended run in a terminal built it, and nobody has
-  answered it yet.
+  answered it yet. The fresh-eyes trial and broadened tuning phase (0.12.0):
+  dry-run tested on the CLI, not yet run through a real user-facing feature.
 
 What goes wrong on each real run is fed back in here; see
 [Contributing](../README.md#contributing) to report yours.

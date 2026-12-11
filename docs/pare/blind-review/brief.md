@@ -44,3 +44,9 @@ Today Pare verifies each build phase against its own "Done when" list, so nobody
 - `shared/trial-contract.md` and `skills/trial/SKILL.md` exist, install cleanly via `adapters/opencode/install.py`, and pass `scripts/pack.py`, `python3 -m unittest discover -s tests`, and `claude plugin validate .` (where available).
 - On a real user-facing feature run on `pare/blind-review`, Decide lists trial-and-tuning under "Decided for you", Plan writes `## Trial brief` and a final Tuning phase, and Tuning runs one fresh-eyes trial, verifies findings, fixes clear bugs (or closes cleanly), and closes the run without adding a stop.
 - Running `pare:trial` standalone on a branch executes the same contract and returns at most 7 verified findings or a clear "could not run" reason.
+
+## Outcome
+
+2026-12-11. Added the cold trial contract (`shared/trial-contract.md`) and standalone `trial` skill (`skills/trial/SKILL.md`), broadened the final tuning phase to any run with a runnable user-facing flow (opted in under "decided for you" on the decision page with a `## Trial brief` in the plan), and wired Decide, Plan, Build, Start, house rules, docs, changelog (`0.12.0 (unreleased)`), and all three manifests (`0.12.0`). Built on `pare/blind-review` in curtgadget/pare#12 (phase 1, `9e57ee8`) and phase 2's pull request, which closes this run.
+
+Waiting outside the run: trying `pare/blind-review` on one real user-facing feature run, then merging to `main` and tagging `v0.12.0` on the person's yes.
