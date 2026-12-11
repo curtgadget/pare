@@ -175,6 +175,34 @@ class PageTests(unittest.TestCase):
                     self.assertIn(name, archive.namelist())
                 self.assertIsNone(archive.testzip())
 
+    def test_trial_contract_and_skill_packaged_and_installed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack_dir = Path(tmp) / "pack"
+            config_dir = Path(tmp) / "opencode"
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts/pack.py"), "--target", "openai", "--output", str(pack_dir)],
+                check=True,
+            )
+            with zipfile.ZipFile(pack_dir / "pare-openai.zip") as archive:
+                for name in ("shared/trial-contract.md", "skills/trial/SKILL.md"):
+                    self.assertIn(name, archive.namelist())
+                self.assertIsNone(archive.testzip())
+
+            subprocess.run(
+                [sys.executable, str(ROOT / "adapters/opencode/install.py"), "--config-dir", str(config_dir)],
+                check=True,
+            )
+            bundle = (config_dir / "skills" / "pare-start" / "pare").resolve()
+            skill_file = config_dir / "skills" / "pare-trial" / "SKILL.md"
+            contract_file = bundle / "shared" / "trial-contract.md"
+            self.assertTrue(skill_file.is_file())
+            self.assertTrue(contract_file.is_file())
+            skill_text = skill_file.read_text(encoding="utf-8")
+            self.assertNotIn("${CLAUDE_PLUGIN_ROOT}", skill_text)
+            self.assertIn(str(bundle), skill_text)
+            agents = sorted(p.name for p in (config_dir / "agents").iterdir())
+            self.assertEqual(agents, ["pare-build-ready.md", "pare-code-truth.md", "pare-smaller.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

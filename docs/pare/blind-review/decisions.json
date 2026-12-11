@@ -1,0 +1,171 @@
+{
+  "title": "Pare: fresh-eyes trial before tuning",
+  "intro": "My picks are already selected. Change only the ones you disagree with, then send.",
+  "today": "today.json",
+  "decisions": [
+    {
+      "id": "d1",
+      "question": "Where does the fresh-eyes trial sit in the build flow?",
+      "answers": [
+        1,
+        4
+      ],
+      "context": "Today, build, status, handing-on, and run_state.py expect every numbered phase to open and merge a pull request. A trial produces findings, not code.",
+      "options": [
+        {
+          "id": "a",
+          "label": "First step of the tuning phase",
+          "detail": "After feature phases merge, the tuning session spawns one fresh tester, verifies its findings, fixes them with the tuning list, and opens one PR (or closes if clean).",
+          "recommended": true,
+          "why": "Fits PR-backed handing on, status, and run_state.py with zero dummy PRs or new phase types.",
+          "visual": "<svg viewBox='0 0 210 34' width='210' height='34' role='img' aria-label='Phases merge into Tuning phase containing Trial and Fix'><rect x='2' y='6' width='52' height='22' rx='4' fill='none' stroke='currentColor'/><text x='28' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Phases</text><path d='M56 17h12' stroke='currentColor'/><rect x='70' y='3' width='136' height='28' rx='4' fill='none' stroke='currentColor'/><text x='104' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Trial</text><path d='M124 17h10' stroke='currentColor'/><text x='166' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Fix + PR</text></svg>"
+        },
+        {
+          "id": "b",
+          "label": "Separate stage before tuning",
+          "detail": "The home session runs the trial after the last feature phase merges, writes to the tuning list, and only starts tuning if anything was found. Adds orchestration to handing-on and run_state.py.",
+          "visual": "<svg viewBox='0 0 210 34' width='210' height='34' role='img' aria-label='Phases then Trial stage then Tuning phase'><rect x='2' y='6' width='52' height='22' rx='4' fill='none' stroke='currentColor'/><text x='28' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Phases</text><path d='M56 17h10' stroke='currentColor'/><rect x='68' y='6' width='56' height='22' rx='4' fill='none' stroke='currentColor' stroke-dasharray='3 2'/><text x='96' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Trial</text><path d='M126 17h10' stroke='currentColor'/><rect x='138' y='6' width='68' height='22' rx='4' fill='none' stroke='currentColor'/><text x='172' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Tuning PR</text></svg>"
+        },
+        {
+          "id": "c",
+          "label": "Numbered phase with no PR",
+          "detail": "Adds a code-free phase type to plan.md, status, handing-on, and run_state.py that skips git and PR tracking. Most machinery to maintain.",
+          "visual": "<svg viewBox='0 0 210 34' width='210' height='34' role='img' aria-label='Phases then no-PR Trial phase then Tuning phase'><rect x='2' y='6' width='52' height='22' rx='4' fill='none' stroke='currentColor'/><text x='28' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Phases</text><path d='M56 17h10' stroke='currentColor'/><rect x='68' y='6' width='56' height='22' rx='4' fill='none' stroke='currentColor'/><text x='96' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Ph N (no PR)</text><path d='M126 17h10' stroke='currentColor'/><rect x='138' y='6' width='68' height='22' rx='4' fill='none' stroke='currentColor'/><text x='172' y='20' text-anchor='middle' font-size='9' fill='currentColor'>Ph N+1</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "What happens to the bugs the fresh-eyes tester finds?",
+      "answers": [
+        1
+      ],
+      "context": "Plan reviewers in check fix clear-cut issues automatically and ask only on real trade-offs. This choice sets whether the trial adds a new stop.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Verify, fix clear bugs, ask only on trade-offs",
+          "detail": "Tuning reproduces each finding, drops false alarms and out-of-scope items, fixes clear bugs in the tuning PR, and asks only if a fix changes product behavior or reopens a decision.",
+          "recommended": true,
+          "why": "Keeps Pare's two-stop discipline—no extra stop for obvious bugs, while never reversing your decisions silently."
+        },
+        {
+          "id": "b",
+          "label": "Always show the report and wait for a yes",
+          "detail": "Present the verified findings and wait for you to choose which ones to fix. Adds a mandatory stop to every run with a trial."
+        },
+        {
+          "id": "c",
+          "label": "Write to the tuning list and stop",
+          "detail": "Record verified findings without fixing them. Needs another session to resolve what was just found."
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "Which runs get a trial-and-tuning phase by default?",
+      "answers": [
+        2
+      ],
+      "context": "Today only look-first plans get a tuning phase. Pare will make this call and list it under Decided for you so you can opt out (or ask for it).",
+      "options": [
+        {
+          "id": "a",
+          "label": "Any run with a runnable user-facing flow",
+          "detail": "Look-first runs plus any run with screens, CLI, or interactive behavior that can be launched locally. Pure backend, docs, or refactors skip it.",
+          "recommended": true,
+          "why": "Catches cross-phase seams on real features without wasting a trial on internal refactors."
+        },
+        {
+          "id": "b",
+          "label": "Look-first runs only",
+          "detail": "Keep today's trigger for tuning and attach the fresh-eyes trial to it. Regular multi-phase features get no cold walkthrough."
+        },
+        {
+          "id": "c",
+          "label": "Every medium and large run",
+          "detail": "Always add trial-and-tuning unless you opt out. Produces 'could not run' noise on migrations and internal libraries."
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "Should the trial also work on its own as a standalone skill?",
+      "answers": [
+        1
+      ],
+      "context": "Every other Pare stage works alone. Adding a standalone trial skill adds one command (pare:trial / pare-trial) across all four harnesses and the docs.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes, add a standalone trial skill",
+          "detail": "Invoke pare:trial on any branch or finished feature outside a full run, sharing the same trial contract used by tuning.",
+          "recommended": true,
+          "why": "Matches Pare's design where every stage works alone, and lets you test it on existing features right away."
+        },
+        {
+          "id": "b",
+          "label": "No, keep it inside the tuning phase only",
+          "detail": "Smaller surface area—no new skill to install or document. Cannot run a cold trial outside a Pare run."
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "How should this change reach people using Pare?",
+      "context": "Recent Pare changes (like 0.11.0) were held on a feature branch for one real run before merging to main and bumping all three manifests.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Hold on one branch until tried on a real run, then release 0.12.0",
+          "detail": "Merge phases into pare/blind-review, run it once on a real feature, then merge to main and bump all three manifests.",
+          "recommended": true,
+          "why": "Matches Pare's rule of proving changes on real work before shipping to testers."
+        },
+        {
+          "id": "b",
+          "label": "Merge each phase straight to main",
+          "detail": "Simpler git flow, but testers pulling main between phases get half-wired instructions."
+        }
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "id": "m0",
+      "what": "This is a medium job: two reviewers (code-truth, build-ready) will read the plan once.",
+      "why": "Real workflow choices, no stored user data or sign-in. Run folder: docs/pare/blind-review."
+    },
+    {
+      "id": "m1",
+      "what": "Plan writes a short Trial brief section (launch steps, concrete user goal, and brief.md's Not doing list) with no persona and no code reading.",
+      "why": "Already agreed in chat; prevents setup stalls, roleplay fluff, and out-of-scope bug reports.",
+      "answers": [
+        3
+      ]
+    },
+    {
+      "id": "m2",
+      "what": "The tester runs as a fresh general-purpose subagent reading shared/trial-contract.md, not a file under agents/.",
+      "why": "Keeps agents/ strictly read-only across all harnesses (including OpenCode's install.py) while letting the tester launch and drive the app.",
+      "answers": [
+        5
+      ]
+    },
+    {
+      "id": "m3",
+      "what": "Same spending caps as check: run once on the strongest model, at most 7 findings (blockers and majors only, with steps to reproduce), no re-run loop.",
+      "why": "Follows Pare's rule that fresh eyes are spent once and prevents nitpick floods."
+    },
+    {
+      "id": "m4",
+      "what": "Whether a run includes trial-and-tuning is chosen by Pare and listed under Decided for you on the decision page, never asked mid-build.",
+      "why": "Already agreed in chat; preserves Pare's two-stop discipline while allowing opt-out."
+    },
+    {
+      "id": "m5",
+      "what": "If the harness has no subagents or cannot launch the product locally, report 'could not run' with why and carry on with the rest of tuning.",
+      "why": "A missing browser or physical device should never block closing a run."
+    }
+  ]
+}
