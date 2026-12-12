@@ -94,16 +94,18 @@ Here Pare also keeps a small `run.json` beside the plan, so a fresh chat can
 check phase pull requests, branches, tested commits and release holds
 against current facts. Ready for review, allowed to merge and ready to
 release are kept apart: a finished pull request can be ready for review
-while its release is held. This record has not yet been through a whole run.
-`/pare:status` works here as everywhere, and where the record and the code
-host disagree, the code host is right.
+while its release is held. `/pare:status` works here as everywhere, and where
+the record and the code host disagree, the code host is right.
 
 Decision and preview pages share the original Pare design with Claude.
 ChatGPT adds saved-choice restoration and submission through its chat bridge,
-with a copy fallback if submission is unavailable. A **Start phase N in a fresh chat** action sends
-a request back to the current chat. The agent creates the new chat only after
-your explicit request, carrying the plan location and chosen build model.
-The originating chat can continue monitoring an authorized deployment.
+with a copy fallback if submission is unavailable. Pressing **Go ahead and
+build** on the preview page, or reporting a confirmed merge, immediately
+starts each newly unblocked phase in a fresh chat carrying the plan location
+and chosen build model; the **Start phase N in a fresh chat** handoff card is
+used only when `create_thread` is unavailable or a phase was not just
+unblocked by a go-ahead or merge. The originating chat can continue
+monitoring an authorized deployment.
 
 See [the Codex workflow](../shared/codex.md) for ledger commands and recovery,
 and [compatibility checks](codex-validation.md) for what is tested.
@@ -261,7 +263,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.12.0.
+Version 0.12.1.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means

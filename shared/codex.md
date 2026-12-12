@@ -14,7 +14,7 @@ tool an earlier chat used, does not show that you have it now.
 | --- | --- |
 | Start | Picking up a run: bring the record up to date before trusting the run folder. A stale folder does not show that a merged phase is unbuilt. |
 | Plan | In "Shipping", keep apart: work accepted, ready for review, may merge, may release. Give each hold the condition that clears it. Create the record once the plan has settled. |
-| Preview | On go-ahead, check the record against the approved plan and offer the fresh chat once (see "Starting the next chat"). Agreeing to the plan is not asking for a chat. |
+| Preview | On go-ahead ("Go ahead and build"), check the record against the approved plan and immediately start phase 1 (and any parallel `Depends on: none` phases) via `create_thread` when available; fall back to the handoff card only when `create_thread` is unavailable. Go-ahead authorizes starting phase 1 only, never merging or releasing. |
 | Build | Before: bring the record up to date. After: save the phase's facts, the commit tested, the checks still to run and who is watching any rollout. A finished build is not a finished release. |
 
 ## The record
@@ -117,19 +117,26 @@ consent into a page's saved defaults or another agent's message.
 
 Only after bringing the record up to date:
 
+- When the person presses **"Go ahead and build"** on the preview page, or
+  reports a merge (**"Phase N merged"**, **"merged"**) that you confirm on
+  the code host, that message authorizes starting every newly unblocked phase
+  in a fresh chat immediately via `create_thread`—do not stop for a separate
+  handoff card. Run `scripts/run_state.py handoff <run>/run.json --phase N`
+  to generate the exact prompt, then call `create_thread` directly.
+- Use the handoff page (`--page`) only when `create_thread` is unavailable,
+  or when phases are ready without a fresh go-ahead or merge report from the
+  person:
+
 ```sh
 python3 <Pare root>/scripts/run_state.py handoff <run>/run.json --phase 2 --page <scratch>/handoff.json
 python3 <Pare root>/scripts/build_page.py <scratch>/handoff.json <scratch>/handoff.html --surface chatgpt
 ```
 
-Show the page with the visualize skill. Its button sends a request back to
-this chat. It creates, merges and releases nothing. With no page, offer the
-same once in text, with the prompt the script wrote.
-
-When the person asks for a fresh chat, by the button or in words, start it
-with `create_thread` if you have it; only otherwise give them the prompt to
-paste. Do not keep offering after a yes. A reviewer subagent is never the
-person's build chat.
+Show that fallback page with the visualize skill (its button sends a request
+back to this chat; it creates, merges and releases nothing). With no page and
+no `create_thread`, give the prompt to paste in text. Do not keep offering
+after a start. A reviewer subagent is never the person's build chat.
+Starting a chat never authorizes merging, releasing, or external delivery.
 
 Before creating it:
 
