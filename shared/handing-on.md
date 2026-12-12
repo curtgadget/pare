@@ -11,11 +11,25 @@ start now: every phase whose dependencies have merged and that the
 "Alongside" column lets run beside the ones still open. Then do the first
 of these that applies:
 
-1. Phases can start now. Offer them, and start them when the person says
-   so, never before.
+1. Phases can start now.
+   - If the person just approved the plan ("Go ahead and build") or just
+     reported a merge ("Phase 1 merged", "merged") and you have verified on
+     the code host that every dependency actually merged, **start every newly
+     unblocked phase immediately** where the harness can open a real or
+     watchable session (Claude desktop, ChatGPT/Codex with `create_thread`,
+     Antigravity)—do not stop for a second yes. Say in one line what was
+     confirmed and what started.
+   - In a terminal harness (where only a hidden background helper is
+     available), hand over the start prompt(s) and offer a helper instead of
+     spawning one silently.
+   - If phases became ready without a fresh go-ahead or merge message from the
+     person (for example on a live status check), offer them and start them
+     when the person says so.
 2. A pull request is open, and its merge would let phases start. Make the
    offer in "Merging from here", or one from "Where that offer does not
-   fit". Such a turn never ends with nothing to press.
+   fit". Such a turn never ends with nothing to press. Never auto-merge or
+   auto-release, and while a look-first phase 1 pull request is still open,
+   wait for the person's look before merging or starting later phases.
 3. Nothing has changed that the person can act on. Say so in one line. Do
    not retell the report: they can read it where it was written.
 
@@ -72,8 +86,11 @@ session merge; or the "Shipping" line or the project says this phase merges
 alone or waits on something (a database change, a deploy still running, a
 release, someone else's yes); or it would merge into anything but the main
 branch the plan names. End with "Merged, start phases 3 and 4". When the
-person presses it, check that the pull request has merged before starting
-anything, and say so if it has not.
+person presses it—or replies "merged" / "Phase N merged"—check on the code
+host that the pull request has really merged first; if it has not, say so and
+start nothing; if it has, immediately start the newly unblocked phases where
+the harness can open a visible session (or hand over the start prompt in a
+terminal).
 
 ## Batches from a recipe
 

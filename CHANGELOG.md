@@ -3,6 +3,16 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.12.1 (2026-12-12)
+
+Pressing **Go ahead and build** on the preview page, or reporting a merge
+confirmed on the code host, now immediately starts each newly unblocked phase
+where the harness can open a visible session (Claude desktop, ChatGPT/Codex
+with `create_thread`, Antigravity), removing the extra confirmation turn.
+Terminal harnesses still hand over the start prompt instead of silently
+spawning a hidden background helper. Never auto-merges or auto-releases, and
+still waits for your look while a look-first phase 1 pull request is open.
+
 ## 0.12.0 (2026-12-12)
 
 A fresh-eyes trial before tuning, and standalone as `/pare:trial`
