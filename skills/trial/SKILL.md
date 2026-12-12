@@ -30,9 +30,16 @@ the work ships.
      reported as bugs. Ask only if the goal or how to launch the product is
      missing and cannot be seen from the prompt.
 
-   When writing launch and interaction steps for a simulator or browser, prefer
-   fast interaction tools or batched step examples over single-tap cold-start
-   CLI commands (such as one-action Maestro runs per tap).
+   Start the app or local dev server yourself before spawning the tester (when
+   the product needs one) and confirm which browser, simulator, or CLI driver
+   works in this session. Pass the live URL, booted device, and working command
+   in the launch steps so the tester does not stall guessing how to open a
+   browser or start the server. When writing interaction steps for a simulator
+   or browser, prefer fast interaction tools or batched step examples over
+   single-tap cold-start CLI commands (such as one-action Maestro runs per
+   tap). If a secondary device, viewport, or posture cannot be driven here
+   (such as a folded simulator posture), note that upfront in the launch steps
+   so the tester records it under `Could not run` instead of retrying.
 
    Pass all three inline in the tester's prompt. Never pass paths to `plan.md`,
    `brief.md`, source files, or git diffs.
@@ -71,7 +78,12 @@ the work ships.
    note that in your report.
 
    When launching a live UI or simulator trial that may take several minutes,
-   say so in one line so the wait does not look hung.
+   say so in one line so the wait does not look hung. If the tester makes no
+   progress or hangs on a browser or permission prompt for several minutes
+   (roughly 5–10 minutes or 2–3 failed waits with no activity), interrupt it
+   rather than polling indefinitely and record `Verdict: could not run` with
+   why. Never re-run a timed-out trial, and never count an interrupted trial or
+   your own verification as a cold trial pass.
 
    Run the trial once. Never re-run it in a loop.
 

@@ -211,6 +211,18 @@ class RunStateTests(unittest.TestCase):
         saved = run.write(self.path, self.state, expected=0)
         self.assertEqual(run.load(self.path)["phases"][0]["dropped_reason"], saved["phases"][0]["dropped_reason"])
 
+    def test_validate_succeeds_after_run_closes_without_plan(self):
+        run.write(self.path, self.state)
+        (self.path.parent / "plan.md").unlink()
+        (self.path.parent / "brief.md").write_text("# Run\n\n## Outcome\nClosed.\n")
+        self.assertEqual(run.main(["validate", str(self.path)]), 0)
+
+    def test_validate_still_fails_when_plan_missing_on_open_run(self):
+        run.write(self.path, self.state)
+        (self.path.parent / "plan.md").unlink()
+        (self.path.parent / "brief.md").write_text("# Run\n\n## Decisions\nOpen.\n")
+        self.assertEqual(run.main(["validate", str(self.path)]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

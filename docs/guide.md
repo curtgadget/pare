@@ -278,17 +278,23 @@ skills and built a page, and nobody has finished a run in it.
   page in five runs answered from the page. A model suggested per phase,
   and phases marked to run side by side. The tuning phase. Handing a phase
   on. Closing a run. A run started from inside another.
-- **Ran once in ChatGPT desktop:** one run of four phases, all merged, with
-  three fresh reviewers and both pages answered in the chat, before the
-  saved record existed. See [validation details](codex-validation.md).
-- **Ran once in Antigravity:** a two-phase feature, both phases merged, on a
-  Gemini model. Its first reviewers crashed and the page card was easy to
-  miss; both are addressed and not yet tried again.
+- **Proven in ChatGPT desktop:** two full runs on real work — a four-phase
+  phone feature (November 2026) and a seven-phase web/video feature (December
+  2026, 0.12.0) exercising the maintained `build_page.py` widgets, `run.json`
+  across 52 revisions, fresh reviewers, and Phase 7 closeout. See
+  [validation details](codex-validation.md).
+- **Proven in Antigravity:** two full runs on real work on Gemini models — a
+  two-phase phone feature (November 2026) and a four-phase look-first
+  redesign (December 2026, 0.12.0) with the new `today.json` decision page,
+  "Click to open" artifact cards, parallel Phases 2 & 3, and a Phase 4 cold
+  fresh-eyes trial that caught and fixed three real majors.
 - **Loads in Claude Code in a terminal:** a dry run with nobody there went
   from `/pare:start` to an accepted go-ahead on 29 November 2026. Nothing
   was built.
-- **Loads in Codex CLI and OpenCode:** each ran the decide stage once,
-  unattended, up to the built page.
+- **Loads in Codex CLI and OpenCode:** Codex CLI ran the decide stage once,
+  unattended, up to the built page. OpenCode built a full two-phase run on
+  Pare itself (`blind-review`) and ran a standalone live `pare-trial` on a
+  phone app (6/6 real bugs reproduced).
 - **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.
@@ -303,10 +309,7 @@ skills and built a page, and nobody has finished a run in it.
   run out. A skill stopping when the shared rules are missing. A dropped
   phase in the ChatGPT record. `/pare:status`, used twice. The
   `Pare models` setting. Amending or replacing a run. A whole run in a
-  terminal. The picture of today opening the decision page, and its note
-  box (0.11.0): one unattended run in a terminal built it, and nobody has
-  answered it yet. The fresh-eyes trial and broadened tuning phase (0.12.0):
-  dry-run tested on the CLI, not yet run through a real user-facing feature.
+  terminal. The note box under Today (0.11.0) when the picture is wrong.
 
 What goes wrong on each real run is fed back in here; see
 [Contributing](../README.md#contributing) to report yours.
