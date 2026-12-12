@@ -12,6 +12,7 @@ are started, and where the decision page is shown.
 | Start a run | `/pare:start` | pick the Pare skill, or ask for it by name | mention `@pare-start` | `/start` |
 | Stage names | `pare:look`, `pare:decide`, ... | `pare:look`, `pare:decide`, ... | `pare-look`, `pare-decide`, ... | `look`, `decide`, ... |
 | Reviewers | named subagents `pare:code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` | named read-only subagents `pare-code-truth`, ... | a general-purpose subagent told to read `agents/<name>.md` |
+| Trial | general-purpose subagent reading `shared/trial-contract.md` (`/pare:trial`) | general-purpose subagent with no history reading `shared/trial-contract.md` (`pare:trial`) | general-purpose subagent reading `shared/trial-contract.md` (`pare-trial`) | general-purpose helper reading `shared/trial-contract.md` (`trial`) |
 | Decision page | in the desktop app, inside the chat, and Send returns the answers. A page there cannot carry embedded pictures, so they are sent into the chat first, lettered, and the page under them names each one. In a terminal, a file opened in the browser, answers pasted back. | inside the chat when the visualize skill and submission bridge are available; otherwise a browser page with answers pasted back. | a file opened in the browser, answers pasted back | an artifact that opens in the built-in browser, answers pasted back |
 | Needs | nothing extra | a local executor (it reads files and runs Python) | Python 3 for the installer | Python 3 and Git |
 
@@ -31,13 +32,13 @@ Pare's skills and built a page; nobody has finished a run in it.
 | --- | --- | --- |
 | Claude desktop app | proven | About twenty-five runs on real work, more than 100 phases, on three models. Both pages shown inside the chat and answered there; reviewers run as named subagents. The runs are in [`docs/runs.md`](runs.md). |
 | Claude Code in a terminal | loads | On 2026-11-29 a dry run in Claude Code 2.1.314 (`claude -p`, a throwaway to-do project, a medium job), with nobody able to answer a permission prompt, went from `/pare:start` through the decision page, a two-phase plan, two fresh reviewers and the preview page to an accepted go-ahead in three turns, with each page's own answer text pasted back. Nothing was built. Making a temporary folder outside the project needs an approval there; with nobody to give one, the pages were built into a folder inside the project that git ignores, and the run said so. |
-| ChatGPT desktop | ran once | A four-phase feature in a phone app, started on 17 November 2026; the fourth phase merged on 18 November. Three fresh reviewers on gpt-6.2-astra, both pages answered in the chat. It used run-specific widgets and came before the saved run record, so neither the maintained page renderer nor `run.json` went through it. See [Codex validation](codex-validation.md). |
-| Antigravity | ran once | A two-phase feature in a phone app, 21 November 2026, both phases merged and the run closed, on the session's Gemini model. The first two reviewer helpers crashed because they were built from the reviewer files' Claude tool names, and the person found the page card easy to miss; both are addressed and not yet tried again. |
+| ChatGPT desktop | proven | Two whole runs on real work: a four-phase phone feature (17–18 November 2026) and a seven-phase web and video feature (11–12 December 2026, 0.12.0) through the maintained `build_page.py` widgets, `run.json` (52 revisions), fresh reviewers, and a Phase 7 trial/closeout. See [Codex validation](codex-validation.md). |
+| Antigravity | proven | Two whole runs on real work on Gemini models: a two-phase phone feature (21 November 2026) and a four-phase look-first layout redesign (11 December 2026, 0.12.0) with `today.json`, `decisions.json`, `preview.json`, parallel Phases 2 & 3, and a Phase 4 cold trial that caught and fixed three real majors. |
 | Codex CLI | loads | Version 0.166, bundled with ChatGPT desktop: skills listed as `pare:<stage>`, and the decide stage ran once unattended up to the built page, choosing the inside-the-chat surface. Send was not pressed and no reviewer was run. |
-| OpenCode | loads | Version 1.19 (loading also checked on 1.2): skills listed as `pare-<stage>` and the three reviewers as read-only subagents. The decide stage ran once unattended up to the built page and opened it with `open`; no answers were pasted back and no reviewer was run. |
+| OpenCode | loads | Version 1.19 (loading also checked on 1.2): skills listed as `pare-<stage>` and the three reviewers as read-only subagents. Ran a full Pare planning-and-build run on Pare itself (`blind-review`, 2 phases) and a standalone live `pare-trial` on a phone app (6/6 real bugs reproduced). |
 
-Last checked 2026-11-29. The Codex CLI and OpenCode lines were one unattended
-run of the decide stage each, on OpenAI models, in a throwaway project.
+Last checked 2026-12-12. The Codex CLI line was one unattended
+run of the decide stage, on OpenAI models, in a throwaway project.
 
 Update this table when a run is done. A tool counts as supported only after
 a whole run.
@@ -142,11 +143,15 @@ python3 adapters/opencode/install.py --force    # replace an earlier install
 python3 adapters/opencode/install.py --uninstall
 ```
 
-It writes one skill per stage to `<config>/skills/pare-<stage>/`, a copy of
-Pare's shared files to `<config>/skills/pare-start/pare/`, and the reviewers
-to `<config>/agents/pare-<name>.md` as subagents that cannot edit, run
-commands or fetch from the web. It changes nothing else, including your
-permission settings. The shared files sit inside a skill folder because
+It writes each skill (`pare-start`, `pare-look`, `pare-decide`, `pare-plan`,
+`pare-check`, `pare-preview`, `pare-build`, `pare-status`, `pare-trial`) to
+`<config>/skills/pare-<name>/`, a copy of Pare's shared files to
+`<config>/skills/pare-start/pare/`, and the reviewers to
+`<config>/agents/pare-<name>.md` as subagents that cannot edit, run commands
+or fetch from the web. `pare-trial` runs via a fresh general-purpose subagent
+reading `shared/trial-contract.md` rather than an agent file under `agents/`,
+because the tester needs shell or browser tools to drive the running product.
+It changes nothing else, including your permission settings. The shared files sit inside a skill folder because
 OpenCode reads skill folders without asking and asks, or refuses when nobody
 is there to answer, for any other folder outside the project. Set `OPENCODE_CONFIG_DIR`, or
 pass `--config-dir`, to install somewhere other than the default.

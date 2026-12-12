@@ -16,8 +16,10 @@ of the person's attention as it can. Its six stages run in this order: Look,
 Decide, Plan, Check, Preview, Build. Each is its own skill (`pare:look`,
 `pare:decide`, `pare:plan`, `pare:check`, `pare:preview`, `pare:build`), so
 any one can be used alone, skipped or replaced.
-`pare:status` is not a stage. It shows where a run stands, looked up live,
-whenever the person asks what is built, what is left or what to merge next.
+`pare:status` and `pare:trial` are not stages. `pare:status` shows where a
+run stands, looked up live, whenever the person asks what is built, what is
+left or what to merge next. `pare:trial` runs one fresh-eyes trial of the
+running product cold, with no code context, before tuning or on its own.
 
 ## Steps
 

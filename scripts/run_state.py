@@ -226,6 +226,13 @@ def handoff(data, state_path, phase_id):
             "Read the ledger for monitoring ownership and scoped user decisions; creation does not authorize merging or release.")
 
 
+def is_closed(run_dir):
+    brief = run_dir / "brief.md"
+    if not brief.exists():
+        return False
+    return any(line.strip() == "## Outcome" for line in brief.read_text(encoding="utf-8").splitlines())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -254,8 +261,14 @@ def main(argv=None):
         else:
             data = validate(load(args.state))
             if args.command == "validate":
-                require(digest(args.state.parent / "plan.md") == data["plan_sha256"], "plan changed; reconcile its decisions before refreshing hash")
-                print(f"valid {data['run_id']} revision {data['revision']}")
+                plan_path = args.state.parent / "plan.md"
+                if plan_path.exists():
+                    require(digest(plan_path) == data["plan_sha256"], "plan changed; reconcile its decisions before refreshing hash")
+                    print(f"valid {data['run_id']} revision {data['revision']}")
+                elif is_closed(args.state.parent):
+                    print(f"valid {data['run_id']} revision {data['revision']} (closed)")
+                else:
+                    require(False, f"missing {plan_path} on an open run")
                 return 0
             if args.command == "handoff":
                 prompt = handoff(data, args.state, args.phase)

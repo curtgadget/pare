@@ -22,8 +22,9 @@ also proves the plan can stand on its own.
    person prefers that.
 
 2. Read `<Pare root>/shared/rules.md`, `brief.md`, the "Phases at a
-   glance" table and this phase's section of `plan.md`. The project's own
-   rules for branches, tests and deploys apply.
+   glance" table and this phase's section of `plan.md`. For a tuning phase,
+   also read `## Trial brief` (if present) and the run's tuning list. The
+   project's own rules for branches, tests and deploys apply.
 
 3. Before writing anything, find out where the phase before this one
    stands: merged, open, or not started. Follow the plan's "Shipping" line.
@@ -38,6 +39,20 @@ also proves the plan can stand on its own.
 4. Build the phase and write the tests it names. Use the plan's "Wording"
    for any text people will see, and build to the picture the phase names,
    if it names one.
+
+   In a tuning phase whose `plan.md` has `## Trial brief`, run one fresh-eyes
+   trial first before editing code: invoke `pare:trial` (`pare-trial` where
+   skills carry no plugin prefix, falling back to `<Pare root>/skills/trial/SKILL.md`
+   only when skill invocation is unavailable). Merge any verified blockers and
+   majors from the trial with the items on the tuning list. Fix clear-cut bugs
+   and tuning items together in this phase's pull request, and never re-run
+   the trial in a loop. Stop and ask (with your pick) only when a fix changes
+   product behavior or reopens a decision in `brief.md`. If the trial returned
+   `Verdict: could not run`, note why and carry on with the tuning list. If
+   both the verified trial findings and the tuning list are empty (or the
+   trial could not run and the tuning list is empty), make no unnecessary code
+   changes and still close the run (`brief.md` Outcome and removing working
+   files) in this phase's pull request.
 
    Commit on the phase's own branch, push it and open the pull request
    without asking. The go-ahead on the plan was the yes for all three, and

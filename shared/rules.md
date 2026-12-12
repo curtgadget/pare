@@ -76,6 +76,7 @@ over one, say so and why in one line.
 | Reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each with 40 words of evidence and a 30-word fix at most |
 | Re-check | one per reviewer at most, in the two cases the check stage names |
+| Fresh-eyes trial | 1 fresh tester, run once on the strongest model, at most 7 findings (blockers and majors only), no re-run |
 | Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each, 40 pieces of wording |
 | A chat message | about 150 words |
 
@@ -90,7 +91,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare folder` | Where run folders are created | `docs/pare` |
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
-| `Pare reviewer model` | Model for reviewers | the strongest the harness offers, else the session's |
+| `Pare reviewer model` | Model for reviewers and fresh-eyes trials | the strongest the harness offers, else the session's |
 | `Pare build model` | One model for every build phase, overriding the plan's suggestions | the plan suggests one per phase |
 | `Pare models` | Which of your models is which tier, as the harness names them: `strongest <name>; middle <name>; cheapest <name>` | read from the harness when its models have a plain order, otherwise tiers only |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
@@ -115,11 +116,12 @@ work gets its own folder, so nothing is overwritten.
 | `mockups/` | decide, or the person | The pictures the build follows | Left alone |
 | `run.json` (ChatGPT/Codex) | plan/build | Phase PRs, chats, scoped decisions and pending release/monitoring state | Kept |
 
-Three things are never saved here. Built pages: see `surfaces.md`. Pictures
+Four things are never saved here. Built pages: see `surfaces.md`. Pictures
 taken during the build: those go in the chat or the pull request. Where the
 phases stand: that is looked up from the code host when someone asks (the
 `pare:status` skill), because a saved copy is out of date as soon as
-something merges.
+something merges. Trial reports (`pare:trial`): findings are verified and
+handled in the tuning session or reported in chat.
 
 ## Closing a run
 

@@ -3,6 +3,20 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.12.0 (2026-12-12)
+
+A fresh-eyes trial before tuning, and standalone as `/pare:trial`
+(`pare-trial` in OpenCode). Any run with a runnable user-facing flow now
+gets a final tuning phase by default—listed under "decided for you" on the
+decision page so you can opt out—with a `Trial brief` in the plan. Tuning
+spawns one fresh general-purpose subagent with no code context to try the
+running product cold under `shared/trial-contract.md`, verifies any
+blockers or majors against the live product, and fixes them alongside the
+tuning list in one pull request before closing the run. Also fixes
+`scripts/run_state.py validate` on closed runs whose `plan.md` has been
+removed, and hardens trial launch, pacing, model selection, and stall
+timeouts from three live runs across OpenCode, Antigravity, and Codex.
+
 ## 0.11.1 (2026-12-06)
 
 In Antigravity, a page's card says "Click to open", and the short message

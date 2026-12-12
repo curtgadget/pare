@@ -48,7 +48,11 @@ To try the pages without installing anything, open
 
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
-needs. When the last phase is built, Pare closes the run: it adds the outcome
+needs. Runs with a runnable user-facing flow end with a tuning phase (opted in
+under "decided for you" on the decision page so you can opt out) that starts
+by running `/pare:trial` once cold against the running product before fixing
+verified findings and any tuning list items together. When the last phase is
+built, Pare closes the run: it adds the outcome
 to `brief.md`, the record of what was decided and what was turned down, and
 removes the temporary planning files, which are by then out of date. In
 ChatGPT and Codex the run's record, `run.json`, is kept as well. Everything
@@ -56,7 +60,8 @@ removed is still in version control history. To pick a run up again, run `/pare:
 same work. To see where it stands, run `/pare:status`.
 
 Any stage also works alone. `/pare:decide` is useful whenever several
-decisions need your answer at once, and `/pare:check` will read any plan.
+decisions need your answer at once, `/pare:check` will read any plan, and
+`/pare:trial` runs one fresh-eyes walkthrough cold on any runnable build.
 
 If you change your mind once the build has started, say so. Pare either
 amends the run in place, when what is built still stands, or closes it as
@@ -73,6 +78,7 @@ planning was about a tenth of the tokens, and in the second about a sixth.
 | Look | Any capable model | It gathers and draws |
 | Decide, Plan | The strongest you have | What to recommend, and being right about the existing code |
 | Check | The strongest you have, for the reviewers | They are the safety net |
+| Trial | The strongest you have | One cold pass over the assembled product before tuning |
 | Build | The plan suggests one for each phase | The strongest where a phase sets a look or carries the riskiest assumption, a cheaper one where the plan leaves little to judge |
 
 Every phase names a tier: strongest, middle or cheapest. Where the tool has
@@ -194,9 +200,9 @@ Pare is meant to be taken apart.
 plugin.json       the portable manifest
 adapters/         installers for harnesses with no plugin format (OpenCode)
 docs/             this guide, the run history, each harness, and the README's images
-skills/           start, look, decide, plan, check, preview, build, status
+skills/           start, look, decide, plan, check, preview, build, status, trial
 agents/           the three built-in reviewers
-shared/           house rules, reviewer contract, surfaces, the ChatGPT guide
+shared/           house rules, reviewer and trial contracts, surfaces, the ChatGPT guide
 templates/        the page behind the decision page and the preview page
 scripts/          build_page.py, pack.py, run_state.py, screenshots.py (Python standard library only), recording.cjs
 examples/         sample data for the pages, and the pages built from it
@@ -255,7 +261,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.11.1.
+Version 0.12.0.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
@@ -272,17 +278,23 @@ skills and built a page, and nobody has finished a run in it.
   page in five runs answered from the page. A model suggested per phase,
   and phases marked to run side by side. The tuning phase. Handing a phase
   on. Closing a run. A run started from inside another.
-- **Ran once in ChatGPT desktop:** one run of four phases, all merged, with
-  three fresh reviewers and both pages answered in the chat, before the
-  saved record existed. See [validation details](codex-validation.md).
-- **Ran once in Antigravity:** a two-phase feature, both phases merged, on a
-  Gemini model. Its first reviewers crashed and the page card was easy to
-  miss; both are addressed and not yet tried again.
+- **Proven in ChatGPT desktop:** two full runs on real work — a four-phase
+  phone feature (November 2026) and a seven-phase web/video feature (December
+  2026, 0.12.0) exercising the maintained `build_page.py` widgets, `run.json`
+  across 52 revisions, fresh reviewers, and Phase 7 closeout. See
+  [validation details](codex-validation.md).
+- **Proven in Antigravity:** two full runs on real work on Gemini models — a
+  two-phase phone feature (November 2026) and a four-phase look-first
+  redesign (December 2026, 0.12.0) with the new `today.json` decision page,
+  "Click to open" artifact cards, parallel Phases 2 & 3, and a Phase 4 cold
+  fresh-eyes trial that caught and fixed three real majors.
 - **Loads in Claude Code in a terminal:** a dry run with nobody there went
   from `/pare:start` to an accepted go-ahead on 29 November 2026. Nothing
   was built.
-- **Loads in Codex CLI and OpenCode:** each ran the decide stage once,
-  unattended, up to the built page.
+- **Loads in Codex CLI and OpenCode:** Codex CLI ran the decide stage once,
+  unattended, up to the built page. OpenCode built a full two-phase run on
+  Pare itself (`blind-review`) and ran a standalone live `pare-trial` on a
+  phone app (6/6 real bugs reproduced).
 - **Checked by a tool:** NVIDIA's SkillEvaluator loads every skill in six
   agent tools and passes each skill's security scan. One live trial was too
   small to measure anything.
@@ -297,9 +309,7 @@ skills and built a page, and nobody has finished a run in it.
   run out. A skill stopping when the shared rules are missing. A dropped
   phase in the ChatGPT record. `/pare:status`, used twice. The
   `Pare models` setting. Amending or replacing a run. A whole run in a
-  terminal. The picture of today opening the decision page, and its note
-  box (0.11.0): one unattended run in a terminal built it, and nobody has
-  answered it yet.
+  terminal. The note box under Today (0.11.0) when the picture is wrong.
 
 What goes wrong on each real run is fed back in here; see
 [Contributing](../README.md#contributing) to report yours.

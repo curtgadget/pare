@@ -26,11 +26,19 @@ read the reasons and change only the answers they disagree with.
    why. If "their call" is over budget, the direction is not settled enough.
    Decide more yourself, or split the work in two.
 
-   Two things have a fixed place:
+   Three things have a fixed place:
 
    - **The size of the job** is always the first "decided for you" item:
      the size, why, and what follows from it ("Large: three reviewers will
      read the plan once"). Inside a Pare run, Start has chosen it.
+   - **Whether the run ends with a fresh-eyes trial and tuning phase** also
+     goes under "decided for you": on by default for look-first runs and any
+     run with a runnable user-facing flow (screens, CLI, or interactive flows
+     launchable locally), and off for pure backend work, docs, or internal
+     refactors. Write one line with your reason (for example, `"End with a
+     fresh-eyes trial and tuning phase."` or `"Skip the fresh-eyes trial and
+     tuning phase."`) so the person can opt out or reopen it to opt in without
+     adding a stop.
    - **The look**, when the work is judged by looking, is always the first
      "their call" decision, marked `"look": true` in `decisions.json`. Its
      options are two or three directions, each a picture of the first screen
