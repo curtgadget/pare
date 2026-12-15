@@ -3,6 +3,16 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.13.0 (unreleased)
+
+When deployment depends on a permission or provider feature, Pare compares
+the test account with the one that will do the work. The preview shows
+what evidence clears release and, if merging deploys, merge. The ChatGPT
+and Codex ledger checks that each declared operation has a passing result
+for the right target, identity and artifact. Existing runs need no migration.
+The issue form now asks how Pare was used and who reviewed the work.
+Thanks to [Scorpyop for the report](https://github.com/curtgadget/pare/issues/16).
+
 ## 0.12.1 (2026-12-12)
 
 Pressing **Go ahead and build** on the preview page, or reporting a merge

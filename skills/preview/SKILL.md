@@ -39,7 +39,8 @@ them that as a picture, and asks once.
    - **phases**: one entry per phase of `plan.md`: its name, what people get
      from it, a rough size, the model the plan suggests for it (`model`,
      on every phase), and the top "Done when" checks. The page shows the
-     first three.
+     first three. If "Shipping" holds release or merge for target evidence,
+     include what clears the hold in the phase's visible `gets` text.
    - **wording**: the plan's "Wording" table, as it is.
    - **save**: one line saying what saving the plan files means here, for
      example "Also commit the plan files on this branch, so a fresh build
@@ -62,8 +63,9 @@ them that as a picture, and asks once.
 5. Stop and wait for the answer.
 
 6. Without a page, give the same things in chat, briefly and in this order:
-   the summary, the "Phases at a glance" table, the check's counts, then each
-   "your call" item with your pick. Ask whether to go ahead.
+   the summary, the "Phases at a glance" table with any deployment holds,
+   the check's counts, then each "your call" item with your pick. Ask
+   whether to go ahead.
 
 7. Act on the answer.
 

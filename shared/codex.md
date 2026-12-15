@@ -113,6 +113,67 @@ the plan and the affected states together. Leave to merge phase 3 does not
 release phase 4. Do not ask again for leave already given, and do not read
 consent into a page's saved defaults or another agent's message.
 
+## Deployment evidence
+
+Only for phases with deployment requirements in "Shipping", add
+`capabilities` and `deploys_on_merge` to the phase's `release` when setting
+up the record. Check them against the approved plan before handing on.
+Give each required operation a unique name. Start with `evidence` absent,
+use an empty string for any unknown target, identity or artifact, and hold
+release. Hold merge too if merging deploys.
+
+For example, after an authorized check, a release record might read
+
+```json
+{
+  "status": "ready",
+  "target": "managed-prod",
+  "reason": "The operator passed the provider check for this migration.",
+  "deploys_on_merge": true,
+  "capabilities": [{
+    "name": "apply migration",
+    "identity": "migration-operator",
+    "artifact": "abc123",
+    "evidence": {
+      "name": "apply migration",
+      "identity": "migration-operator",
+      "artifact": "abc123",
+      "target": "managed-prod",
+      "verified": true,
+      "ref": "provider/checks/72"
+    }
+  }]
+}
+```
+
+Copy the observed values from the result. By default `artifact` is the
+full tested commit (abbreviated here). For readiness it must match
+`checks.commit` and the PR head when known. For a separately versioned
+artifact, put `"artifact_kind": "build"` in both the requirement and
+evidence and use its immutable build ID or digest. Cite a result someone
+can check without putting secrets in the record. The script checks the
+match. It cannot verify the source or discover requirements the plan omitted.
+
+Every entry needs positive matching evidence for `ready` or `released`.
+When merging deploys, mark release ready before marking merge eligible.
+A failed check uses `verified: false`. Missing or stale proof stays held.
+On a changed head, `reconcile` clears proof tied to the old commit for
+unreleased work. Update any separately versioned artifacts that changed
+and keep unaffected evidence.
+
+Fill in a blank target or identity when known. Once recorded, changing or
+clearing either requires an approved change to "Shipping" and
+`save --refresh-plan`. The same applies to changing the artifact kind
+(omitted means `commit`), removing a requirement or relaxing the merge
+condition. The commit or build ID can advance with fresh evidence.
+
+If merging deploys and the host shows a merge without confirmed release
+readiness, `reconcile` records a warning in the merge reason. Every handoff
+in the run shows the warning until readiness is confirmed, even when the
+new phase has no direct dependency on the affected phase.
+Report the discrepancy and check the rollout. The merge alone does not
+establish what actually deployed.
+
 ## Starting the next chat
 
 Only after bringing the record up to date:

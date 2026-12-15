@@ -2,6 +2,28 @@ name: Something went wrong on a run
 description: Tell us what you asked for and what Pare did. Runs that go wrong are how Pare gets better.
 labels: [bug]
 body:
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How did you use Pare?
+      options:
+        - Published plugin
+        - Unmodified checkout
+        - Adapted skills or reviewer instructions
+        - Other or unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: review
+    attributes:
+      label: Who reviewed the work?
+      options:
+        - A separate person or agent
+        - The same person or agent that implemented it
+        - No review
+        - Other or unsure
+    validations:
+      required: true
   - type: textarea
     id: asked
     attributes:
@@ -11,7 +33,8 @@ body:
   - type: textarea
     id: did
     attributes:
-      label: What did it do?
+      label: What happened?
+      description: Say who implemented the change, what Pare did and when the review happened. Leave out secrets and private data.
     validations:
       required: true
   - type: dropdown
@@ -32,6 +55,4 @@ body:
     id: version
     attributes:
       label: Which version of Pare?
-      description: "`plugin.json` says"
-    validations:
-      required: true
+      description: "See `plugin.json`. For an adaptation, give the source version or commit if known."

@@ -59,6 +59,11 @@ That is worth paying for once.
    reviewer's "Could not check" line yourself. Some of those suspicions are
    real.
 
+   If the files leave a required deployment capability unproven, put the
+   condition for releasing in "Shipping", including a merge hold where
+   merging deploys. Keep it there through re-checks. Review never runs a
+   live probe or treats a missing result as a risk the person accepted.
+
 5. Sort what is left into three piles and act on each.
 
    - **Fixed**: there is one right answer. Change `plan.md` now.
@@ -82,7 +87,8 @@ That is worth paying for once.
      over the whole plan.
 
    Never run the full set again. Whatever is still open after that is written
-   into `plan.md` under "Risks we accepted".
+   into `plan.md` under "Risks we accepted", except for unresolved
+   deployment requirements, which stay on hold in "Shipping".
 
 8. Inside a Pare run, go on to Preview, which shows the person all of this
    on one page, so do not report it in chat first. If you are running alone,

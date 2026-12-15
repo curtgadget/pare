@@ -35,5 +35,9 @@ Is what this plan says about the existing code true?
 - Check that each file the plan says it will change exists and holds what the
   plan says. Look for files it must change but does not list: tests, shared
   test doubles, a second screen that uses the same helper.
+- When a step depends on a permission or provider feature, trace the test
+  setup and deployment configuration. Who runs each step? Flag claims that
+  a more privileged rehearsal proves the deployment account can do it.
+  Put any target facts the files cannot establish under "Could not check".
 
 Report only what you confirmed in the files, with path and line.

@@ -39,6 +39,7 @@ run or a live fresh-chat handoff.
 Runtime scripts use Python's standard library. Unit tests exercise stale
 writers, lock recovery, plan hashes, predecessor facts, independent review /
 merge / release state, changed-head invalidation, pending release checks,
+target evidence, merge-triggered deployments, changes to approved requirements,
 duplicate-dispatch prevention, page generation, identical Claude/ChatGPT
 fragments and archive contents:
 

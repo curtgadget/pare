@@ -22,7 +22,7 @@ knows.
 2. Read only the "Phases at a glance" table and the "Shipping" line of
    `plan.md`, from the main branch as it is now, not from this checkout if
    the two differ. If `brief.md` has an "Outcome", the run is closed: say
-   what was built and stop.
+   what was built and any outstanding holds in the Outcome, then stop.
 
 3. Look each phase up where the truth is.
 
@@ -48,7 +48,9 @@ knows.
    record gives. A dropped phase is finished business: leave it out of the
    merge order and the next move, and do not count it as left to do.
    "Waiting on" names who or what: you to merge, phase 2 to merge first, the
-   checks, your reaction to the first screen.
+   checks, your reaction to the first screen. For a deployment hold, name
+   the missing evidence and whether it also holds merge. Check the current
+   target, role and artifact against the cited result before saying it cleared.
 
 5. Under the table, three lines at most:
 
