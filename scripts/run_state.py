@@ -35,7 +35,7 @@ def validate_capabilities(phase, label):
     """Check declared requirements against recorded evidence. Never probe a target."""
     release = phase["release"]
     if "capabilities" not in release and "deploys_on_merge" not in release:
-        return  # Ordinary phases and existing schema 1 records.
+        return []  # Ordinary phases and existing schema 1 records.
     capabilities = release.get("capabilities")
     require(isinstance(capabilities, list) and capabilities, f"{label}: expected nonempty release.capabilities")
     require(type(release.get("deploys_on_merge")) is bool, f"{label}: specify deploys_on_merge")
@@ -75,6 +75,33 @@ def validate_capabilities(phase, label):
         require(not missing, f"{label}: missing matching target evidence for {', '.join(missing)}")
     if merging:
         require(release["status"] == "ready", f"{label}: automatic deployment requires release readiness")
+    return missing
+
+
+def preserve_requirements(current, candidate):
+    """Allow filling unknowns and rotating artifacts, but keep the approved scope."""
+    releases = {p["id"]: p["release"] for p in candidate["phases"]}
+    for phase in current["phases"]:
+        prior = phase["release"]
+        if "capabilities" not in prior:
+            continue
+        updated = releases.get(phase["id"], {})
+        items = {item["name"]: item for item in updated.get("capabilities", [])}
+
+        def unchanged(condition, field):
+            require(condition, f"phase {phase['id']}: changing {field} needs a revised plan")
+
+        unchanged(not prior["deploys_on_merge"] or updated.get("deploys_on_merge"), "deploys_on_merge")
+        if prior["target"].strip():
+            unchanged(updated.get("target") == prior["target"], "release target")
+        for item in prior["capabilities"]:
+            name = item["name"]
+            unchanged(name in items, f"requirement {name}")
+            new = items[name]
+            if item["identity"].strip():
+                unchanged(new["identity"] == item["identity"], f"{name} identity")
+            unchanged(new.get("artifact_kind", "commit") == item.get("artifact_kind", "commit"),
+                      f"{name} artifact_kind")
 
 
 def validate(data):
@@ -164,17 +191,11 @@ def write(path, data, expected=None):
             current = validate(load(path))
             require(current["revision"] == expected, "stale revision; reread and reconcile before saving")
             require(data["run_id"] == current["run_id"], "cannot replace a different run")
-            # Replacing a whole release object must not silently discard an approved hold.
             if current["plan_sha256"] == data["plan_sha256"]:
-                releases = {p["id"]: p["release"] for p in data["phases"]}
-                for phase in current["phases"]:
-                    prior = phase["release"]
-                    if "capabilities" in prior:
-                        updated = releases.get(phase["id"], {})
-                        names = {item["name"] for item in updated.get("capabilities", [])}
-                        require(all(item["name"] in names for item in prior["capabilities"])
-                                and (not prior["deploys_on_merge"] or updated.get("deploys_on_merge")),
-                                f"phase {phase['id']}: removing a deployment requirement needs a revised plan")
+                preserve_requirements(current, data)
+            else:
+                require(data["plan_sha256"] == digest(path.parent / "plan.md"),
+                        "changed plan hash must match the revised plan")
         saved = copy.deepcopy(data)
         saved["revision"] = 0 if expected is None else expected + 1
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
@@ -205,6 +226,18 @@ def initialize(plan, phases, repository, base_ref, model):
                         "release": {"status": "unknown", "target": "", "reason": ""},
                         "checks": {"commit": None, "passed": [], "pending": []}}
                        for n in range(1, phases + 1)]}
+
+
+def deployment_warning(phase):
+    release = phase["release"]
+    if (phase["merge"]["status"] != "merged" or not release.get("deploys_on_merge")
+            or release["status"] in ("ready", "released")):
+        return ""
+    label = f"Phase {phase['id']}"
+    missing = validate_capabilities(phase, label)
+    detail = ("Missing evidence for " + ", ".join(missing) + ".") if missing else release["reason"]
+    target = release["target"] or "target unknown"
+    return f"{label} merged without confirmed release readiness ({target}). {detail} Check the rollout."
 
 
 def reconcile(data, observations):
@@ -257,12 +290,27 @@ def reconcile(data, observations):
                         item["artifact"] = ""
                         item.pop("evidence", None)
         if pr.get("state") == "merged":
-            phase["merge"] = {"status": "merged", "reason": f"Observed merged PR: {pr['url']}"}
+            if phase["merge"]["status"] != "merged" or old.get("merge_commit") != pr.get("merge_commit"):
+                phase["merge"] = {"status": "merged", "reason": f"Observed merged PR: {pr['url']}"}
+                warning = deployment_warning(phase)
+                if warning:
+                    phase["merge"]["reason"] += ". " + warning
         elif pr.get("state") == "closed":
             phase["merge"] = {"status": "held", "reason": "PR closed without merge; determine the replacement or cancellation."}
         elif phase["merge"]["status"] == "merged":
             phase["merge"] = {"status": "unknown", "reason": "Observed PR conflicts with saved merge status."}
     return validate(result)
+
+
+def handoff_release(data, phase):
+    release = phase["release"]
+    summary = f"{release['status']} ({release['target'] or 'not recorded'})."
+    for dep in data["phases"]:
+        if dep["id"] in phase["depends_on"]:
+            warning = deployment_warning(dep)
+            if warning:
+                summary += " " + warning
+    return summary
 
 
 def handoff(data, state_path, phase_id):
@@ -287,7 +335,7 @@ def handoff(data, state_path, phase_id):
             f"Build model: {model}. Confirm this exact plan is accessible in the target checkout; "
             f"plan commit: {data.get('plan_commit') or 'local only—transfer the run files before starting'}.\n"
             f"Build only. Merge: {phase['merge']['status']} ({phase['merge']['reason'] or 'not evaluated'}). "
-            f"Release: {phase['release']['status']} ({phase['release']['target'] or 'not recorded'}). "
+            f"Release: {handoff_release(data, phase)} "
             "Read the ledger for monitoring ownership and scoped user decisions; creation does not authorize merging or release.")
 
 
@@ -343,7 +391,7 @@ def main(argv=None):
                         "phase": args.phase, "plan": str(args.state.resolve().parent / "plan.md"),
                         "prompt": prompt, "model": data["build_model"] or "current model (confirm before starting)",
                         "merge": phase["merge"]["status"] + " — " + (phase["merge"]["reason"] or "not evaluated"),
-                        "release": phase["release"]["status"] + " — " + (phase["release"]["target"] or "target not recorded")}}
+                        "release": handoff_release(data, phase)}}
                     args.page.parent.mkdir(parents=True, exist_ok=True)
                     args.page.write_text(json.dumps(page, indent=2) + "\n", encoding="utf-8")
                 print(prompt)

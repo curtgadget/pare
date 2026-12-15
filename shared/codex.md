@@ -158,12 +158,20 @@ Every entry needs positive matching evidence for `ready` or `released`.
 When merging deploys, mark release ready before marking merge eligible.
 A failed check uses `verified: false`. Missing or stale proof stays held.
 On a changed head, `reconcile` clears proof tied to the old commit for
-unreleased work. Check which separately
-versioned artifacts changed and update their entries before marking ready.
-Keep unaffected evidence. Removing requirements or relaxing the merge
-condition needs an approved change to "Shipping" and `save --refresh-plan`.
-Permission alone cannot establish a capability. Record a merge observed
-despite a hold and report the discrepancy.
+unreleased work. Update any separately versioned artifacts that changed
+and keep unaffected evidence.
+
+Fill in a blank target or identity when known. Once recorded, changing or
+clearing either requires an approved change to "Shipping" and
+`save --refresh-plan`. The same applies to changing the artifact kind
+(omitted means `commit`), removing a requirement or relaxing the merge
+condition. The commit or build ID can advance with fresh evidence.
+
+If merging deploys and the host shows a merge without confirmed release
+readiness, `reconcile` records a warning in the merge reason. The next
+phase's handoff shows the outstanding hold until readiness is confirmed.
+Report the discrepancy and check the rollout. The merge alone does not
+establish what actually deployed.
 
 ## Starting the next chat
 

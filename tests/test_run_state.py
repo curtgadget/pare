@@ -134,6 +134,89 @@ class RunStateTests(unittest.TestCase):
             run.write(self.path, self.state, expected=0)
         self.assertEqual(run.load(self.path)["revision"], 0)
 
+    def test_matching_proof_cannot_redefine_approved_requirements(self):
+        self.deployment(automatic=True)
+        run.write(self.path, self.state)
+        for field in ("identity", "target", "artifact_kind"):
+            with self.subTest(field=field):
+                candidate = copy.deepcopy(self.state)
+                phase = candidate["phases"][0]
+                release = phase["release"]
+                item = release["capabilities"][0]
+                if field == "identity":
+                    item["identity"] = "owner"
+                elif field == "target":
+                    release["target"] = "local"
+                else:
+                    phase["checks"]["commit"] = "new"
+                    item.update(artifact_kind="build", artifact="old-build")
+                self.attest(phase)
+                phase["merge"] = {"status": "eligible", "reason": "Target checks passed"}
+                run.validate(candidate)
+                with self.assertRaisesRegex(ValueError, field + ".*revised plan"):
+                    run.write(self.path, candidate, expected=0)
+                self.assertEqual(run.load(self.path), self.state)
+
+    def test_unknowns_can_be_filled_once_and_artifacts_can_advance(self):
+        phase = self.deployment()
+        release = phase["release"]
+        item = release["capabilities"][0]
+        release["target"] = item["identity"] = ""
+        run.write(self.path, self.state)
+        release["target"] = "managed-prod"
+        item["identity"] = "operator"
+        run.write(self.path, self.state, expected=0)
+        for obj, key in ((item, "identity"), (release, "target")):
+            original = obj[key]
+            obj[key] = ""
+            with self.assertRaisesRegex(ValueError, "revised plan"):
+                run.write(self.path, self.state, expected=1)
+            obj[key] = original
+        item["artifact_kind"] = "commit"
+        phase["checks"]["commit"] = item["artifact"] = "next"
+        self.attest(phase)
+        run.write(self.path, self.state, expected=1)
+
+    def test_build_kind_cannot_revert_to_implicit_commit_or_use_a_fabricated_plan_hash(self):
+        phase = self.deployment()
+        item = phase["release"]["capabilities"][0]
+        item["artifact_kind"] = "build"
+        run.write(self.path, self.state)
+        del item["artifact_kind"]
+        with self.assertRaisesRegex(ValueError, "artifact_kind.*revised plan"):
+            run.write(self.path, self.state, expected=0)
+        self.state["plan_sha256"] = "1" * 64
+        with self.assertRaisesRegex(ValueError, "match the revised plan"):
+            run.write(self.path, self.state, expected=0)
+
+    def test_merge_warning_is_recorded_once_and_reaches_handoff_until_cleared(self):
+        self.deployment(automatic=True)
+        merged = run.reconcile(self.state, self.facts())
+        repeated = run.reconcile(merged, self.facts())
+        phase = repeated["phases"][0]
+        warning = "Phase 1 merged without confirmed release readiness"
+        self.assertEqual(phase["merge"]["reason"].count(warning), 1)
+        self.assertIn("switch identity", phase["merge"]["reason"])
+        self.assertEqual(phase["release"]["reason"], "Check managed operator")
+        run.write(self.path, repeated)
+        page = self.path.parent / "handoff.json"
+        self.assertEqual(run.main(["handoff", str(self.path), "--phase", "2", "--page", str(page)]), 0)
+        card = run.load(page)["handoff"]
+        for text in (card["release"], card["prompt"]):
+            self.assertIn(warning, text)
+            self.assertIn("managed-prod", text)
+            self.assertIn("switch identity", text)
+        self.attest(phase)
+        cleared = run.reconcile(repeated, self.facts())
+        self.assertNotIn(warning, run.handoff(cleared, self.path, 2))
+        self.assertIn(warning, cleared["phases"][0]["merge"]["reason"])
+
+    def test_separate_release_hold_does_not_warn_of_bypassed_merge(self):
+        self.deployment()
+        merged = run.reconcile(self.state, self.facts())
+        self.assertNotIn("without confirmed", merged["phases"][0]["merge"]["reason"])
+        self.assertNotIn("without confirmed", run.handoff(merged, self.path, 2))
+
     def test_released_artifact_is_history_when_pr_changes(self):
         phase = self.deployment()
         self.attest(phase)
