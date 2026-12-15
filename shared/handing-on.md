@@ -57,6 +57,13 @@ next". Save them that. When a phase's pull request is open, the home ends
 its turn with one offer: "Merge it and start phases 3 and 4", naming the
 phases its merge lets start.
 
+Before offering a merge that deploys, and again before merging, check the
+target evidence required by "Shipping" against the current role, operation
+and artifact. If any is missing, stale or failed, say what is needed and
+use "The merge is not this session's to make" below. A merge observed on
+the host still counts as merged. Report a bypassed hold and check the
+rollout separately.
+
 When the person takes the offer:
 
 - Look at the pull request first. If its checks have not all passed on its

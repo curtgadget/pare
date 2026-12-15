@@ -67,6 +67,29 @@ If you change your mind once the build has started, say so. Pare either
 amends the run in place, when what is built still stands, or closes it as
 "replaced by" and starts a new one that keeps your earlier answers.
 
+## Deployment checks
+
+A migration can pass in a local database where the tester owns every
+table, then fail on a managed database where the deployment account has
+fewer permissions. A signing job can work on a developer's laptop and fail
+on the build server for the same reason.
+
+For those changes, look in the preview for what holds release. The plan
+names the operation, target, account and artifact, and says what would
+prove the operation works there. A result from a different account leaves
+release on hold. You can still build and review the work. If merging
+deploys it, the merge waits too.
+
+Pare uses existing evidence where possible. It never automatically runs a
+production probe. If a project calls for an authorized rollback-only check,
+record the starting state, expected result, conditions for stopping and
+how to confirm the original state after rollback. An inconclusive result
+leaves the hold in place.
+
+In ChatGPT and Codex the [run record](../shared/codex.md#deployment-evidence)
+also checks that the evidence matches each declared requirement. Other
+tools follow the same rule through the plan and pull request.
+
 ## Which model to use where
 
 Planning is a small part of a run's cost and most of its judgment. Building is
@@ -263,7 +286,7 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.12.1.
+Version 0.13.0.
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means

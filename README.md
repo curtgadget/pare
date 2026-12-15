@@ -5,7 +5,7 @@ it. It shows you how things work today, puts every decision on one page with
 its recommended answer already picked, has the plan checked by fresh eyes, and
 shows you what will change before any code is written.
 
-**Public beta (0.12).** Pare has been shaped by about twenty-five real runs,
+**Public beta (0.13).** Pare has been shaped by about twenty-five real runs,
 all by one person and nearly all in the Claude desktop app. If your first run
 goes wrong, that is the most useful thing you can
 [tell us](https://github.com/curtgadget/pare/issues/new?template=bug.yml).
@@ -53,6 +53,10 @@ It writes a short plan in phases. Reviewers who have not seen your
 conversation check it against the code, once. Then you see the result on one
 page: today beside after, the phases, and anything still yours to decide.
 Nothing is built until you say go.
+
+If a change depends on a permission or feature that can differ between
+testing and deployment, the plan says what the deployment account must be
+able to do and how to prove it. [Release waits for that evidence](docs/guide.md#deployment-checks).
 
 For scale: on its first real job the design took 46 minutes, against 7.3
 hours for a similar feature with the heavier process Pare grew out of. One

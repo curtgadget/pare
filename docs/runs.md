@@ -2,6 +2,16 @@
 
 Every real run of Pare, what went wrong, and the rule each failure produced.
 
+## Feedback from an adapted review
+
+In [issue #16](https://github.com/curtgadget/pare/issues/16), a local
+database owner could perform an operation that the production account
+couldn't. After the failure, the same agent used adapted Pare reviewer
+instructions to investigate and implement the fix. The reporter never ran
+the published plugin. We track this separately from Pare runs and fresh
+reviews. It prompted the [deployment checks](guide.md#deployment-checks)
+in 0.13.0.
+
 ## The first run
 
 Pare's first real run was a four-phase feature in a web and phone app: an

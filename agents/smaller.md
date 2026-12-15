@@ -25,6 +25,9 @@ either serves that or is a candidate to cut.
 
 - Look for something that already exists and does the job: a helper in this
   codebase, a feature of a library the project already uses, a setting.
+- Could an existing role or a narrower operation avoid switching identity,
+  lasting grants or another service? Preserve the separation of duties
+  and the checks the brief requires.
 - Look for new stored data, migrations, settings, flags and layers that the
   outcome does not need. Each one is something to carry for years.
 - Look for phases, or parts of phases, that could ship later without blocking

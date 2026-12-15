@@ -31,6 +31,52 @@ def load(path):
 IMPLEMENTATION = ("not_started", "building", "verified", "dropped")
 
 
+def validate_capabilities(phase, label):
+    """Check declared requirements against recorded evidence. Never probe a target."""
+    release = phase["release"]
+    if "capabilities" not in release and "deploys_on_merge" not in release:
+        return  # Ordinary phases and existing schema 1 records.
+    capabilities = release.get("capabilities")
+    require(isinstance(capabilities, list) and capabilities, f"{label}: expected nonempty release.capabilities")
+    require(type(release.get("deploys_on_merge")) is bool, f"{label}: specify deploys_on_merge")
+    names = set()
+    missing = []
+    for item in capabilities:
+        require(isinstance(item, dict), f"{label}: invalid capability")
+        name = item.get("name")
+        require(isinstance(name, str) and name.strip() and name not in names,
+                f"{label}: each capability needs a unique name")
+        names.add(name)
+        scope = {"target": release["target"], "name": name,
+                 "identity": item.get("identity"), "artifact": item.get("artifact")}
+        require(all(isinstance(value, str) for value in scope.values()),
+                f"{label}: {name} needs an identity and artifact")
+        kind = item.get("artifact_kind", "commit")
+        require(kind in ("commit", "build"), f"{label}: invalid artifact_kind for {name}")
+        proof = item.get("evidence")
+        if proof is None:
+            missing.append(name)
+            continue
+        require(isinstance(proof, dict) and type(proof.get("verified")) is bool
+                and isinstance(proof.get("ref"), str) and proof["ref"].strip(),
+                f"{label}: {name} evidence needs a verified boolean and reference")
+        matches = all(value.strip() and proof.get(key) == value for key, value in scope.items())
+        if kind == "commit" and release["status"] != "released":
+            # A save can update the tested commit without going through reconcile.
+            matches = matches and scope["artifact"] == phase["checks"].get("commit")
+            if phase.get("pr"):
+                matches = matches and scope["artifact"] == phase["pr"]["head"]
+        if not proof["verified"] or proof.get("artifact_kind", "commit") != kind or not matches:
+            missing.append(name)
+
+    # A merge observed on the host is a fact even if it bypassed a hold.
+    merging = release["deploys_on_merge"] and phase["merge"]["status"] == "eligible"
+    if release["status"] in ("ready", "released") or merging:
+        require(not missing, f"{label}: missing matching target evidence for {', '.join(missing)}")
+    if merging:
+        require(release["status"] == "ready", f"{label}: automatic deployment requires release readiness")
+
+
 def validate(data):
     require(isinstance(data, dict), "state must be an object")
     require(data.get("schema_version") == 1, "unsupported schema_version")
@@ -94,6 +140,7 @@ def validate(data):
                 require(bool(pr.get("merge_commit")), f"{label}: merged PR needs merge commit")
         if p["merge"]["status"] == "merged":
             require(pr is not None and pr["state"] == "merged", f"{label}: merged gate needs observed merged PR")
+        validate_capabilities(p, label)
     for key in ("decisions", "monitoring"):
         require(isinstance(data.get(key), list), f"{key} must be a list")
     return data
@@ -117,6 +164,17 @@ def write(path, data, expected=None):
             current = validate(load(path))
             require(current["revision"] == expected, "stale revision; reread and reconcile before saving")
             require(data["run_id"] == current["run_id"], "cannot replace a different run")
+            # Replacing a whole release object must not silently discard an approved hold.
+            if current["plan_sha256"] == data["plan_sha256"]:
+                releases = {p["id"]: p["release"] for p in data["phases"]}
+                for phase in current["phases"]:
+                    prior = phase["release"]
+                    if "capabilities" in prior:
+                        updated = releases.get(phase["id"], {})
+                        names = {item["name"] for item in updated.get("capabilities", [])}
+                        require(all(item["name"] in names for item in prior["capabilities"])
+                                and (not prior["deploys_on_merge"] or updated.get("deploys_on_merge")),
+                                f"phase {phase['id']}: removing a deployment requirement needs a revised plan")
         saved = copy.deepcopy(data)
         saved["revision"] = 0 if expected is None else expected + 1
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
@@ -179,7 +237,8 @@ def reconcile(data, observations):
             phase["review"] = "draft"
         elif head_changed or phase["review"] != "approved":
             phase["review"] = "ready"
-        if head_changed or (phase["checks"]["commit"] and phase["checks"]["commit"] != pr.get("head")):
+        tested_commit = phase["checks"]["commit"]
+        if head_changed or (tested_commit and tested_commit != pr.get("head")):
             phase["implementation"] = "building"
             pending = phase["checks"]["pending"][:]
             reminder = "Revalidate changed PR head; previous evidence is in version history."
@@ -191,6 +250,12 @@ def reconcile(data, observations):
             if phase["release"]["status"] == "ready":
                 phase["release"]["status"] = "unknown"
                 phase["release"]["reason"] = "PR head changed; recheck release readiness."
+            # Keep evidence for separately versioned artifacts and historical releases.
+            if phase["release"]["status"] != "released":
+                for item in phase["release"].get("capabilities", []):
+                    if item.get("artifact_kind", "commit") == "commit" and item["artifact"] != pr.get("head"):
+                        item["artifact"] = ""
+                        item.pop("evidence", None)
         if pr.get("state") == "merged":
             phase["merge"] = {"status": "merged", "reason": f"Observed merged PR: {pr['url']}"}
         elif pr.get("state") == "closed":
@@ -284,9 +349,11 @@ def main(argv=None):
                 print(prompt)
                 return 0
             result = load(args.input) if args.command == "save" else reconcile(data, load(args.input))
+            if args.command == "save" and not args.refresh_plan:
+                require(result["plan_sha256"] == data["plan_sha256"], "use --refresh-plan to change the plan hash")
             if args.command == "save" and args.refresh_plan:
                 current_hash = digest(args.state.parent / "plan.md")
-                if result["plan_sha256"] != current_hash:
+                if data["plan_sha256"] != current_hash or result["plan_sha256"] != current_hash:
                     result["plan_commit"] = None
                 result["plan_sha256"] = current_hash
             result = write(args.state, result, args.expected_revision)

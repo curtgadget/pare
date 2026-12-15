@@ -36,6 +36,10 @@ Read the plan as the person who has to build it tomorrow, one phase at a time.
   need something a later phase builds?
 - Check the named tests can test what they claim, given how the project's
   tests are set up.
+- When a required operation depends on the deployment environment, check
+  "Shipping" for a way to verify it on the target with the actual role
+  and artifact. Flag a plan that could ship without that evidence, including
+  by merging. A clear release hold lets the build proceed.
 - Compare with the brief. A decision in the brief that no phase carries out,
   or a phase that contradicts the brief, is a finding.
 - Note anything a phase needs that the plan does not mention: an account, a

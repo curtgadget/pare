@@ -95,6 +95,13 @@ also proves the plan can stand on its own.
    the reader works, not that the data will ever be there. If the real path
    cannot be run here, report that line as could not check and say why.
 
+   For each deployment requirement in "Shipping", cite the result for the
+   actual target, role, operation and artifact in the pull request. If any
+   of those change, recheck the affected evidence. Missing or failed proof
+   keeps release on hold, and merge too when it deploys. Say what would
+   clear the hold. Never start a production probe automatically. Even a
+   rollback-only check needs authorization covering that specific action.
+
    A look is answered once, by the session that hands on. When a "Done
    when" line is the person's own look or yes and another session started
    this one, do not ask them: report the line as waiting on them. If the

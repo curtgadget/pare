@@ -103,6 +103,19 @@ and the builder has to decide. Too long, and nobody can hold it.
    an app (bundled files, native code, a build target) names each release
    route it has not been tried against, as "not tried since this change".
 
+   When a change needs a permission or feature that can differ between
+   test and deployment, compare who runs it in each place before choosing
+   the tests. In "Shipping", name the phase, target, actual account or
+   role, required operation and the build or artifact it applies to. Say
+   what evidence on that target would prove it and who can obtain it.
+   Include the relevant test setup and deployment files in the reading list.
+
+   Hold release until that evidence matches. Hold merge too if merging
+   deploys. Keep these conditions separate from "Done when" so a builder
+   can finish and submit the work for review. For example, a migration
+   tested as the local owner still needs evidence that the managed
+   operator can perform it. Omit this check where no such dependency exists.
+
    **Wording.** Write the words once, here, following the project's copy
    rules, so the preview page can show them and the builder does not invent
    them.
