@@ -168,8 +168,9 @@ clearing either requires an approved change to "Shipping" and
 condition. The commit or build ID can advance with fresh evidence.
 
 If merging deploys and the host shows a merge without confirmed release
-readiness, `reconcile` records a warning in the merge reason. The next
-phase's handoff shows the outstanding hold until readiness is confirmed.
+readiness, `reconcile` records a warning in the merge reason. Every handoff
+in the run shows the warning until readiness is confirmed, even when the
+new phase has no direct dependency on the affected phase.
 Report the discrepancy and check the rollout. The merge alone does not
 establish what actually deployed.
 

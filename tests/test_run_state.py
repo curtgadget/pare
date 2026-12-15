@@ -211,6 +211,22 @@ class RunStateTests(unittest.TestCase):
         self.assertNotIn(warning, run.handoff(cleared, self.path, 2))
         self.assertIn(warning, cleared["phases"][0]["merge"]["reason"])
 
+    def test_phase_three_still_warns_about_phase_one_until_release_ready(self):
+        self.deployment(automatic=True)
+        merged = run.reconcile(self.state, self.facts())
+        second = self.facts(head="second")
+        second["phases"][0]["id"] = 2
+        second["phases"][0]["pr"].update(url="https://github.com/example/repo/pull/2", merge_commit="ghi")
+        merged = run.reconcile(merged, second)
+        third = merged["phases"][2]
+        self.assertEqual(third["depends_on"], [2])
+        warning = "Phase 1 merged without confirmed release readiness"
+        self.assertIn(warning, run.handoff(merged, self.path, 3))
+        self.assertIn(warning, run.handoff_release(merged, third))
+        self.attest(merged["phases"][0])
+        self.assertNotIn(warning, run.handoff(merged, self.path, 3))
+        self.assertNotIn(warning, run.handoff_release(merged, third))
+
     def test_separate_release_hold_does_not_warn_of_bypassed_merge(self):
         self.deployment()
         merged = run.reconcile(self.state, self.facts())

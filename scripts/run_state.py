@@ -305,11 +305,10 @@ def reconcile(data, observations):
 def handoff_release(data, phase):
     release = phase["release"]
     summary = f"{release['status']} ({release['target'] or 'not recorded'})."
-    for dep in data["phases"]:
-        if dep["id"] in phase["depends_on"]:
-            warning = deployment_warning(dep)
-            if warning:
-                summary += " " + warning
+    for other in data["phases"]:
+        warning = deployment_warning(other)
+        if warning:
+            summary += " " + warning
     return summary
 
 
