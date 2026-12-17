@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 11,
+  "revision": 12,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -170,12 +170,13 @@
         "reason": ""
       },
       "checks": {
-        "commit": "66364e2357a963120588677a747d112e7349b3a4",
+        "commit": "5c038484be8bdac7b7528975a3a03937fd66a9a0",
         "passed": [
           "All three finishes agree between isolated browser submissions, copyable text, Preview, and both handoff forms. Fresh GPT-6.2 Sol High sessions confirmed each route.",
           "A disposable in-progress walkthrough honored a skip, kept the completed checkpoint and known fix, and closed with installed-build proof and its watcher pending.",
           "All four legacy examples match the integration baseline byte for byte on both surfaces.",
-          "61 Python tests, JavaScript syntax, isolated Chrome and chat bridge, plan digest, and whitespace checks passed."
+          "61 Python tests, JavaScript syntax, isolated Chrome and chat bridge, plan digest, and whitespace checks passed.",
+          "After integrating phase 3, 69 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks passed on the combined checkout."
         ],
         "pending": [
           "Observe CI and independent approval on the final PR head before evaluating merge readiness."
