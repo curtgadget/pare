@@ -5,6 +5,17 @@ started the others, usually the one where the plan was agreed. This file is
 for the home. A phase that another session started offers no merge and
 starts nothing; it reports, as the build stage tells it.
 
+The home coordinates the private run summary across parallel phases.
+Collect each phase's observations privately, reconcile duplicates and
+replace the aggregate once. Share only the read key with authorized
+sessions over a private host channel. If the person transfers coordination,
+stop writes, rotate the ticket with one final save and privately transfer
+the new pair and observations to the successor. Discard the old copy.
+Without a safe transfer show partial continuity. Never put keys in a
+handoff. Keep one watcher per long check across all phases. On reassignment
+confirm the previous watcher stopped before the new one polls. Keep
+independent work moving while checks run.
+
 **The home** treats every report from a phase as its cue. Look the run up as
 the status stage does, never from the report alone, and work out what can
 start now: every phase whose dependencies have merged and that the

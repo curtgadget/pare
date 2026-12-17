@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 12,
+  "revision": 16,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -79,6 +79,13 @@
         2,
         3
       ]
+    },
+    {
+      "source": "Ian · phases 2 and 3 merged · PRs #20 and #19 verified",
+      "decision": "Start phase 4 on the combined integration branch. No merge or release authorization.",
+      "phases": [
+        4
+      ]
     }
   ],
   "monitoring": [],
@@ -146,12 +153,12 @@
       },
       "pr": {
         "url": "https://github.com/curtgadget/pare/pull/20",
-        "head": "66364e2357a963120588677a747d112e7349b3a4",
-        "state": "open",
+        "state": "merged",
         "draft": false,
-        "merge_commit": null
+        "head": "e5909263ec04ccdb2b08e6f2c57205e5058297f2",
+        "merge_commit": "b3a18be8c6ef0478cb91f18820812c123c8e7ba5"
       },
-      "observed_at": "2026-12-17T20:52:41+00:00",
+      "observed_at": "2026-12-17T21:01:35+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 1 merged · confirmed PR #18",
@@ -161,8 +168,8 @@
         "target_path": "pare-014-p2/pare"
       },
       "merge": {
-        "status": "unknown",
-        "reason": ""
+        "status": "merged",
+        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/20 GitHub showed no independent approval at merge verification."
       },
       "release": {
         "status": "unknown",
@@ -170,16 +177,17 @@
         "reason": ""
       },
       "checks": {
-        "commit": "5c038484be8bdac7b7528975a3a03937fd66a9a0",
+        "commit": "e5909263ec04ccdb2b08e6f2c57205e5058297f2",
         "passed": [
           "All three finishes agree between isolated browser submissions, copyable text, Preview, and both handoff forms. Fresh GPT-6.2 Sol High sessions confirmed each route.",
           "A disposable in-progress walkthrough honored a skip, kept the completed checkpoint and known fix, and closed with installed-build proof and its watcher pending.",
           "All four legacy examples match the integration baseline byte for byte on both surfaces.",
           "61 Python tests, JavaScript syntax, isolated Chrome and chat bridge, plan digest, and whitespace checks passed.",
-          "After integrating phase 3, 69 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks passed on the combined checkout."
+          "After integrating phase 3, 69 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks passed on the combined checkout.",
+          "Final head passed GitHub compatibility. Merge tree matches the head. Combined integration passed 69 Python tests and JavaScript syntax."
         ],
         "pending": [
-          "Observe CI and independent approval on the final PR head before evaluating merge readiness."
+          "No independent approval recorded on GitHub before merge."
         ]
       }
     },
@@ -198,12 +206,12 @@
       },
       "pr": {
         "url": "https://github.com/curtgadget/pare/pull/19",
-        "head": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
-        "draft": false,
         "state": "merged",
+        "draft": false,
+        "head": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
         "merge_commit": "6a272e89ea2ab69fb7e078442fdb508fd99ad621"
       },
-      "observed_at": "2026-12-17T20:56:33+00:00",
+      "observed_at": "2026-12-17T21:01:35+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 1 merged · confirmed PR #18",
@@ -214,7 +222,7 @@
       },
       "merge": {
         "status": "merged",
-        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/19"
+        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/19 GitHub showed no independent approval at merge verification."
       },
       "release": {
         "status": "unknown",
@@ -227,11 +235,11 @@
           "Synthetic CLI returned exact per-stage Codex and Claude totals, including deduplication, reasoning and cache arithmetic.",
           "Denied and invalid-scope CLI invocations opened no source. Unsafe paths, incomplete events, conflicting totals and private output sentinels were checked.",
           "66 Python tests, JavaScript syntax, isolated browser and chat bridge, ledger validation and whitespace checks passed.",
-          "GitHub compatibility passed on the merged PR head. Only the ledger changed after local verification, and the integration merge tree matches the PR head."
+          "GitHub compatibility passed on the merged PR head. Only the ledger changed after local verification, and the integration merge tree matches the PR head.",
+          "Final head passed GitHub compatibility. Merge tree matches the head. Combined integration passed 69 Python tests and JavaScript syntax."
         ],
         "pending": [
-          "GitHub compatibility on the final PR head.",
-          "Independent review on the final PR head."
+          "No independent approval recorded on GitHub before merge."
         ]
       }
     },
@@ -241,16 +249,29 @@
         2,
         3
       ],
-      "implementation": "not_started",
-      "review": "not_open",
-      "branch": null,
-      "worktree": null,
-      "chat": null,
-      "pr": null,
-      "observed_at": null,
+      "implementation": "verified",
+      "review": "ready",
+      "branch": "codex/pare-0.14.0-phase-4",
+      "worktree": ".",
+      "chat": {
+        "id": "p4-fb75961a2514",
+        "host_id": "local"
+      },
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/21",
+        "head": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
+        "state": "open",
+        "draft": false,
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T21:10:23+00:00",
       "handoff": {
-        "status": "none",
-        "authorization": null
+        "status": "started",
+        "authorization": "Ian · phases 2 and 3 merged · verified PRs #20 and #19",
+        "attempt_id": "p4-fb75961a2514",
+        "requested_at": "2026-12-17T21:01:35+00:00",
+        "target_host": "local",
+        "target_path": "."
       },
       "merge": {
         "status": "unknown",
@@ -262,10 +283,14 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
-        "passed": [],
+        "commit": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
+        "passed": [
+          "Disposable project closed with one watcher and distinct elapsed, check waits, user waits, submitted decisions, verified outcomes, synthetic tokens and cache reads. Declined counting left usage unknown.",
+          "Independently reproduced an empty-input failure. The affected edge and required checks ran again after the fix. The unchanged sibling was captured once.",
+          "81 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation, plan digest and whitespace checks passed. No real session logs were read."
+        ],
         "pending": [
-          "a live disposable run shows one wait owner and separate elapsed, wait, decision, outcome and token figures. With counting declined it still closes and shows gaps. A targeted change reruns affected and mandatory checks without duplicating unaffected captures."
+          "Check CI and independent approval on the final PR head before evaluating merge eligibility."
         ]
       }
     },

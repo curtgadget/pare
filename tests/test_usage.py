@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -5,9 +6,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
-
+from unittest import mock
 
 CLI = Path(__file__).resolve().parents[1] / "scripts" / "usage.py"
+spec = importlib.util.spec_from_file_location("usage", CLI)
+usage = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(usage)
 SECRET = "private-sentinel"
 RUN = f"{SECRET}-run"
 TURN = f"{SECRET}-turn"
@@ -93,6 +97,9 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         # Codex 2 × (100 - 30 + 40). Claude 2 × (12 + 5 + 8).
         self.assert_stage(result, 1, "complete", 270, 96)
         self.assert_stage(result, 2, "complete", 1016, 18)
+        report = usage.summarize([(1, 10)], [stage(), stage(2, "trial")], reader=result)
+        self.assertIn("Measured total · input excluding cache reads + output 1286 · cache reads 114",
+                      usage.render(report))
 
     def test_conflicts_truncation_and_invalid_counters_reduce_coverage(self):
         codex_file = self.source("codex", "codex", [
@@ -175,6 +182,188 @@ runpy.run_path(sys.argv[0], run_name="__main__")
                     b'{"approved":false,"approved":true,"run":"' + SECRET.encode() + b'"}'):
             result = self.run_cli(raw=raw, exit_code=2)
             self.assertEqual(result["reasons"], ["invalid_request"])
+
+
+def stage(slot=1, kind="build", **changes):
+    return {**dict(stage=slot, kind=kind, phase=1, start=1, end=10,
+                   requested=2, checked=2, model="gpt-6.3-astra", effort="high"), **changes}
+
+
+def scoped(slot=1, **changes):
+    return {**dict(stage=slot, coverage="complete", disjoint=True,
+                   input_plus_output=13, cache_reads=3), **changes}
+
+
+class SummaryTests(unittest.TestCase):
+    def test_parallel_time_and_distinct_outcomes(self):
+        report = usage.summarize(
+            [(1, 12), (3, 10), (10, 15), (17, 20)],
+            [stage(), stage(2, phase=2, start=3, end=15)],
+            checks=[(8, 12), (1, 9), (2, 3)], user=[(1, 4), (3, 10)],
+            decisions=[SECRET, SECRET, "another"], outcomes={SECRET: "fixed", "other": "deferred"},
+            host=[scoped(), scoped(2)])
+        self.assertEqual((report["elapsed"], report["checks"], report["user"]), (17, 11, 9))
+        self.assertEqual([s["seconds"] for s in report["stages"]], [9, 12])
+        text = usage.render(report)
+        self.assertIn("Run summary · Complete", text)
+        self.assertIn("Decisions 2 · verified issues 2 · fixed 1 · deferred 1", text)
+        self.assertIn("Waits can overlap each other and other work.", text)
+        self.assertIn("Measured total · input excluding cache reads + output 26 · cache reads 6", text)
+        self.assertNotIn(SECRET, json.dumps(report))
+
+    def test_interruption_keeps_only_observed_coverage(self):
+        report = usage.summarize([(1, 10), (10, None)],
+                                 [stage(kind="trial", end=None, checked=1)], checks=[(4, None)])
+        self.assertEqual(report["elapsed"], 9)
+        self.assertIsNone(report["checks"])
+        text = usage.render(report)
+        self.assertIn("Partial · continuity, coverage, usage missing", text)
+        self.assertIn("trial · gpt-6.3-astra · high · requested 2 · checked 1 · Unknown", text)
+        self.assertIn("Unknown · missing", text)
+        with self.assertRaises(usage.ScopeError):
+            usage.summarize([(2, 1)], [stage()])
+
+    def test_lost_continuity_and_unlisted_labels_are_explicit(self):
+        report = usage.summarize([(1, 10)], [stage(model=SECRET, effort=SECRET)],
+                                 host=[scoped()], continuous=False)
+        text = usage.render(report)
+        self.assertIn("Partial · continuity, model missing", text)
+        self.assertIn("model unknown · effort unknown", text)
+        self.assertIn("Partial total", text)
+        self.assertNotIn(SECRET, text)
+
+    def test_no_consent_no_read_and_no_guessed_counts(self):
+        with mock.patch.object(usage, "open_regular", side_effect=AssertionError):
+            denied = usage.count({"approved": False})
+            report = usage.summarize([(1, 10)], [stage(), stage(2, "required checks")],
+                                     reader=denied, host=[scoped()])
+        text = usage.render(report)
+        self.assertIn("required checks · Unknown · declined", text)
+        self.assertIn("Partial total · input excluding cache reads + output 13", text)
+
+    def test_duplicate_and_unscoped_host_rows_are_excluded(self):
+        report = usage.summarize([(1, 10)], [stage(), stage(2, "trial"), stage(3, "fixes")],
+                                 host=[scoped(), scoped(), scoped(2, disjoint=False), scoped(3)])
+        self.assertEqual([s["gap"] for s in report["stages"]], ["overlap", "overlap", None])
+        self.assertIn("Partial total · input excluding cache reads + output 13", usage.render(report))
+        with self.assertRaises(usage.ScopeError):
+            usage.summarize([(1, 10)], [stage(), stage()])
+        with self.assertRaises(usage.ScopeError):
+            usage.summarize([(1, 10)], [stage()], host=[scoped(cache_reads=-1)])
+
+    def test_select_one_source_per_slot_show_partial_and_cache(self):
+        reader = {"stages": [scoped(input_plus_output=900), scoped(2, coverage="partial"),
+                             scoped(3, input_plus_output=42)], "reasons": []}
+        report = usage.summarize([(1, 10)], [stage(), stage(2, "trial"), stage(3, "fixes")],
+                                 reader=reader, host=[scoped(), scoped(3, coverage="partial")])
+        self.assertEqual([s["input_plus_output"] for s in report["stages"]], [13, 13, 42])
+        self.assertIn("Partial total · input excluding cache reads + output 68 · cache reads 9",
+                      usage.render(report))
+        self.assertIn("Partial · some records missing", usage.render(report))
+
+
+class StorageTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name).resolve()
+        self.directory = self.home / ".pare" / "usage"
+        env = mock.patch.dict(os.environ, HOME=str(self.home))
+        env.start()
+        self.addCleanup(env.stop)
+        self.report = usage.summarize([(1, 10)], [stage(model=SECRET)], decisions=[SECRET])
+
+    def test_status_never_creates_or_writes_and_old_owner_cannot_replace(self):
+        self.assertIsNone(usage.status("0" * 64))
+        self.assertFalse(self.directory.exists())
+        ticket = usage.save(self.report)
+        key, writer = ticket
+        path = self.directory / key
+        self.assertEqual(self.directory.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        before = path.stat().st_mtime_ns
+        self.assertEqual(usage.status(key), self.report)
+        self.assertEqual(path.stat().st_mtime_ns, before)
+        for value in (SECRET, writer, key, str(self.home)):
+            self.assertNotIn(value, path.read_text())
+        transferred = usage.save(self.report, ticket)
+        self.assertEqual(transferred[0], key)
+        self.assertNotEqual(transferred[1], writer)
+        final = usage.summarize([(1, 10)], [stage()], host=[scoped()])
+        self.assertIsNotNone(usage.save(final, transferred))
+        self.assertIsNone(usage.save(self.report, ticket))
+        self.assertIsNone(usage.save(self.report, (key, key)))
+        self.assertEqual(usage.status(key), final)
+        self.assertEqual(list(self.directory.iterdir()), [path])
+
+    def test_reject_checkout_links_and_insecure_modes(self):
+        git = self.home / ".git"
+        git.touch()
+        self.assertIsNone(usage.save(self.report))
+        git.unlink()
+        self.directory.parent.mkdir()
+        self.directory.symlink_to(self.home)
+        self.assertIsNone(usage.save(self.report))
+        self.directory.unlink()
+        ticket = usage.save(self.report)
+        path = self.directory / ticket[0]
+        for target, mode in ((self.directory, 0o755), (path, 0o644)):
+            original = target.stat().st_mode
+            target.chmod(mode)
+            self.assertIsNone(usage.status(ticket[0]))
+            self.assertIsNone(usage.save(self.report, ticket))
+            target.chmod(original)
+        path.unlink()
+        path.symlink_to(self.home / SECRET)
+        self.assertIsNone(usage.save(self.report, ticket))
+        self.assertIsNone(usage.status(ticket[0]))
+        self.assertFalse((self.home / SECRET).exists())
+
+    def test_busy_coordinator_leaves_snapshot_readable(self):
+        import fcntl
+        ticket = usage.save(self.report)
+        with usage.private_directory(False) as directory:
+            fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertIsNone(usage.save(self.report, ticket))
+            self.assertEqual(usage.status(ticket[0]), self.report)
+        self.assertIsNotNone(usage.save(self.report, ticket))
+
+    def test_no_free_text_or_corrupt_snapshots_and_atomic_failure(self):
+        for extra in (dict(content=SECRET), dict(model=SECRET), dict(checked=SECRET)):
+            bad = dict(self.report, stages=[dict(self.report["stages"][0], **extra)])
+            self.assertIsNone(usage.save(bad))
+        ticket = usage.save(self.report)
+        with mock.patch.object(os, "replace", side_effect=OSError(SECRET)):
+            self.assertIsNone(usage.save(self.report, ticket))
+        self.assertEqual(usage.status(ticket[0]), self.report)
+        path = self.directory / ticket[0]
+        path.write_text(SECRET)
+        self.assertIsNone(usage.status(ticket[0]))
+        self.assertIsNone(usage.status("../" + SECRET))
+        self.assertIsNone(usage.save(self.report, ticket))
+        self.assertEqual(path.read_text(), SECRET)
+
+
+class SummaryContractTests(unittest.TestCase):
+    def instructions(self, path):
+        return " ".join((CLI.parents[1] / path).read_text().split())
+
+    def test_check_reuse_and_stale_proof(self):
+        build = self.instructions("skills/build/SKILL.md")
+        self.assertIn("affected checks, the riskiest relevant edge and all required checks", build)
+        self.assertIn("unchanged inputs, target, configuration, operation and coverage", build)
+        self.assertIn("independent reproduction", build)
+        self.assertIn("unchanged siblings", build)
+        self.assertIn("Revalidate changed heads and target evidence", self.instructions("shared/codex.md"))
+
+    def test_one_owner_and_read_only_status(self):
+        home = self.instructions("shared/handing-on.md")
+        self.assertIn("one watcher per long check across all phases", home)
+        self.assertIn("previous watcher stopped before the new one polls", home)
+        self.assertIn("Never list keys, open logs", self.instructions("skills/status/SKILL.md"))
+        rules = self.instructions("shared/rules.md")
+        self.assertIn("offer once per run", rules)
+        self.assertIn("Close even when counting was declined", rules)
 
 
 if __name__ == "__main__":

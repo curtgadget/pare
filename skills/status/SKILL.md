@@ -19,6 +19,13 @@ knows.
    Several: give each a single line and the table for the one this session
    has been working on. Do not ask which.
 
+   For an open or closed run with a privately supplied read key, call only
+   `status(key)` in `<Pare root>/scripts/usage.py` and show available totals
+   with `render(report)`. Label these as the last snapshot. If missing,
+   say “Unknown · no local summary”. Never list keys, open logs, ask for
+   counting, save or repair anything. A snapshot cannot establish live
+   status, approval or deployment proof.
+
 2. Read "Phases at a glance", "Shipping" and the optional `Finish:` line
    of `plan.md` from the run's active base (the ledger's `base_ref` in
    Codex, otherwise the integration or main branch named by Shipping).

@@ -233,10 +233,20 @@ to get round the script.
 
 ## Watching and closing
 
+Keep the private summary in the home as “Private run summary” in
+`shared/rules.md` describes. Use a private host channel for observations
+and authorized read keys. Never place counts, keys or source references
+in `run.json`, a handoff page or a chat prompt. Lost continuity means
+partial coverage. At closure report gaps even if counting was declined.
+
 Record each rollout or long check in `monitoring`: `owner_chat`, `target`,
 `status`, `pending`. The chat that started it keeps it unless the person
 moves it. Another phase may build meanwhile if its dependencies allow. Two
 chats never poll one job, and one deployment gets no recurring automation.
+Check the current owner before starting a wait. On transfer stop the old
+watcher, save the new owner against the latest revision, then resume.
+Keep independent work moving. Revalidate changed heads and target evidence
+as above even when an unrelated capture can be reused.
 
 Follow a chat with `wait_threads` and its cursor, not by re-reading
 transcripts. Follow a deployment through the service's own status. Speak when

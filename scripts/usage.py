@@ -14,12 +14,20 @@ one-based physical Claude JSONL line numbers). Ranges within a file must be
 disjoint. Supply sources in observation order when records repeat. The caller
 maps stage slots to labels. The output contains only slots, counts, coverage,
 and fixed reason codes.
+
+For aggregate summaries, use the Python functions summarize(), render(),
+save() and status() from the trusted host. Keep keys in private memory.
 """
+import hashlib
 import json
 import os
+import re
+import secrets
 import stat
 import sys
 from collections import defaultdict
+from contextlib import contextmanager
+from pathlib import Path
 from typing import NamedTuple
 
 
@@ -287,6 +295,271 @@ def count(request):
             for span in source["ranges"]:
                 tally.issues[span["stage"]].add("source_unavailable")
     return tally.report()
+
+
+# The trusted coordinator keeps the observations in memory. Only a validated
+# aggregate may leave it. Neither status nor summarizing opens usage sources.
+KINDS = ("start", "look", "decide", "plan", "check", "preview", "build",
+         "trial", "fixes", "required checks")
+EFFORTS = ("unknown", "none", "minimal", "low", "medium", "high", "xhigh", "max")
+# No arbitrary host strings in storage. Show other known models in chat.
+MODELS = ("unknown", "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6", "opus", "sonnet", "haiku")
+GAPS = ("missing", "overlap", "declined", "incomplete", "unavailable")
+
+
+def duration(intervals):
+    """Union of observed [start, end) intervals on one clock, in seconds."""
+    total = 0
+    through = 0
+    for start, end in sorted(intervals):
+        require(nonnegative(start) and nonnegative(end) and start <= end)
+        total += max(0, end - max(through, start))
+        through = max(through, end)
+    return total
+
+
+def token_rows(slots, host, reader):
+    """Select at most one count per partition, never add two snapshots.
+
+    A host row must attest that it covers only this slot and is disjoint
+    from all other retained slots (including reader data). Ambiguous rows
+    contribute no tokens. Reader rows come from one whole-set count().
+    """
+    candidates = defaultdict(list)
+    for row in host:
+        require(nonnegative(row["stage"]) and row["stage"] in slots)
+        candidates[row["stage"]].append(row)
+    local = {row["stage"]: row for row in reader["stages"]}
+    require(len(local) == len(reader["stages"]) and local.keys() <= slots)
+    for slot in slots:
+        rows = candidates[slot]
+        scoped = (len(rows) == 1 and rows[0].get("disjoint") is True
+                  and rows[0]["coverage"] in ("complete", "partial"))
+        row = rows[0] if scoped else local.get(slot)
+        if row and row["coverage"] == "partial" and local.get(slot, {}).get("coverage") == "complete":
+            row = local[slot]
+        if row and row["coverage"] in ("complete", "partial"):
+            require(nonnegative(row["input_plus_output"]) and nonnegative(row["cache_reads"]))
+            yield slot, (row["input_plus_output"], row["cache_reads"],
+                         None if row["coverage"] == "complete" else "incomplete")
+        elif len(rows) > 1 or (rows and rows[0].get("disjoint") is not True):
+            yield slot, (None, None, "overlap")
+        elif "approval_required" in reader["reasons"]:
+            yield slot, (None, None, "declined")
+        else:
+            yield slot, (None, None, "unavailable" if rows or row or reader["reasons"] else "missing")
+
+
+def summarize(sessions, stages, *, checks=(), user=(), decisions=(), outcomes=None,
+              host=(), reader=None, continuous=True):
+    """Build a fresh report from the full observation set, never a delta.
+
+    sessions, checks and user are lists of UTC second pairs. A missing end
+    means interrupted, with no duration credited past the last checkpoint.
+    stages are distinct slot rows with stage, kind, phase (0 before build),
+    start, end, requested, checked and optional model and effort. decisions
+    are submission keys and outcomes maps each verified defect to its latest
+    disposition. Keys are ephemeral and never included in the result.
+    """
+    require(sessions and stages and type(continuous) is bool)
+    slots = {s["stage"] for s in stages}
+    require(len(slots) == len(stages))
+    counts = dict(token_rows(slots, host, reader or {"stages": [], "reasons": []}))
+    outcomes = {} if outcomes is None else outcomes
+    require(all(value in ("fixed", "deferred", "open") for value in outcomes.values()))
+    dispositions = list(outcomes.values())
+    report = dict(continuous=continuous, decisions=len(set(decisions)), verified=len(outcomes),
+                  fixed=dispositions.count("fixed"), deferred=dispositions.count("deferred"), stages=[])
+    for label, spans in (("elapsed", sessions), ("checks", checks), ("user", user)):
+        completed = [(a, b) for a, b in spans if b is not None]
+        if len(completed) != len(spans):
+            report["continuous"] = False
+        report[label] = duration(completed) if completed or not spans else None
+    for s in stages:
+        seconds = None if s["end"] is None else duration([(s["start"], s["end"])])
+        tokens, cached, gap = counts[s["stage"]]
+        model, effort = s.get("model"), s.get("effort")
+        report["stages"].append(dict(
+            stage=s["stage"], phase=s["phase"], kind=s["kind"], seconds=seconds,
+            requested=s["requested"], checked=s["checked"],
+            model=model if model in MODELS else "unknown", effort=effort if effort in EFFORTS else "unknown",
+            input_plus_output=tokens, cache_reads=cached, gap=gap))
+    return validate_summary(report)
+
+
+def validate_summary(report):
+    """Closed schema for both writes and reads. Reject extra fields at any level."""
+    counters = {"decisions", "verified", "fixed", "deferred"}
+    times = {"elapsed", "checks", "user"}
+    require(set(report) == counters | times | {"continuous", "stages"})
+    require(type(report["continuous"]) is bool and all(nonnegative(report[k]) for k in counters))
+    require(report["fixed"] + report["deferred"] <= report["verified"])
+    require(all(report[k] is None or nonnegative(report[k]) for k in times))
+    require(isinstance(report["stages"], list) and report["stages"])
+    seen = set()
+    for row in report["stages"]:
+        require(set(row) == {"stage", "phase", "kind", "model", "effort", "seconds",
+                             "requested", "checked", "input_plus_output", "cache_reads", "gap"})
+        require(row["kind"] in KINDS and row["model"] in MODELS and row["effort"] in EFFORTS)
+        require(all(nonnegative(row[k]) for k in ("stage", "phase", "requested", "checked")))
+        require(1 <= row["stage"] <= 999 and row["stage"] not in seen)
+        seen.add(row["stage"])
+        require(row["seconds"] is None or nonnegative(row["seconds"]))
+        require(row["gap"] is None or row["gap"] in GAPS)
+        for key in ("input_plus_output", "cache_reads"):
+            require(nonnegative(row[key]) if row["gap"] in (None, "incomplete") else row[key] is None)
+    return report
+
+
+def render(report):
+    validate_summary(report)
+    rows = report["stages"]
+    gaps = []
+    if not report["continuous"]:
+        gaps.append("continuity")
+    if any(s["seconds"] is None or s["checked"] < s["requested"] for s in rows):
+        gaps.append("coverage")
+    if any(s["model"] == "unknown" for s in rows):
+        gaps.append("model")
+    if any(s["gap"] for s in rows):
+        gaps.append("usage")
+    coverage = f"Partial · {', '.join(gaps)} missing" if gaps else "Complete"
+
+    def seconds(value):
+        return "Unknown" if value is None else f"{value}s"
+
+    lines = [f"Run summary · {coverage}",
+             f"Elapsed {seconds(report['elapsed'])} · waiting for checks {seconds(report['checks'])}"
+             f" · waiting for you {seconds(report['user'])}",
+             "Waits can overlap each other and other work.",
+             "Decisions {decisions} · verified issues {verified} · fixed {fixed} · deferred {deferred}".format(**report)]
+    measured = [s for s in rows if s["input_plus_output"] is not None]
+    if measured:
+        label = "Measured total" if "usage" not in gaps and report["continuous"] else "Partial total"
+        lines.append(f"{label} · input excluding cache reads + output "
+                     f"{sum(s['input_plus_output'] for s in measured)}"
+                     f" · cache reads {sum(s['cache_reads'] for s in measured)}")
+    for s in rows:
+        label = (f"Phase {s['phase']} · " if s["phase"] else "") + s["kind"]
+        model = "model unknown" if s["model"] == "unknown" else s["model"]
+        effort = "effort unknown" if s["effort"] == "unknown" else s["effort"]
+        lines.append(f"{label} · {model} · {effort} · requested {s['requested']}"
+                     f" · checked {s['checked']} · {seconds(s['seconds'])}")
+        if s["input_plus_output"] is None:
+            lines.append(f"{label} · Unknown · {s['gap']}")
+        else:
+            extra = " · Partial · some records missing" if s["gap"] else ""
+            lines.append(f"{label} · input excluding cache reads + output {s['input_plus_output']}"
+                         f" · cache reads {s['cache_reads']}{extra}")
+    return "\n".join(lines)
+
+
+def require_absent(directory, name):
+    try:
+        os.stat(name, dir_fd=directory, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    raise ScopeError
+
+
+@contextmanager
+def private_directory(create):
+    """Anchor every operation to a checked directory, never follow a link."""
+    home = Path.home()
+    require(home.anchor == "/" and home != Path("/") and ".." not in home.parts)
+    target = home / ".pare" / "usage"
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directory = os.open("/", flags)
+    path = Path("/")
+    try:
+        for part in target.parts[1:]:
+            path /= part
+            if create and path in (target.parent, target):
+                try:
+                    os.mkdir(part, 0o700, dir_fd=directory)
+                except FileExistsError:
+                    pass
+            child = os.open(part, flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+            info = os.fstat(child)
+            if path in (home, target.parent, target):
+                require(info.st_uid == os.getuid() and not info.st_mode & 0o022)
+            if path == target:
+                require(stat.S_IMODE(info.st_mode) == 0o700)
+            require_absent(directory, ".git")
+        yield directory
+    finally:
+        os.close(directory)
+
+
+def read_summary(directory, key):
+    require(isinstance(key, str) and re.fullmatch("[0-9a-f]{64}", key))
+    before = os.stat(key, dir_fd=directory, follow_symlinks=False)
+    require(stat.S_ISREG(before.st_mode))
+    fd = os.open(key, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(fd)
+        require(os.path.samestat(before, info) and info.st_uid == os.getuid()
+                and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600)
+        data = decode(stream.read())
+    require(set(data) == {"writer", "summary"} and re.fullmatch("[0-9a-f]{64}", data["writer"]))
+    validate_summary(data["summary"])
+    return data
+
+
+# Missing facilities, stale writers and malformed data all fail closed.
+STORAGE_ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError, ImportError)
+
+
+def status(key):
+    """Read with just the run key. Never create, lock, update or repair."""
+    try:
+        with private_directory(False) as directory:
+            return read_summary(directory, key)["summary"]
+    except STORAGE_ERRORS:
+        return None
+
+
+def save(report, ticket=None):
+    """Coordinator only. Return (private run key, single-use writer token).
+
+    Pass the latest pair on every replacement. Transfer ownership by saving
+    once and handing the returned pair privately to the new coordinator.
+    On failure return None and keep the summary in chat.
+    """
+    try:
+        import fcntl
+        require(ticket is None or (isinstance(ticket, tuple) and len(ticket) == 2))
+        key = secrets.token_hex(32) if ticket is None else ticket[0]
+        writer = secrets.token_hex(32)
+        # Validate the actual bytes being written, independent of caller mutation.
+        data = json.dumps({"writer": hashlib.sha256(writer.encode()).hexdigest(),
+                           "summary": report}).encode()
+        validate_summary(decode(data)["summary"])
+        with private_directory(True) as directory:
+            fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if ticket is not None:
+                previous = read_summary(directory, key)
+                verifier = hashlib.sha256(ticket[1].encode()).hexdigest()
+                require(secrets.compare_digest(previous["writer"], verifier))
+            else:
+                require_absent(directory, key)
+            temp = secrets.token_hex(32)
+            fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600, dir_fd=directory)
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    require(stat.S_IMODE(os.fstat(fd).st_mode) == 0o600)
+                    stream.write(data)
+                    stream.flush()
+                    os.fsync(fd)
+                os.replace(temp, key, src_dir_fd=directory, dst_dir_fd=directory)
+            except BaseException:
+                os.unlink(temp, dir_fd=directory)
+                raise
+        return key, writer
+    except STORAGE_ERRORS:
+        return None
 
 
 def main():

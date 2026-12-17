@@ -42,6 +42,13 @@ also proves the plan can stand on its own.
    and any newer scoped instruction from the home. For an older plan with no
    `Finish:` line, follow its existing instructions.
 
+   Follow “Private run summary” in the house rules. Report the phase start
+   from invocation, model and known effort to the coordinator privately.
+   Return end times, waits, requested and achieved coverage, scoped counts
+   if available, submitted decisions and distinct verified outcomes. Separate
+   trial, fixes and required checks. On interruption send the last checkpoint.
+   Leave writing and any count offer to the coordinator.
+
    With “Known fixes only” or “Finish after phase checks”, start no tester
    or walkthrough clock. Keep known blockers, required verification, and
    first-look approval on both routes. The closing implementation PR may
@@ -107,6 +114,15 @@ also proves the plan can stand on its own.
    changes what people see, put a picture of the real screen in your report
    or in the pull request. A check that passes is not a look. Do not save
    pictures into the run folder or commit them.
+
+   Assign one watcher per long check and continue independent work. After
+   edits rerun affected checks, the riskiest relevant edge and all required
+   checks. Reuse a passing optional result or capture only for unchanged
+   inputs, target, configuration, operation and coverage. Include dependencies,
+   role and artifact when comparing inputs. If equivalence is uncertain,
+   check again. Keep independent reproduction of findings. Avoid a second
+   screenshot catalogue for unchanged siblings. Follow Shipping for proof
+   on the current head regardless of earlier captures or measurements.
 
    When the phase reads data that something else records, exercise the
    real path that records it at least once: go through the screen or step
