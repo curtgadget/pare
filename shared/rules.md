@@ -76,7 +76,8 @@ over one, say so and why in one line.
 | Reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each with 40 words of evidence and a 30-word fix at most |
 | Re-check | one per reviewer at most, in the two cases the check stage names |
-| Fresh-eyes trial | 1 fresh tester, run once on the strongest model, at most 7 findings (blockers and majors only), no re-run |
+| Fresh-eyes trial | 1 fresh tester, run once, at most 7 findings (blockers and majors only), no re-run |
+| Walkthrough time | One limit including setup and all devices. Primary browser or CLI 5 minutes, simulator 20 minutes. The person can override it in minutes. |
 | Preview page | one screen: 8 steps a strip, 8 phases, 3 "done when" lines each, 40 pieces of wording |
 | A chat message | about 150 words |
 
@@ -91,13 +92,20 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare folder` | Where run folders are created | `docs/pare` |
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
-| `Pare reviewer model` | Model for reviewers and fresh-eyes trials | the strongest the harness offers, else the session's |
+| `Pare reviewer model` | Model for plan reviewers | the strongest the harness offers, else the session's |
+| `Pare trial model` | Model for the fresh tester only | `Pare reviewer model` if set, else the strongest available or the session's model (see Trial) |
 | `Pare build model` | One model for every build phase, overriding the plan's suggestions | the plan suggests one per phase |
 | `Pare models` | Which of your models is which tier, as the harness names them: `strongest <name>; middle <name>; cheapest <name>` | read from the harness when its models have a plain order, otherwise tiers only |
 | `Pare surface` | `widget`, `file` or `chat` | best available |
 | `Pare plan view` | `page` or `text`: how the plan is shown before building | `page` |
 | `Pare keep` | `brief` or `all`: what stays in the run folder once the build is done | `brief` |
 | `Pare budgets` | Overrides, for example `reviewers 2; plan words per phase 400` | table above |
+
+Leave reasoning effort under the person's control. Before changing the tester
+default, compare both models outside real runs on identical frozen tasks with
+known defects and clean controls. Include a state error and extreme device or
+text sizing. Require no missed known blockers, equal or better detection, no
+added false alarms and a measured cost improvement.
 
 ## The run folder
 

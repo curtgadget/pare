@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 4,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
   "plan_sha256": "d23ae4f81adca4b3d90ccbb2da28ddd12e909c884956dff526f554d64eeadfb5",
-  "plan_commit": null,
+  "plan_commit": "418db5d42cf997ad8ba86fce7fc85fc5ffd2367e",
   "build_model": null,
   "decisions": [
     {
@@ -78,16 +78,23 @@
     {
       "id": 1,
       "depends_on": [],
-      "implementation": "not_started",
+      "implementation": "building",
       "review": "not_open",
       "branch": "codex/pare-0.14.0-phase-1",
       "worktree": ".",
-      "chat": null,
+      "chat": {
+        "id": "p1-af43219d109b",
+        "host_id": "local"
+      },
       "pr": null,
       "observed_at": null,
       "handoff": {
-        "status": "none",
-        "authorization": null
+        "status": "started",
+        "authorization": "Submitted Pare 0.14.0 preview · go ahead · save plan files yes",
+        "attempt_id": "p1-af43219d109b",
+        "requested_at": "2026-12-17T20:32:26+00:00",
+        "target_host": "local",
+        "target_path": "."
       },
       "merge": {
         "status": "unknown",
