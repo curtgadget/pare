@@ -1,0 +1,29 @@
+{
+  "title": "Choose how the run finishes",
+  "decisions": [
+    {
+      "id": "finish",
+      "question": "How should this run finish?",
+      "context": "Name any extra devices or screens in the note. They share the walkthrough allowance. Required checks still run.",
+      "options": [
+        {
+          "id": "focused",
+          "label": "Focused walkthrough and fixes",
+          "detail": "Try one task and its riskiest edge, then fix verified issues and known problems. Allow five minutes total for browser setup and testing, plus time for fixes and required checks.",
+          "recommended": true,
+          "why": "The checkout flow is runnable in the browser."
+        },
+        {
+          "id": "fixes",
+          "label": "Known fixes only",
+          "detail": "Work through the list we have and skip the walkthrough. Allow time for fixes and required checks."
+        },
+        {
+          "id": "checks",
+          "label": "Finish after phase checks",
+          "detail": "Keep required checks and leave optional polish for later."
+        }
+      ]
+    }
+  ]
+}

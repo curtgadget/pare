@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 10,
+  "revision": 12,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -136,16 +136,22 @@
       "depends_on": [
         1
       ],
-      "implementation": "building",
-      "review": "not_open",
+      "implementation": "verified",
+      "review": "ready",
       "branch": "codex/pare-0.14.0-phase-2",
       "worktree": "pare-014-p2/pare",
       "chat": {
         "id": "p2-c3f28df34e89",
         "host_id": "local"
       },
-      "pr": null,
-      "observed_at": null,
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/20",
+        "head": "66364e2357a963120588677a747d112e7349b3a4",
+        "state": "open",
+        "draft": false,
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T20:52:41+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 1 merged · confirmed PR #18",
@@ -164,10 +170,16 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
-        "passed": [],
+        "commit": "5c038484be8bdac7b7528975a3a03937fd66a9a0",
+        "passed": [
+          "All three finishes agree between isolated browser submissions, copyable text, Preview, and both handoff forms. Fresh GPT-6.2 Sol High sessions confirmed each route.",
+          "A disposable in-progress walkthrough honored a skip, kept the completed checkpoint and known fix, and closed with installed-build proof and its watcher pending.",
+          "All four legacy examples match the integration baseline byte for byte on both surfaces.",
+          "61 Python tests, JavaScript syntax, isolated Chrome and chat bridge, plan digest, and whitespace checks passed.",
+          "After integrating phase 3, 69 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks passed on the combined checkout."
+        ],
         "pending": [
-          "live page and text submissions agree through Preview and a fresh session’s handoff on each route. In a sandbox, skipping a planned trial keeps known fixes and closes with pending release work visible. Old examples render unchanged."
+          "Observe CI and independent approval on the final PR head before evaluating merge readiness."
         ]
       }
     },
@@ -186,12 +198,12 @@
       },
       "pr": {
         "url": "https://github.com/curtgadget/pare/pull/19",
-        "state": "open",
+        "head": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
         "draft": false,
-        "head": "ebb1f258a3653bd745fa2329446355d8b33da523",
-        "merge_commit": null
+        "state": "merged",
+        "merge_commit": "6a272e89ea2ab69fb7e078442fdb508fd99ad621"
       },
-      "observed_at": "2026-12-17T20:51:52+00:00",
+      "observed_at": "2026-12-17T20:56:33+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 1 merged · confirmed PR #18",
@@ -201,8 +213,8 @@
         "target_path": "pare-014-p3/pare"
       },
       "merge": {
-        "status": "unknown",
-        "reason": ""
+        "status": "merged",
+        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/19"
       },
       "release": {
         "status": "unknown",
@@ -210,11 +222,12 @@
         "reason": ""
       },
       "checks": {
-        "commit": "ebb1f258a3653bd745fa2329446355d8b33da523",
+        "commit": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
         "passed": [
           "Synthetic CLI returned exact per-stage Codex and Claude totals, including deduplication, reasoning and cache arithmetic.",
           "Denied and invalid-scope CLI invocations opened no source. Unsafe paths, incomplete events, conflicting totals and private output sentinels were checked.",
-          "66 Python tests, JavaScript syntax, isolated browser and chat bridge, ledger validation and whitespace checks passed."
+          "66 Python tests, JavaScript syntax, isolated browser and chat bridge, ledger validation and whitespace checks passed.",
+          "GitHub compatibility passed on the merged PR head. Only the ledger changed after local verification, and the integration merge tree matches the PR head."
         ],
         "pending": [
           "GitHub compatibility on the final PR head.",

@@ -16,7 +16,7 @@ spec.loader.exec_module(pages)
 class PageTests(unittest.TestCase):
     def test_examples_render_on_both_surfaces_without_external_pare_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look", "today"):
+            for name in ("decisions", "preview", "look", "today", "finish"):
                 for surface in ("default", "chatgpt"):
                     out = Path(tmp) / f"{name}-{surface}.html"
                     self.assertEqual(pages.main([str(ROOT / f"examples/{name}.json"), str(out), "--surface", surface]), 0)
@@ -25,9 +25,19 @@ class PageTests(unittest.TestCase):
                     self.assertNotIn('<script src=', html)
                     self.assertEqual("<!doctype html>" in html, surface == "default")
 
+    def test_finish_reuses_an_ordinary_decision_after_the_look(self):
+        finish = json.loads((ROOT / "examples/finish.json").read_text())["decisions"][0]
+        look = json.loads((ROOT / "examples/look.json").read_text())
+        look["decisions"].append(finish)
+        self.assertEqual(finish["id"], "finish")
+        self.assertFalse(finish.get("look", False))
+        self.assertEqual([option["id"] for option in finish["options"]], ["focused", "fixes", "checks"])
+        errors, warnings, _ = pages.check(look)
+        self.assertEqual((errors, warnings), ([], []))
+
     def test_claude_and_chatgpt_share_identical_pare_fragments(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look", "today"):
+            for name in ("decisions", "preview", "look", "today", "finish"):
                 source = str(ROOT / f"examples/{name}.json")
                 claude, chatgpt = Path(tmp) / "claude.html", Path(tmp) / "chatgpt.html"
                 self.assertEqual(pages.main([source, str(claude), "--fragment"]), 0)
