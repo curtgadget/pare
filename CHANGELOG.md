@@ -3,6 +3,21 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## 0.14.0 (unreleased)
+
+Choose how a run finishes on the decision page. Preview repeats the choice
+and what it leaves out. A focused walkthrough shares one time allowance across
+setup and devices. You can skip it while keeping completed observations,
+verified fixes and required checks. The tester has its own optional model setting.
+
+Pare reuses current evidence for equivalent checks and keeps one owner for each
+long check. The run summary separates elapsed time, waits, decisions, verified
+outcomes and optional local token counts. Usage counting requires explicit
+permission for each run and its named sources. The OpenAI archive excludes
+project run folders.
+
+The combined candidate includes all unreleased 0.13.0 changes below.
+
 ## 0.13.0 (unreleased)
 
 When deployment depends on a permission or provider feature, Pare compares

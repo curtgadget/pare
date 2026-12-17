@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -184,6 +185,45 @@ class PageTests(unittest.TestCase):
                 for name in ("templates/page.js", "templates/page.html", "scripts/run_state.py", "shared/codex.md"):
                     self.assertIn(name, archive.namelist())
                 self.assertIsNone(archive.testzip())
+
+    def test_candidate_manifest_versions_agree(self):
+        manifests = ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
+        versions = [json.loads((ROOT / name).read_text())["version"] for name in manifests]
+        self.assertEqual(versions, [versions[0]] * len(manifests))
+        self.assertTrue(versions[0])
+
+    def test_project_runs_are_excluded_from_archive_and_opencode_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "source"
+            for folder in ("adapters", "agents", "examples", "scripts", "shared", "skills", "templates",
+                           ".claude-plugin", ".codex-plugin"):
+                shutil.copytree(ROOT / folder, root / folder)
+            for name in ("plugin.json", "LICENSE", "README.md"):
+                shutil.copy2(ROOT / name, root / name)
+            run = root / "docs/pare/synthetic-run/nested"
+            run.mkdir(parents=True)
+            (run.parent / "run.json").write_text('{"private": "synthetic-ledger-sentinel"}')
+            (run / "private-path.txt").write_text("/synthetic/local/session.jsonl")
+            shutil.copy2(ROOT / "docs/guide.md", root / "docs/guide.md")
+
+            subprocess.run([sys.executable, str(root / "scripts/pack.py"), "--target", "openai",
+                            "--output", tmp], check=True)
+            extracted = Path(tmp) / "extracted"
+            with zipfile.ZipFile(Path(tmp) / "pare-openai.zip") as archive:
+                archive.extractall(extracted)
+            self.assertTrue((extracted / "docs/guide.md").is_file())
+            self.assertFalse((extracted / "docs/pare").exists())
+
+            config = Path(tmp) / "opencode"
+            subprocess.run([sys.executable, str(root / "adapters/opencode/install.py"),
+                            "--config-dir", str(config)], check=True)
+            self.assertFalse(list(config.rglob("run.json")))
+            self.assertFalse(list(config.rglob("private-path.txt")))
+            bundle = config / "skills/pare-start/pare"
+            for relative in ("scripts/usage.py", "scripts/run_state.py", "shared/codex.md",
+                             "shared/rules.md", "shared/trial-contract.md", "shared/reviewer-contract.md"):
+                for runtime in (extracted, bundle):
+                    self.assertEqual((runtime / relative).read_bytes(), (root / relative).read_bytes())
 
     def test_trial_contract_and_skill_packaged_and_installed(self):
         with tempfile.TemporaryDirectory() as tmp:

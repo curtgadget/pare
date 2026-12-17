@@ -59,6 +59,19 @@ class RunStateTests(unittest.TestCase):
         self.assertEqual(updated["phases"][0]["release"]["status"], "unknown")
         self.assertEqual(updated["phases"][1], self.state["phases"][1])
 
+    def test_original_schema_one_without_deployment_fields_round_trips(self):
+        phase = self.state["phases"][0]
+        release = {"status": "held", "target": "store", "reason": "Awaiting store approval"}
+        phase["release"] = release
+        saved = run.write(self.path, self.state)
+        self.assertEqual(run.main(["validate", str(self.path)]), 0)
+        self.assertEqual(run.load(self.path), saved)
+        updated = run.reconcile(saved, self.facts())
+        round_trip = run.write(self.path, updated, expected=saved["revision"])
+        self.assertEqual(run.load(self.path), round_trip)
+        self.assertEqual(round_trip["schema_version"], 1)
+        self.assertEqual(round_trip["phases"][0]["release"], release)
+
     def deployment(self, automatic=False):
         phase = self.state["phases"][0]
         phase["implementation"] = "verified"
@@ -399,6 +412,10 @@ class RunStateTests(unittest.TestCase):
         self.assertEqual(updated["phases"][2], closing)
         self.assertEqual(updated["monitoring"], self.state["monitoring"])
         self.assertIsNone(updated["plan_commit"])
+        self.assertEqual(updated["phases"][0]["release"]["status"], "held")
+        updated["phases"][0]["release"]["status"] = "ready"
+        with self.assertRaisesRegex(ValueError, "missing matching target evidence for switch identity"):
+            run.validate(updated)
 
     def test_uncertain_dispatch_cannot_duplicate_chat(self):
         self.state["phases"][0]["handoff"] = {"status": "dispatching", "authorization": "User turn 12",
@@ -430,11 +447,13 @@ class RunStateTests(unittest.TestCase):
 
     def test_closed_run_retains_release_monitoring_without_plan(self):
         self.state["monitoring"] = [{"owner_chat": "chat-1", "target": "run-url", "status": "running", "pending": ["health"]}]
+        phase = self.deployment()
         (self.path.parent / "plan.md").unlink()
         run.write(self.path, self.state)
         updated = run.reconcile(run.load(self.path), self.facts())
         run.write(self.path, updated, expected=0)
         self.assertEqual(run.load(self.path)["monitoring"], self.state["monitoring"])
+        self.assertEqual(run.load(self.path)["phases"][0]["release"], phase["release"])
 
     def drop(self, phase_id=1, reason="Energy is only asked behind Health sleep sync"):
         phase = self.state["phases"][phase_id - 1]
