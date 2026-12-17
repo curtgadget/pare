@@ -83,9 +83,10 @@ attempt. Pare stops scheduling optional steps, preserves observations already
 made and records the remaining coverage. An interrupted attempt is incomplete.
 Required checks, visual approval and deployment evidence still apply.
 
-You can choose a model for the trial independently from the models for plan
-review and building. The trial uses the harness's strongest available model by
-default. Set effort separately in the harness.
+Use `Pare trial model` to choose a tester independently from plan review and
+building. Pare tries that setting first, then `Pare reviewer model`, then the
+strongest model it can identify, then the model in the current session. Set
+effort separately in the harness.
 
 ## Measure a run locally
 
@@ -97,10 +98,11 @@ for the exact work, Pare can use them without reading session files. Declined,
 missing, unsupported or incomplete sources leave coverage unknown or partial.
 
 The run summary reports elapsed time, waits, submitted decisions and verified
-outcomes separately. Available token figures report uncached input plus output
-and cache reads separately. The opt-in reader works locally with the approved
-ranges. If local storage is available, the coordinator keeps only aggregates
-and coverage in an owner-only file under `~/.pare/usage/`, outside the project.
+outcomes separately. Available token figures show input excluding cache reads
+plus output, with cache reads reported separately. The opt-in reader works
+locally with the approved ranges. If local storage is available, the coordinator
+keeps only aggregates and coverage in an owner-only file under `~/.pare/usage/`,
+outside the project.
 Ask the coordinator to delete the aggregate for this run, or remove its single
 file using the private run key. This leaves the host's session files alone.
 
