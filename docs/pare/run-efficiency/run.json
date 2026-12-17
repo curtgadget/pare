@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 4,
+  "revision": 6,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -78,16 +78,22 @@
     {
       "id": 1,
       "depends_on": [],
-      "implementation": "building",
-      "review": "not_open",
+      "implementation": "verified",
+      "review": "ready",
       "branch": "codex/pare-0.14.0-phase-1",
       "worktree": ".",
       "chat": {
         "id": "p1-af43219d109b",
         "host_id": "local"
       },
-      "pr": null,
-      "observed_at": null,
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/18",
+        "state": "open",
+        "draft": false,
+        "head": "11555d732d1d2c2f928b769091508b478015e1a9",
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T20:38:02+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Submitted Pare 0.14.0 preview · go ahead · save plan files yes",
@@ -97,8 +103,8 @@
         "target_path": "."
       },
       "merge": {
-        "status": "unknown",
-        "reason": ""
+        "status": "held",
+        "reason": "Requires green current-head CI, independent approval on that head, resolved feedback and no conflicts. Ian handles the merge."
       },
       "release": {
         "status": "unknown",
@@ -106,11 +112,14 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
-        "passed": [],
-        "pending": [
-          "a live CLI trial with a one-minute override and delayed second task stops without starting more work. A separate live skip preserves coverage and never reports clean. Standalone trial and plan review keep independent model selection."
-        ]
+        "commit": "11555d732d1d2c2f928b769091508b478015e1a9",
+        "passed": [
+          "Live one-minute CLI trial timed out during the delayed second action. No further task started.",
+          "Separate live skip retained the lookup, reported the issued seat unknown and returned could not run. No collection followed the in-flight wait.",
+          "Written contracts keep standalone tester selection independent of plan review. The Check skill is unchanged.",
+          "58 Python tests, JavaScript syntax, isolated Chromium and chat bridge, ledger validation, plan digest and whitespace checks passed."
+        ],
+        "pending": []
       }
     },
     {
