@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 20,
+  "revision": 21,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -319,10 +319,10 @@
         "url": "https://github.com/curtgadget/pare/pull/22",
         "state": "open",
         "draft": true,
-        "head": "6ceedf54e188f1765be93d33386b83702dea1d5b",
+        "head": "508273e61450fbd3a62de72c6529ba9f8cec4f4c",
         "merge_commit": null
       },
-      "observed_at": "2026-12-17T21:19:54+00:00",
+      "observed_at": "2026-12-17T21:21:46+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 4 merged · PR #21 confirmed",
@@ -345,7 +345,7 @@
             "name": "count Codex usage",
             "identity": "Codex desktop user",
             "artifact_kind": "build",
-            "artifact": "sha256:bbbcef5491300b00f16814b51546775d355a88bba0933b3d569c452cf2cedde2"
+            "artifact": "sha256:b1c957b089b9c84dfe42d6f55a9b9d2a66077d10ab6df95a1547a977adc0d4a4"
           },
           {
             "name": "count Claude Code usage",
@@ -356,12 +356,13 @@
         ]
       },
       "checks": {
-        "commit": "6ceedf54e188f1765be93d33386b83702dea1d5b",
+        "commit": "d2b3e68adaa335509cea42443408074e8efc4a32",
         "passed": [
           "Clean tracked candidate passed 84 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks.",
           "The unpacked OpenAI archive rendered all three finish choices and returned a changed selection. The archive excluded all project run files.",
           "The unpacked reader returned exact synthetic Codex and Claude totals. The denied path opened no synthetic source. No real session logs were read.",
-          "The temporary OpenCode install and clean tracked source layouts were checked for the reader, contracts, deployment rules and private data exclusion. The 0.13.0 notes, credit and issue intake matched the baseline."
+          "The temporary OpenCode install and clean tracked source layouts were checked for the reader, contracts, deployment rules and private data exclusion. The 0.13.0 notes, credit and issue intake matched the baseline.",
+          "The packaged guide was corrected to document tester model fallback and token units. The unpacked diff contained only the guide. Python, JavaScript, browser finish selection and synthetic positive and denied counts passed on the rebuilt candidate."
         ],
         "pending": [
           "GitHub CI and independent review require observation on the final PR head. Merge eligibility is unevaluated.",
