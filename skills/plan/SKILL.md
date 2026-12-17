@@ -31,19 +31,32 @@ and the builder has to decide. Too long, and nobody can hold it.
    chose, and its "Done when" ends with "shown to the person, and they said
    to carry on". Every later phase depends on it.
 
-   Whenever `brief.md` chooses a fresh-eyes trial and tuning phase (true by
-   default for look-first runs and any run with a runnable user-facing flow),
-   the plan ends with a final Tuning phase that depends on all phases before
-   it. In a fresh session, it starts by running one fresh-eyes trial of the
-   assembled product cold, then fixes verified trial findings together with
-   any reactions collected on the tuning list in one pull request (or closes
-   the run if both are empty). It lists no code changes in advance.
+   Use the submitted finish choice in `brief.md`. For an older brief or plan
+   without this choice, honor its existing instructions.
+
+   - `focused` ends with a Tuning phase that depends on every other phase.
+     It runs one cold attempt on the assembled product in a fresh session,
+     then addresses verified trial findings and known items together and
+     closes the run. Give it one user goal, its riskiest edge and only named
+     extras. Plan one shared allowance, including setup and all devices.
+   - `fixes` works through verified known items without running a walkthrough.
+   - `checks` finishes after required verification and lists deferred optional
+     polish with reasons.
+
+   For `fixes` and `checks`, name one implementation phase with no dependents
+   as the closing phase in Shipping. It can start with its independent peers.
+   Hold its merge until the other work has merged or been explicitly dropped.
+   Bring the merged work into the closing branch, handle remaining items and
+   close in that implementation PR. Do not add a spare phase or PR. Both routes
+   keep known blockers, required tests, first-look approval and deployment
+   conditions. Neither starts a tester or a walkthrough clock.
 
 4. Write `plan.md`:
 
    ```
    # Plan: <name>
    Brief: ./brief.md
+   Finish: <one line summarizing the submitted finish, when present>
    Pictures: ./mockups, if the build follows pictures. Leave out otherwise.
    Shipping: how the phases reach the main branch.
 
@@ -67,12 +80,11 @@ and the builder has to decide. Too long, and nobody can hold it.
      for example "Build phase 2 of docs/pare/<name>/plan.md".
 
    ## Trial brief
-   Included whenever the plan ends with a tuning phase. Give concrete launch
-   and setup steps plus one concrete user goal for a fresh tester to try the
-   running product end-to-end cold. Include no persona and no link to
-   `brief.md` (`pare:trial` copies `Turned down` and `Not doing` from
-   `brief.md` inline as exclusions). Leave the section out if there is no
-   tuning phase.
+   For the focused walkthrough, give concrete launch and setup steps, one
+   goal, its riskiest edge, named extras, tester model, shared allowance and
+   what's left out. Include no persona and no link to `brief.md` (`pare:trial`
+   copies `Turned down` and `Not doing` inline as exclusions). Leave the
+   section out for either shorter route.
 
    ## Wording
    | Where | Words |
@@ -82,6 +94,13 @@ and the builder has to decide. Too long, and nobody can hold it.
    ## Risks we accepted
    Five lines at most.
    ```
+
+   **Finish.** Immediately below `Brief:`, use one optional `Finish:` line.
+   Start with the chosen label. Include scope and what is skipped. For a
+   walkthrough include the planned tester model, total minutes covering setup
+   and all devices, and named extras. For either shorter route say that there
+   is no walkthrough, tester or time allowance. When scope changes later,
+   update the brief, this line and the affected phase instructions together.
 
    **Shipping.** Follow the project's own rules. Where it has none, the
    default is one pull request per phase, each opened once the phases it
@@ -156,7 +175,8 @@ and the builder has to decide. Too long, and nobody can hold it.
    "Tuning: <run name>", with a line for each reaction saying what is wrong,
    where it was seen and which phase built it. Where there is no tracker,
    use a "Tuning list" section at the end of `plan.md`. Say in "Shipping"
-   which of the two this run uses.
+   which of the two this run uses. Keep the list for known fixes and deferred
+   items even without a walkthrough. Give every declined item a reason.
 
 5. Put no code in the plan. Names, shapes of data and rules are fine.
 

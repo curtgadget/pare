@@ -19,10 +19,14 @@ knows.
    Several: give each a single line and the table for the one this session
    has been working on. Do not ask which.
 
-2. Read only the "Phases at a glance" table and the "Shipping" line of
-   `plan.md`, from the main branch as it is now, not from this checkout if
-   the two differ. If `brief.md` has an "Outcome", the run is closed: say
-   what was built and any outstanding holds in the Outcome, then stop.
+2. Read "Phases at a glance", "Shipping" and the optional `Finish:` line
+   of `plan.md` from the run's active base (the ledger's `base_ref` in
+   Codex, otherwise the integration or main branch named by Shipping).
+   Check the latest base and any explicitly approved scope change before
+   relying on a checkout. If `brief.md` has an "Outcome", say what was built,
+   the finish and any skipped or incomplete coverage, and the outstanding
+   holds from Outcome and the ledger. Use live release facts for work that
+   was pending at closure, then stop.
 
 3. Look each phase up where the truth is.
 
@@ -48,7 +52,8 @@ knows.
    record gives. A dropped phase is finished business: leave it out of the
    merge order and the next move, and do not count it as left to do.
    "Waiting on" names who or what: you to merge, phase 2 to merge first, the
-   checks, your reaction to the first screen. For a deployment hold, name
+   checks, your reaction to the first screen. For a closing PR, list sibling
+   merges still required by Shipping. For a deployment hold, name
    the missing evidence and whether it also holds merge. Check the current
    target, role and artifact against the cited result before saying it cleared.
 
@@ -62,10 +67,14 @@ knows.
      "nothing" if that is the answer.
    - If more than one pull request is open, the order to merge them in,
      taken from the plan's "Depends on" column, and which will need
-     bringing up to date after the one before it merges.
+     bringing up to date after the one before it merges. Apply any separate
+     closing-merge order in Shipping without treating it as a start dependency.
    - Anything the "Shipping" line says is still held, such as a release or
      someone's approval. Merged is not released. If the run has a tuning
-     list, say how many items are on it.
+     list, say how many items are on it. Include the selected finish and
+     coverage skipped or incomplete, including an outstanding stop when the
+     owner has yet to return. Check with the recorded owner for the latest
+     coverage and avoid polling their work yourself.
 
 6. Change nothing. Status does not merge, close, start a phase or edit the
    plan. If every phase is merged or dropped and the run was never closed,

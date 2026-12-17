@@ -40,7 +40,12 @@ them that as a picture, and asks once.
      from it, a rough size, the model the plan suggests for it (`model`,
      on every phase), and the top "Done when" checks. The page shows the
      first three. If "Shipping" holds release or merge for target evidence,
-     include what clears the hold in the phase's visible `gets` text.
+     include what clears the hold in the phase's visible `gets` text. When the
+     plan has a `Finish:` line, use the same scope in the closing phase's
+     existing `gets` text. Start with “Finish · {choice}”. Include scope, what
+     is left out, tester model and total allowance when applicable, or say
+     there is no tester or walkthrough on the shorter routes. Keep this
+     description visible alongside required checks and deployment conditions.
    - **wording**: the plan's "Wording" table, as it is.
    - **save**: one line saying what saving the plan files means here, for
      example "Also commit the plan files on this branch, so a fresh build
@@ -63,9 +68,10 @@ them that as a picture, and asks once.
 5. Stop and wait for the answer.
 
 6. Without a page, give the same things in chat, briefly and in this order:
-   the summary, the "Phases at a glance" table with any deployment holds,
-   the check's counts, then each "your call" item with your pick. Ask
-   whether to go ahead.
+   the summary, the "Phases at a glance" table with the same finish description
+   and deployment holds, the check's counts, then each "your call" item with
+   your pick. Ask whether to go ahead. A saved finish answer does not approve
+   the plan on either surface.
 
 7. Act on the answer.
 
@@ -109,8 +115,12 @@ them that as a picture, and asks once.
      and promise nothing from this one.
 
    - **Change first**: read the note, change `plan.md`, and `brief.md` if a
-     decision moved. If the change alters how a phase works, the check
-     stage's one targeted re-check applies. Then rebuild the page and show it
+     decision moved. For a finish change, update the closing instructions and
+     `Finish:` line, record the scoped decision and refresh the plan hash
+     deliberately before generating another handoff. Keep required proof,
+     monitoring and warnings. For an active run follow `shared/handing-on.md`.
+     If the change alters how a phase works, the check stage's one targeted
+     re-check applies. Then rebuild the page and show it
      again. A note that only changes which models phases run on is not a
      reason for a second round: change them in `plan.md`, say so in one
      line, and treat it as a go-ahead.
