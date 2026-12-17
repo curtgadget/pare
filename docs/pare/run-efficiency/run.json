@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "revision": 6,
+  "run_id": "run-efficiency",
+  "repository": "curtgadget/pare",
+  "base_ref": "codex/pare-0.14.0",
+  "plan_sha256": "d23ae4f81adca4b3d90ccbb2da28ddd12e909c884956dff526f554d64eeadfb5",
+  "plan_commit": "418db5d42cf997ad8ba86fce7fc85fc5ffd2367e",
+  "build_model": null,
+  "decisions": [
+    {
+      "source": "Ian’s request for additive 0.14.0 planning",
+      "decision": "Keep all unreleased 0.13.0 work at cb206eccef2d13d72fabbc2e036818067582e27b. Planning only until build approval.",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "source": "Submitted Pare answers · usage = a",
+      "decision": "Offer local counting only with specific opt-in for identified Codex or Claude Code sessions. This choice grants no access to logs.",
+      "phases": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "source": "Submitted Pare answers · time = a",
+      "decision": "Share one allowance across setup and all devices. Start at five minutes for a browser or CLI and twenty for a simulator.",
+      "phases": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "source": "Submitted Pare answers · shipping = a",
+      "decision": "One integration branch. Try a real run there before main. Publishing is separate.",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "source": "Ian’s note on effort after planning",
+      "decision": "Pause at Preview. Leave effort under user control, separately from choosing models.",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "source": "Submitted Pare 0.14.0 preview · go ahead · save plan files yes",
+      "decision": "Save the plan on the phase 1 branch and start phase 1. No merge or release authorization.",
+      "phases": [
+        1
+      ]
+    }
+  ],
+  "monitoring": [],
+  "phases": [
+    {
+      "id": 1,
+      "depends_on": [],
+      "implementation": "verified",
+      "review": "ready",
+      "branch": "codex/pare-0.14.0-phase-1",
+      "worktree": ".",
+      "chat": {
+        "id": "p1-af43219d109b",
+        "host_id": "local"
+      },
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/18",
+        "state": "open",
+        "draft": false,
+        "head": "11555d732d1d2c2f928b769091508b478015e1a9",
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T20:38:02+00:00",
+      "handoff": {
+        "status": "started",
+        "authorization": "Submitted Pare 0.14.0 preview · go ahead · save plan files yes",
+        "attempt_id": "p1-af43219d109b",
+        "requested_at": "2026-12-17T20:32:26+00:00",
+        "target_host": "local",
+        "target_path": "."
+      },
+      "merge": {
+        "status": "held",
+        "reason": "Requires green current-head CI, independent approval on that head, resolved feedback and no conflicts. Ian handles the merge."
+      },
+      "release": {
+        "status": "unknown",
+        "target": "",
+        "reason": ""
+      },
+      "checks": {
+        "commit": "11555d732d1d2c2f928b769091508b478015e1a9",
+        "passed": [
+          "Live one-minute CLI trial timed out during the delayed second action. No further task started.",
+          "Separate live skip retained the lookup, reported the issued seat unknown and returned could not run. No collection followed the in-flight wait.",
+          "Written contracts keep standalone tester selection independent of plan review. The Check skill is unchanged.",
+          "58 Python tests, JavaScript syntax, isolated Chromium and chat bridge, ledger validation, plan digest and whitespace checks passed."
+        ],
+        "pending": []
+      }
+    },
+    {
+      "id": 2,
+      "depends_on": [
+        1
+      ],
+      "implementation": "not_started",
+      "review": "not_open",
+      "branch": null,
+      "worktree": null,
+      "chat": null,
+      "pr": null,
+      "observed_at": null,
+      "handoff": {
+        "status": "none",
+        "authorization": null
+      },
+      "merge": {
+        "status": "unknown",
+        "reason": ""
+      },
+      "release": {
+        "status": "unknown",
+        "target": "",
+        "reason": ""
+      },
+      "checks": {
+        "commit": null,
+        "passed": [],
+        "pending": [
+          "live page and text submissions agree through Preview and a fresh session’s handoff on each route. In a sandbox, skipping a planned trial keeps known fixes and closes with pending release work visible. Old examples render unchanged."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "depends_on": [
+        1
+      ],
+      "implementation": "not_started",
+      "review": "not_open",
+      "branch": null,
+      "worktree": null,
+      "chat": null,
+      "pr": null,
+      "observed_at": null,
+      "handoff": {
+        "status": "none",
+        "authorization": null
+      },
+      "merge": {
+        "status": "unknown",
+        "reason": ""
+      },
+      "release": {
+        "status": "unknown",
+        "target": "",
+        "reason": ""
+      },
+      "checks": {
+        "commit": null,
+        "passed": [],
+        "pending": [
+          "a local CLI invocation returns exact fixture totals and the denied path reads nothing. Use only synthetic inputs for automated acceptance. Real session checks belong to phase 5’s installed-host proof, with specific permission."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "depends_on": [
+        2,
+        3
+      ],
+      "implementation": "not_started",
+      "review": "not_open",
+      "branch": null,
+      "worktree": null,
+      "chat": null,
+      "pr": null,
+      "observed_at": null,
+      "handoff": {
+        "status": "none",
+        "authorization": null
+      },
+      "merge": {
+        "status": "unknown",
+        "reason": ""
+      },
+      "release": {
+        "status": "unknown",
+        "target": "",
+        "reason": ""
+      },
+      "checks": {
+        "commit": null,
+        "passed": [],
+        "pending": [
+          "a live disposable run shows one wait owner and separate elapsed, wait, decision, outcome and token figures. With counting declined it still closes and shows gaps. A targeted change reruns affected and mandatory checks without duplicating unaffected captures."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "depends_on": [
+        4
+      ],
+      "implementation": "not_started",
+      "review": "not_open",
+      "branch": null,
+      "worktree": null,
+      "chat": null,
+      "pr": null,
+      "observed_at": null,
+      "handoff": {
+        "status": "none",
+        "authorization": null
+      },
+      "merge": {
+        "status": "unknown",
+        "reason": ""
+      },
+      "release": {
+        "status": "held",
+        "target": "macOS local installs",
+        "reason": "Both installed hosts need authorized positive and denied-read checks for their exact candidate digests. Publishing requires separate approval.",
+        "deploys_on_merge": false,
+        "capabilities": [
+          {
+            "name": "count Codex usage",
+            "identity": "Codex desktop user",
+            "artifact_kind": "build",
+            "artifact": ""
+          },
+          {
+            "name": "count Claude Code usage",
+            "identity": "Claude Code user",
+            "artifact_kind": "build",
+            "artifact": ""
+          }
+        ]
+      },
+      "checks": {
+        "commit": null,
+        "passed": [],
+        "pending": [
+          "the full Python, JavaScript and isolated browser suite passes. A clean unpacked candidate renders the finish choices and runs synthetic counts, contains both sets of safeguards and no usage data. The compatibility record distinguishes exercised routes from pending proof."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "depends_on": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "implementation": "not_started",
+      "review": "not_open",
+      "branch": null,
+      "worktree": null,
+      "chat": null,
+      "pr": null,
+      "observed_at": null,
+      "handoff": {
+        "status": "none",
+        "authorization": null
+      },
+      "merge": {
+        "status": "unknown",
+        "reason": ""
+      },
+      "release": {
+        "status": "unknown",
+        "target": "",
+        "reason": ""
+      },
+      "checks": {
+        "commit": null,
+        "passed": [],
+        "pending": [
+          "the cold result states coverage and omissions. The real branch run applies a known fix with no optional tester and preserves acceptance checks. Closure leaves holds visible. If the real run is blocked, main waits."
+        ]
+      }
+    }
+  ]
+}
