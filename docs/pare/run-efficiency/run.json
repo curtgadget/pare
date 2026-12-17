@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 10,
+  "revision": 11,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -187,16 +187,22 @@
       "depends_on": [
         1
       ],
-      "implementation": "building",
-      "review": "not_open",
+      "implementation": "verified",
+      "review": "ready",
       "branch": "codex/pare-0.14.0-phase-3",
       "worktree": "pare-014-p3/pare",
       "chat": {
         "id": "p3-9da8402056c1",
         "host_id": "local"
       },
-      "pr": null,
-      "observed_at": null,
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/19",
+        "head": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
+        "draft": false,
+        "state": "merged",
+        "merge_commit": "6a272e89ea2ab69fb7e078442fdb508fd99ad621"
+      },
+      "observed_at": "2026-12-17T20:56:33+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 1 merged · confirmed PR #18",
@@ -206,8 +212,8 @@
         "target_path": "pare-014-p3/pare"
       },
       "merge": {
-        "status": "unknown",
-        "reason": ""
+        "status": "merged",
+        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/19"
       },
       "release": {
         "status": "unknown",
@@ -215,10 +221,16 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
-        "passed": [],
+        "commit": "93dde50736a8d3df46d0ddfb722b4bae5dbbcaad",
+        "passed": [
+          "Synthetic CLI returned exact per-stage Codex and Claude totals, including deduplication, reasoning and cache arithmetic.",
+          "Denied and invalid-scope CLI invocations opened no source. Unsafe paths, incomplete events, conflicting totals and private output sentinels were checked.",
+          "66 Python tests, JavaScript syntax, isolated browser and chat bridge, ledger validation and whitespace checks passed.",
+          "GitHub compatibility passed on the merged PR head. Only the ledger changed after local verification, and the integration merge tree matches the PR head."
+        ],
         "pending": [
-          "a local CLI invocation returns exact fixture totals and the denied path reads nothing. Use only synthetic inputs for automated acceptance. Real session checks belong to phase 5’s installed-host proof, with specific permission."
+          "GitHub compatibility on the final PR head.",
+          "Independent review on the final PR head."
         ]
       }
     },
