@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 15,
+  "revision": 16,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -249,16 +249,22 @@
         2,
         3
       ],
-      "implementation": "building",
-      "review": "not_open",
+      "implementation": "verified",
+      "review": "ready",
       "branch": "codex/pare-0.14.0-phase-4",
       "worktree": ".",
       "chat": {
         "id": "p4-fb75961a2514",
         "host_id": "local"
       },
-      "pr": null,
-      "observed_at": null,
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/21",
+        "head": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
+        "state": "open",
+        "draft": false,
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T21:10:23+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phases 2 and 3 merged · verified PRs #20 and #19",
@@ -277,10 +283,14 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
-        "passed": [],
+        "commit": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
+        "passed": [
+          "Disposable project closed with one watcher and distinct elapsed, check waits, user waits, submitted decisions, verified outcomes, synthetic tokens and cache reads. Declined counting left usage unknown.",
+          "Independently reproduced an empty-input failure. The affected edge and required checks ran again after the fix. The unchanged sibling was captured once.",
+          "81 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation, plan digest and whitespace checks passed. No real session logs were read."
+        ],
         "pending": [
-          "a live disposable run shows one wait owner and separate elapsed, wait, decision, outcome and token figures. With counting declined it still closes and shows gaps. A targeted change reruns affected and mandatory checks without duplicating unaffected captures."
+          "Check CI and independent approval on the final PR head before evaluating merge eligibility."
         ]
       }
     },
