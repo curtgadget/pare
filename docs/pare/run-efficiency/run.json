@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 16,
+  "revision": 20,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -85,6 +85,13 @@
       "decision": "Start phase 4 on the combined integration branch. No merge or release authorization.",
       "phases": [
         4
+      ]
+    },
+    {
+      "source": "Ian · phase 4 merged · PR #21 confirmed",
+      "decision": "Start phase 5 from the merged integration branch. Installed-host proof remains required for release. No authorization to read logs, merge or publish.",
+      "phases": [
+        5
       ]
     }
   ],
@@ -259,12 +266,12 @@
       },
       "pr": {
         "url": "https://github.com/curtgadget/pare/pull/21",
-        "head": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
-        "state": "open",
+        "state": "merged",
         "draft": false,
-        "merge_commit": null
+        "head": "0eadc6de1c63d19557f9001cd8fcbb0e04c4454a",
+        "merge_commit": "ed58aa9ea6876d95a8cca8013854f1506d4d8479"
       },
-      "observed_at": "2026-12-17T21:10:23+00:00",
+      "observed_at": "2026-12-17T21:14:11+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phases 2 and 3 merged · verified PRs #20 and #19",
@@ -274,8 +281,8 @@
         "target_path": "."
       },
       "merge": {
-        "status": "unknown",
-        "reason": ""
+        "status": "merged",
+        "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/21 GitHub showed no independent approval at merge verification."
       },
       "release": {
         "status": "unknown",
@@ -283,14 +290,15 @@
         "reason": ""
       },
       "checks": {
-        "commit": "95b49fa66ebad76b28c98ed537be1f8b19821c9e",
+        "commit": "0eadc6de1c63d19557f9001cd8fcbb0e04c4454a",
         "passed": [
           "Disposable project closed with one watcher and distinct elapsed, check waits, user waits, submitted decisions, verified outcomes, synthetic tokens and cache reads. Declined counting left usage unknown.",
           "Independently reproduced an empty-input failure. The affected edge and required checks ran again after the fix. The unchanged sibling was captured once.",
-          "81 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation, plan digest and whitespace checks passed. No real session logs were read."
+          "81 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation, plan digest and whitespace checks passed. No real session logs were read.",
+          "GitHub compatibility passed on the final head. Only the ledger changed after live verification. Integration matches that head and passed 81 Python tests, JavaScript syntax and whitespace checks."
         ],
         "pending": [
-          "Check CI and independent approval on the final PR head before evaluating merge eligibility."
+          "No independent approval recorded on GitHub before merge."
         ]
       }
     },
@@ -299,16 +307,29 @@
       "depends_on": [
         4
       ],
-      "implementation": "not_started",
-      "review": "not_open",
-      "branch": null,
-      "worktree": null,
-      "chat": null,
-      "pr": null,
-      "observed_at": null,
+      "implementation": "verified",
+      "review": "draft",
+      "branch": "codex/pare-0.14.0-phase-5",
+      "worktree": ".",
+      "chat": {
+        "id": "p5-3a1cf5f98097",
+        "host_id": "local"
+      },
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/22",
+        "state": "open",
+        "draft": true,
+        "head": "6ceedf54e188f1765be93d33386b83702dea1d5b",
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-17T21:19:54+00:00",
       "handoff": {
-        "status": "none",
-        "authorization": null
+        "status": "started",
+        "authorization": "Ian · phase 4 merged · PR #21 confirmed",
+        "attempt_id": "p5-3a1cf5f98097",
+        "requested_at": "2026-12-17T21:14:11+00:00",
+        "target_host": "local",
+        "target_path": "."
       },
       "merge": {
         "status": "unknown",
@@ -324,7 +345,7 @@
             "name": "count Codex usage",
             "identity": "Codex desktop user",
             "artifact_kind": "build",
-            "artifact": ""
+            "artifact": "sha256:bbbcef5491300b00f16814b51546775d355a88bba0933b3d569c452cf2cedde2"
           },
           {
             "name": "count Claude Code usage",
@@ -335,10 +356,18 @@
         ]
       },
       "checks": {
-        "commit": null,
-        "passed": [],
+        "commit": "6ceedf54e188f1765be93d33386b83702dea1d5b",
+        "passed": [
+          "Clean tracked candidate passed 84 Python tests, JavaScript syntax, isolated Chrome and chat bridge, ledger validation and whitespace checks.",
+          "The unpacked OpenAI archive rendered all three finish choices and returned a changed selection. The archive excluded all project run files.",
+          "The unpacked reader returned exact synthetic Codex and Claude totals. The denied path opened no synthetic source. No real session logs were read.",
+          "The temporary OpenCode install and clean tracked source layouts were checked for the reader, contracts, deployment rules and private data exclusion. The 0.13.0 notes, credit and issue intake matched the baseline."
+        ],
         "pending": [
-          "the full Python, JavaScript and isolated browser suite passes. A clean unpacked candidate renders the finish choices and runs synthetic counts, contains both sets of safeguards and no usage data. The compatibility record distinguishes exercised routes from pending proof."
+          "GitHub CI and independent review require observation on the final PR head. Merge eligibility is unevaluated.",
+          "Codex desktop user: authorized positive and denied-read results for count Codex usage on the exact installed candidate at macOS local installs.",
+          "Claude Code user: exact installed build digest and authorized positive and denied-read results for count Claude Code usage at macOS local installs.",
+          "Native host routes remain pending as listed in the compatibility record. The real combined branch run remains pending before main."
         ]
       }
     },
