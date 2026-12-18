@@ -48,11 +48,9 @@ To try the pages without installing anything, open
 
 Each piece of work gets its own folder, `docs/pare/<short-name>/` by default.
 While the build is going it holds the plan and the notes a fresh session
-needs. Runs with a runnable user-facing flow end with a tuning phase (opted in
-under "decided for you" on the decision page so you can opt out) that starts
-by running `/pare:trial` once cold against the running product before fixing
-verified findings and any tuning list items together. When the last phase is
-built, Pare closes the run: it adds the outcome
+needs. The finish selected on the decision page determines what happens after
+the required phase checks. When the last phase is built, Pare closes the run by
+adding the outcome
 to `brief.md`, the record of what was decided and what was turned down, and
 removes the temporary planning files, which are by then out of date. In
 ChatGPT and Codex the run's record, `run.json`, is kept as well. Everything
@@ -66,6 +64,61 @@ decisions need your answer at once, `/pare:check` will read any plan, and
 If you change your mind once the build has started, say so. Pare either
 amends the run in place, when what is built still stands, or closes it as
 "replaced by" and starts a new one that keeps your earlier answers.
+
+## Choose how to finish
+
+The decision page offers three choices. Preview repeats the chosen scope and
+which devices and paths it leaves out.
+
+| Choice | What happens |
+| --- | --- |
+| Focused walkthrough and fixes | A fresh tester tries one user goal, its riskiest edge and any named extras. Pare verifies blockers and major findings, then fixes what it can reproduce along with known fixes. This is the usual pick for runnable flows and visual work. |
+| Known fixes only | Pare applies fixes already verified. The fresh-eyes walkthrough is omitted. |
+| Finish after phase checks | Pare closes after the required phase checks. This is the usual pick for internal work. |
+
+The suggested allowance is five minutes for a browser or CLI and twenty for
+a simulator. Setup and every device use the same clock. Fixes and required
+checks have their own time. Say “skip the walkthrough” before or during the
+attempt. Pare stops scheduling optional steps, preserves observations already
+made and records the remaining coverage. An interrupted attempt is incomplete.
+Required checks, visual approval and deployment evidence still apply.
+
+Use `Pare trial model` to choose a tester independently from plan review and
+building. Pare tries that setting first, then `Pare reviewer model`, then the
+strongest model it can identify, then the model in the current session. Set
+effort separately in the harness.
+
+## Measure a run locally
+
+Usage counting is off by default. In Codex or Claude Code, explicitly approve
+the named local sessions and exact ranges for this run before Pare reads them.
+Include child sessions only if you approve them as well. Plan approval and
+saved settings grant no read permission. When the host already provides totals
+for the exact work, Pare can use them without reading session files. Declined,
+missing, unsupported or incomplete sources leave coverage unknown or partial.
+
+The run summary reports elapsed time, waits, submitted decisions and verified
+outcomes separately. Available token figures show input excluding cache reads
+plus output, with cache reads reported separately. The opt-in reader works
+locally with the approved ranges. If local storage is available, the coordinator
+keeps only aggregates and coverage in an owner-only file under `~/.pare/usage/`,
+outside the project.
+Ask the coordinator to delete the aggregate for this run, or remove its single
+file using the private run key. This leaves the host's session files alone.
+
+### Compare Pare with direct work
+
+Measure paired runs for a bounded fix, a feature spanning screens and a task
+spanning repositories. In each pair, start from identical snapshots with the
+same model, effort, devices, permissions and required checks. Start each arm in
+a clean session and alternate which arm goes first across pairs. Give reviewers
+the outcomes and acceptance criteria without telling them which method was used.
+Score the results blind, including follow-up fixes over the next seven days.
+
+Compare elapsed time, waits, user interventions, unique verified defects,
+rework and uncached input plus output tokens. Record missing coverage, including
+unavailable token counts. Report medians and slow-end times by workload when
+the sample supports them. Unmatched observations cannot establish savings.
 
 ## Deployment checks
 
@@ -286,7 +339,8 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Version 0.13.0.
+The 0.14.0 candidate is unreleased and includes 0.13.0. See the
+[candidate compatibility record](harnesses.md#0140-candidate-compatibility).
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means

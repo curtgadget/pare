@@ -5,7 +5,8 @@ it. It shows you how things work today, puts every decision on one page with
 its recommended answer already picked, has the plan checked by fresh eyes, and
 shows you what will change before any code is written.
 
-**Public beta (0.13).** Pare has been shaped by about twenty-five real runs,
+**Public beta.** This branch holds the unreleased 0.14.0 candidate, including
+0.13.0. Pare has been shaped by about twenty-five real runs,
 all by one person and nearly all in the Claude desktop app. If your first run
 goes wrong, that is the most useful thing you can
 [tell us](https://github.com/curtgadget/pare/issues/new?template=bug.yml).
@@ -145,9 +146,14 @@ Start a new conversation, then use `/start`. To update, run
 6. **preview**: One page of today beside after, then the go-ahead.
 7. **build**: One phase per fresh session, checked against its own "done
    when" list. When work is judged by how it looks, the first phase is one
-   real screen, and Pare stops for your reaction before the rest. Runs with a
-   runnable user-facing flow end with a tuning phase that starts with one
-   fresh-eyes trial of the assembled product.
+   real screen, and Pare stops for your reaction before the rest.
+
+Choose a finish on the decision page. Preview repeats the choice and what it
+leaves out. **Focused walkthrough and fixes** runs one fresh-eyes attempt on
+the assembled product. **Known fixes only** applies fixes already verified.
+**Finish after phase checks** closes after the required checks. You can say
+“skip the walkthrough” even after it starts. Required checks and verified
+fixes continue. [Finish choices and optional local usage counts](docs/guide.md#choose-how-to-finish)
 
 **status** works at any point: which phases are built, open, merged or
 waiting, and what can start now. Asking "where are we?" works too.
