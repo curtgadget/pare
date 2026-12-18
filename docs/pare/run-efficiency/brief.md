@@ -38,3 +38,13 @@ People like the quality Pare produces and want control over how long it takes. I
 2. A second device gets only the time remaining. Reports distinguish optional testing from fixes, waiting and required verification.
 3. A known input yields the expected per-run counts without double counting. A denied or missing source leaves a usable summary. Private data stays out of the repo and package.
 4. All 0.13.0 checks still pass. A real run with the integrated candidate demonstrates the workflow before main. The release stays held for any missing target proof.
+
+## Outcome
+
+On 2026-12-17, PRs #18, #20, #19, #21 and #22 brought the three finishes, shared walkthrough limit, optional private counts, run summaries and verification rules into the unreleased 0.14.0 candidate at `dd22a4d`. It retains the 0.13.0 safeguards. No decisions changed.
+
+**Focused walkthrough and fixes.** In one desktop Chrome attempt within five minutes including setup, the tester switched from “Finish after phase checks” to “Known fixes only” and submitted offline. The answer and selected control both retained the final choice. Other devices and live chat submission were outside this walkthrough. No blockers, major findings or known tuning items remained. No Pare fixes were needed or deferred.
+
+**Separate local run.** A fresh build chat verified the isolated OpenAI archive against the candidate. The decision page, Preview and handoff carried “Known fixes only” through a task CLI build without an optional tester. The failing empty-list check passed after the fix, alongside add, list, filter and JSON export checks. The project closed with local commits only. Carry the commit, digest and results in the ledger forward to the integration PR.
+
+**Release held.** No rollout or watcher is active. The Codex desktop user and Claude Code user each need specific authorization to verify usage totals and a denied read on their exact installed macOS build. The Claude build digest is still unknown. Native routes remain open as listed in the compatibility record. Publishing requires separate approval.
