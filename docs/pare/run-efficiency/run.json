@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 26,
+  "revision": 28,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -398,16 +398,22 @@
         4,
         5
       ],
-      "implementation": "building",
-      "review": "not_open",
+      "implementation": "verified",
+      "review": "draft",
       "branch": "codex/pare-0.14.0-phase-6",
       "worktree": ".",
       "chat": {
         "id": "p6-87c9a7c473b6",
         "host_id": "local"
       },
-      "pr": null,
-      "observed_at": null,
+      "pr": {
+        "url": "https://github.com/curtgadget/pare/pull/23",
+        "state": "open",
+        "draft": true,
+        "head": "6b0ea43690cac7cfd3b88b96dab6d8db4755a192",
+        "merge_commit": null
+      },
+      "observed_at": "2026-12-18T02:22:51.475978+00:00",
       "handoff": {
         "status": "started",
         "authorization": "Ian · phase 5 merged · PR #22 confirmed",
@@ -426,14 +432,15 @@
         "reason": ""
       },
       "checks": {
-        "commit": null,
+        "commit": "6b0ea43690cac7cfd3b88b96dab6d8db4755a192",
         "passed": [
           "One cold Chrome file submission switched from Finish after phase checks to Known fixes only and retained finish = fixes. No blockers or majors. Other devices excluded.",
           "All 48 files from the OpenAI archive with SHA-256 b1c957b089b9c84dfe42d6f55a9b9d2a66077d10ab6df95a1547a977adc0d4a4 matched integration dd22a4d4f10cd4ebee18863544ccadc3974dab91. The fresh build chat independently verified the isolated install.",
-          "In a local project with no remote, the submitted Known fixes only choice survived Preview and handoff. Empty list went from exit 1 to silent success. Five CLI tests and independent filter and JSON checks passed. The project closed with no optional tester."
+          "In a local project with no remote, the submitted Known fixes only choice survived Preview and handoff. Empty list went from exit 1 to silent success. Five CLI tests and independent filter and JSON checks passed. The project closed with no optional tester.",
+          "84 Python tests, JavaScript syntax, isolated Chrome and stubbed chat bridges passed. Closed ledger validation, original plan digest, retention, release holds and whitespace passed."
         ],
         "pending": [
-          "Verify the closed run and required compatibility checks.",
+          "Before merging, verify CI, independent approval, resolved feedback and absence of conflicts on the current PR head.",
           "Include the redacted local run result and candidate on the future integration PR before main."
         ]
       }
