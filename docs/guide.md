@@ -346,8 +346,9 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-The 0.14.0 candidate is unreleased and includes 0.13.0. See the
-[candidate compatibility record](harnesses.md#0140-candidate-compatibility).
+Pare 0.14.0 includes the deployment checks developed for 0.13.0.
+See the [release notes](../CHANGELOG.md) and
+[compatibility record](harnesses.md#0140-candidate-compatibility).
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means

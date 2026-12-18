@@ -57,11 +57,12 @@ results and the exact builds tested on each host.
 | OpenCode | Installer run into a temporary config, with the installed files checked for the reader, contracts, release rules and absence of run data. | A live OpenCode run with this candidate. |
 | Antigravity | Clean tracked source inspection for the clone route. | Native load, submission and run. |
 
-The combined branch requires a real run before main. For release on macOS,
-the Codex desktop user and Claude Code user each need authorized positive and
-denied-read results for their own installed candidate digest. Use one disposable
-same-user session per host and compare the scoped counts with its usage events.
-Keep the proof redacted. A replaced artifact needs fresh proof for that route.
+The combined branch passed a real run before merge. For each macOS release
+build, verify the installed Codex reader and Claude Code plugin separately.
+Use fresh, authorized sessions to compare scoped counts with host usage
+events and check that denied reads reveal nothing. Keep the proof redacted
+and tied to the tested digest. A replaced artifact needs fresh proof for
+that route.
 
 ## Claude Code
 

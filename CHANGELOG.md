@@ -3,7 +3,7 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
-## 0.14.0 (unreleased)
+## 0.14.0 (2026-12-17)
 
 Choose how a run finishes on the decision page. Preview repeats the choice
 and what it leaves out. A focused walkthrough shares one time allowance across
@@ -16,9 +16,9 @@ outcomes and optional local token counts. Usage counting requires explicit
 permission for each run and its named sources. The OpenAI archive excludes
 project run folders.
 
-The combined candidate includes all unreleased 0.13.0 changes below.
+This release also includes the deployment checks developed for 0.13.0.
 
-## 0.13.0 (unreleased)
+## 0.13.0 (included in 0.14.0)
 
 When deployment depends on a permission or provider feature, Pare compares
 the test account with the one that will do the work. The preview shows
