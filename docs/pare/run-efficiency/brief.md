@@ -49,16 +49,31 @@ On 2026-12-17, PRs #18, #20, #19, #21 and #22 brought the three finishes, shared
 
 **Review follow-up.** The independent review of PR #24 at `7310d71` found four issues. The revised candidate at `b66555ce851f6f4ca178e2541b6aa941136b023a` keeps unfinished Claude messages partial, isolates Codex usage validation, carries the finish across blank header lines and routes verified known fixes to the closing implementation PR. Both handoff forms preserved the approved plan’s finish. All 91 Python tests passed.
 
-**Release held.** No rollout or watcher is active. Merge and publishing remain on hold by request. The following checks apply only to the revised builds. Repeat affected checks if an artifact changes.
+**Release verification.** PRs #24 and #25 merged. The independent recheck found no unresolved issues. The release packages include the merged README and release notes at `739d4b0`. Both macOS checks below were repeated on the final artifacts. All 91 Python tests, JavaScript syntax, isolated Chromium and simulated chat bridge checks passed. Changing a package requires fresh proof.
 
 ### Codex desktop verification
 
-On 2026-12-17, the Codex desktop user tested **count Codex usage** on macOS with permission for a fresh single-turn session. All 48 files of the OpenAI archive matched the temporary Pare 0.14.0 installation. The installed reader matched both per-response and cumulative host totals, with cache reads reported separately. With consent disabled it opened no source. A denied read returned unknown without revealing content. The previous checkout was restored.
+On 2026-12-17, the Codex desktop user tested **count Codex usage** on macOS with permission for a fresh single-turn session. All 48 files of the OpenAI archive matched the enabled Pare 0.14.0 test installation. The installed reader matched both per-response and cumulative host totals, with cache reads reported separately. With consent disabled it opened no source. A denied read returned unknown without revealing content. The previous checkout was restored.
 
-OpenAI archive SHA-256 `e195336c9dfe80dca0b23f250ad90628d799c1dfe3e2d6f1228f4bf4eece2c3e`, built with `scripts/pack.py --target openai` from the revised commit above.
+OpenAI archive SHA-256 `ce98e95ea64c794a9b9d8e4007ff74f8a5fcc23eb5bef30bc7aaa0533a956ee9`.
 
 ### Claude Code verification
 
-On 2026-12-17, the Claude Code user tested **count Claude Code usage** on macOS in two fresh, authorized sessions. Claude Code 2.1.314 loaded Pare 0.14.0 from the extracted archive for these sessions. A single reply and a separate tool-call session matched the CLI totals, including cache creation and separate cache reads. With consent disabled the reader opened no source. A denied read returned unknown without revealing content. The regular installation was unchanged.
+On 2026-12-17, the Claude Code user tested **count Claude Code usage** on macOS in two fresh, authorized sessions. Claude Code 2.1.314 loaded Pare 0.14.0 from the extracted archive. A single reply and a separate tool-call session matched the CLI totals, including cache creation and separate cache reads. With consent disabled the reader opened no source. A denied read returned unknown without revealing content. The regular installation was unchanged. Manifest validation passed with a warning about an optional listing icon.
 
-Claude Code archive SHA-256 `01e27519d1556bfde3060615abd2745cb01d4d0d3c97ec7200dd5e59458d213e`, built with `git archive --format=tar b66555c -- . ':(exclude)docs/pare'`.
+Claude Code archive SHA-256 `b47eca032a5117038a8512ee3fa8224b93bd4fdcfe7dd0c6a2532daf3a7e4018`.
+
+### Reproducing the packages
+
+Run from the release checkout with a clean output directory. Both archives exclude this run record.
+
+```sh
+export TZ=UTC
+umask 022
+out=$(mktemp -d)
+mkdir "$out/source"
+git archive --format=tar --mtime=2026-12-18T00:00:00Z 'HEAD^{tree}' -- . ':(exclude)docs/pare' > "$out/pare-claude.tar"
+tar -xf "$out/pare-claude.tar" -C "$out/source"
+python3 -B "$out/source/scripts/pack.py" --target openai --output "$out"
+shasum -a 256 "$out/pare-openai.zip" "$out/pare-claude.tar"
+```
