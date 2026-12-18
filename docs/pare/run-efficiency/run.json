@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 29,
+  "revision": 31,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -100,6 +100,17 @@
       "phases": [
         6
       ]
+    },
+    {
+      "source": "Ian · PR #24 follow-up",
+      "decision": "Fix the four independent review findings, update the draft PR and repeat independent review and scoped token verification on fresh Codex and Claude Code sessions. Do not merge or publish. This permission does not extend to other sessions.",
+      "phases": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     }
   ],
   "monitoring": [
@@ -108,7 +119,7 @@
       "target": "macOS local installs",
       "status": "held",
       "pending": [
-        "No active rollout. Await specific authorization for both phase 5 installed-host checks."
+        "No rollout. Publishing is on hold. Recheck affected installed-host proof for any changed artifact."
       ]
     }
   ],
@@ -354,20 +365,38 @@
       "release": {
         "status": "held",
         "target": "macOS local installs",
-        "reason": "Both installed hosts need authorized positive and denied-read checks for their exact candidate digests. Publishing requires separate approval.",
+        "reason": "Merge and publishing are on hold by request. The macOS checks cover only the recorded builds. Repeat affected checks on replacement artifacts.",
         "deploys_on_merge": false,
         "capabilities": [
           {
             "name": "count Codex usage",
             "identity": "Codex desktop user",
             "artifact_kind": "build",
-            "artifact": "sha256:b1c957b089b9c84dfe42d6f55a9b9d2a66077d10ab6df95a1547a977adc0d4a4"
+            "artifact": "sha256:e195336c9dfe80dca0b23f250ad90628d799c1dfe3e2d6f1228f4bf4eece2c3e",
+            "evidence": {
+              "name": "count Codex usage",
+              "identity": "Codex desktop user",
+              "artifact_kind": "build",
+              "artifact": "sha256:e195336c9dfe80dca0b23f250ad90628d799c1dfe3e2d6f1228f4bf4eece2c3e",
+              "target": "macOS local installs",
+              "verified": true,
+              "ref": "docs/pare/run-efficiency/brief.md#codex-desktop-verification"
+            }
           },
           {
             "name": "count Claude Code usage",
             "identity": "Claude Code user",
             "artifact_kind": "build",
-            "artifact": ""
+            "artifact": "sha256:01e27519d1556bfde3060615abd2745cb01d4d0d3c97ec7200dd5e59458d213e",
+            "evidence": {
+              "name": "count Claude Code usage",
+              "identity": "Claude Code user",
+              "artifact_kind": "build",
+              "artifact": "sha256:01e27519d1556bfde3060615abd2745cb01d4d0d3c97ec7200dd5e59458d213e",
+              "target": "macOS local installs",
+              "verified": true,
+              "ref": "docs/pare/run-efficiency/brief.md#claude-code-verification"
+            }
           }
         ]
       },
@@ -379,12 +408,11 @@
           "The unpacked reader returned exact synthetic Codex and Claude totals. The denied path opened no synthetic source. No real session logs were read.",
           "The temporary OpenCode install and clean tracked source layouts were checked for the reader, contracts, deployment rules and private data exclusion. The 0.13.0 notes, credit and issue intake matched the baseline.",
           "The packaged guide was corrected to document tester model fallback and token units. The unpacked diff contained only the guide. Python, JavaScript, browser finish selection and synthetic positive and denied counts passed on the rebuilt candidate.",
-          "GitHub compatibility passed on the final head. Only the ledger changed after verification. Integration matches that head and passed 84 Python tests, JavaScript syntax and whitespace checks. The retained OpenAI candidate digest matched, and all archived files matched the local Codex install."
+          "GitHub compatibility passed on the final head. Only the ledger changed after verification. Integration matches that head and passed 84 Python tests, JavaScript syntax and whitespace checks. The retained OpenAI candidate digest matched, and all archived files matched the local Codex install.",
+          "On the revised integration build b66555c, the installed Codex reader and session-local Claude Code plugin matched fresh authorized sessions. Both passed consent and denied-read checks. See the verification sections of the brief."
         ],
         "pending": [
           "No independent approval recorded on GitHub before merge.",
-          "Codex desktop user: authorized positive and denied-read results for count Codex usage on the exact installed candidate at macOS local installs.",
-          "Claude Code user: exact installed build digest and authorized positive and denied-read results for count Claude Code usage at macOS local installs.",
           "Native host routes remain pending as listed in the compatibility record."
         ]
       }

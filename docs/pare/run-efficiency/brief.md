@@ -45,6 +45,20 @@ On 2026-12-17, PRs #18, #20, #19, #21 and #22 brought the three finishes, shared
 
 **Focused walkthrough and fixes.** In one desktop Chrome attempt within five minutes including setup, the tester switched from “Finish after phase checks” to “Known fixes only” and submitted offline. The answer and selected control both retained the final choice. Other devices and live chat submission were outside this walkthrough. No blockers, major findings or known tuning items remained. No Pare fixes were needed or deferred.
 
-**Separate local run.** A fresh build chat verified the isolated OpenAI archive against the candidate. The decision page, Preview and handoff carried “Known fixes only” through a task CLI build without an optional tester. The failing empty-list check passed after the fix, alongside add, list, filter and JSON export checks. The project closed with local commits only. Carry the commit, digest and results in the ledger forward to the integration PR.
+**Separate local run.** A fresh build chat verified the isolated OpenAI archive against the candidate. The decision page, Preview and handoff carried “Known fixes only” through a task CLI build without an optional tester. The failing empty-list check passed after the fix, alongside add, list, filter and JSON export checks. The project closed with local commits only. PR #24 records the phase 6 build and results.
 
-**Release held.** No rollout or watcher is active. The Codex desktop user and Claude Code user each need specific authorization to verify usage totals and a denied read on their exact installed macOS build. The Claude build digest is still unknown. Native routes remain open as listed in the compatibility record. Publishing requires separate approval.
+**Review follow-up.** The independent review of PR #24 at `7310d71` found four issues. The revised candidate at `b66555ce851f6f4ca178e2541b6aa941136b023a` keeps unfinished Claude messages partial, isolates Codex usage validation, carries the finish across blank header lines and routes verified known fixes to the closing implementation PR. Both handoff forms preserved the approved plan’s finish. All 91 Python tests passed.
+
+**Release held.** No rollout or watcher is active. Merge and publishing remain on hold by request. The following checks apply only to the revised builds. Repeat affected checks if an artifact changes.
+
+### Codex desktop verification
+
+On 2026-12-17, the Codex desktop user tested **count Codex usage** on macOS with permission for a fresh single-turn session. All 48 files of the OpenAI archive matched the temporary Pare 0.14.0 installation. The installed reader matched both per-response and cumulative host totals, with cache reads reported separately. With consent disabled it opened no source. A denied read returned unknown without revealing content. The previous checkout was restored.
+
+OpenAI archive SHA-256 `e195336c9dfe80dca0b23f250ad90628d799c1dfe3e2d6f1228f4bf4eece2c3e`, built with `scripts/pack.py --target openai` from the revised commit above.
+
+### Claude Code verification
+
+On 2026-12-17, the Claude Code user tested **count Claude Code usage** on macOS in two fresh, authorized sessions. Claude Code 2.1.314 loaded Pare 0.14.0 from the extracted archive for these sessions. A single reply and a separate tool-call session matched the CLI totals, including cache creation and separate cache reads. With consent disabled the reader opened no source. A denied read returned unknown without revealing content. The regular installation was unchanged.
+
+Claude Code archive SHA-256 `01e27519d1556bfde3060615abd2745cb01d4d0d3c97ec7200dd5e59458d213e`, built with `git archive --format=tar b66555c -- . ':(exclude)docs/pare'`.
