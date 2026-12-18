@@ -359,13 +359,13 @@ class RunStateTests(unittest.TestCase):
     def test_finish_after_blank_header_lines_reaches_both_handoff_forms(self):
         plan = self.path.with_name("plan.md")
         finish = "Finish: Known fixes only · no tester or walkthrough clock."
-        for whitespace in ("\n", " \t\r\n\r\n"):
-            with self.subTest(whitespace=whitespace):
-                plan.write_bytes(f"# Plan\nBrief: ./brief.md\n{whitespace}{finish}\r\n\n## Phase 1\n".encode())
+        for index, (before, after) in enumerate((("", "\n"), ("\n", "\n"), (" \t\r\n", " \t\r\n\r\n"))):
+            with self.subTest(before=before, after=after):
+                plan.write_bytes(f"# Plan\n{before}Brief: ./brief.md\n{after}{finish}\r\n\n## Phase 1\n".encode())
                 self.state["plan_sha256"] = run.digest(plan)
                 prompt = run.handoff(self.state, self.path, 1)
                 self.assertEqual(prompt.splitlines()[1], finish)
-                state_path = plan.with_name(f"state-{len(whitespace)}.json")
+                state_path = plan.with_name(f"state-{index}.json")
                 run.write(state_path, self.state)
                 page = plan.with_name("handoff.json")
                 self.assertEqual(run.main(["handoff", str(state_path), "--phase", "1", "--page", str(page)]), 0)

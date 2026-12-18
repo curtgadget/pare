@@ -319,11 +319,13 @@ def handoff(data, state_path, phase_id):
     require(plan.is_file(), error)
     approved_plan = plan.read_bytes()
     require(hashlib.sha256(approved_plan).hexdigest() == data["plan_sha256"], error)
-    header = approved_plan.splitlines()
+    # Read only the first two nonblank lines after the title. A Finish
+    # example in a later section is not a decision.
+    header = (row for row in approved_plan.splitlines() if row.strip())
+    next(header, None)
     finish = ""
-    if len(header) >= 2 and header[1].startswith(b"Brief: "):
-        # Only the next nonblank line belongs to this optional header.
-        line = next((row for row in header[2:] if row.strip()), b"")
+    if next(header, b"").startswith(b"Brief: "):
+        line = next(header, b"")
         if line.startswith(b"Finish: ") and line.removeprefix(b"Finish: ").strip():
             finish = line.decode("utf-8") + "\n"
     phase = next((p for p in data["phases"] if p["id"] == phase_id), None)

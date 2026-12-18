@@ -45,6 +45,10 @@ a whole run.
 
 ## 0.14.0 candidate compatibility
 
+This table records the phase 5 checks before the combined run. See the
+[integration PR](https://github.com/curtgadget/pare/pull/24) for later
+results and the exact builds tested on each host.
+
 | Route | Candidate coverage | Pending |
 | --- | --- | --- |
 | ChatGPT desktop / Codex OpenAI archive | Unpacked runtime, isolated browser with both submission bridges stubbed, synthetic Codex and Claude usage, and archive contents. | Live archive upload, native submissions and handoff, and installed Codex usage proof. |
@@ -53,7 +57,7 @@ a whole run.
 | OpenCode | Installer run into a temporary config, with the installed files checked for the reader, contracts, release rules and absence of run data. | A live OpenCode run with this candidate. |
 | Antigravity | Clean tracked source inspection for the clone route. | Native load, submission and run. |
 
-The combined branch still needs a real run before main. For release on macOS,
+The combined branch requires a real run before main. For release on macOS,
 the Codex desktop user and Claude Code user each need authorized positive and
 denied-read results for their own installed candidate digest. Use one disposable
 same-user session per host and compare the scoped counts with its usage events.
