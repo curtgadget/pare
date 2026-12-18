@@ -49,6 +49,8 @@ On 2026-12-17, PRs #18, #20, #19, #21 and #22 brought the three finishes, shared
 
 **Review follow-up.** The independent review of PR #24 at `7310d71` found four issues. The revised candidate at `b66555ce851f6f4ca178e2541b6aa941136b023a` keeps unfinished Claude messages partial, isolates Codex usage validation, carries the finish across blank header lines and routes verified known fixes to the closing implementation PR. Both handoff forms preserved the approved plan’s finish. All 91 Python tests passed.
 
+**Published.** [Pare v0.14.0](https://github.com/curtgadget/pare/releases/tag/v0.14.0) shipped from `8d44207` after [GitHub compatibility](https://github.com/curtgadget/pare/actions/runs/50231566632) passed. Both public downloads and the checksum file matched the tested copies byte for byte.
+
 **Release verification.** PRs #24 and #25 merged. The independent recheck found no unresolved issues. The release packages include the merged README and release notes at `739d4b0`. Both macOS checks below were repeated on the final artifacts. All 91 Python tests, JavaScript syntax, isolated Chromium and simulated chat bridge checks passed. Changing a package requires fresh proof.
 
 ### Codex desktop verification

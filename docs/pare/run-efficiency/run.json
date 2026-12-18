@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 32,
+  "revision": 33,
   "run_id": "run-efficiency",
   "repository": "curtgadget/pare",
   "base_ref": "codex/pare-0.14.0",
@@ -125,10 +125,8 @@
     {
       "owner_chat": null,
       "target": "macOS local installs",
-      "status": "ready",
-      "pending": [
-        "Confirm GitHub compatibility and publish the verified packages as v0.14.0."
-      ]
+      "status": "complete",
+      "pending": []
     }
   ],
   "phases": [
@@ -371,9 +369,9 @@
         "reason": "Observed merged PR: https://github.com/curtgadget/pare/pull/22 GitHub showed no independent approval at merge verification."
       },
       "release": {
-        "status": "ready",
+        "status": "released",
         "target": "macOS local installs",
-        "reason": "Both final macOS builds passed the authorized fresh-session counts and denied-read checks. Publish only the matching artifacts after compatibility checks pass.",
+        "reason": "GitHub published v0.14.0 at 8d4420711574304811f88c3505a942d2c048ca68 on 2026-12-18 at 05:22 UTC. The public packages and checksum file matched the tested files byte for byte. https://github.com/curtgadget/pare/releases/tag/v0.14.0",
         "deploys_on_merge": false,
         "capabilities": [
           {
