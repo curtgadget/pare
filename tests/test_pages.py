@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ spec.loader.exec_module(pages)
 class PageTests(unittest.TestCase):
     def test_examples_render_on_both_surfaces_without_external_pare_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look", "today"):
+            for name in ("decisions", "preview", "look", "today", "finish"):
                 for surface in ("default", "chatgpt"):
                     out = Path(tmp) / f"{name}-{surface}.html"
                     self.assertEqual(pages.main([str(ROOT / f"examples/{name}.json"), str(out), "--surface", surface]), 0)
@@ -25,9 +26,19 @@ class PageTests(unittest.TestCase):
                     self.assertNotIn('<script src=', html)
                     self.assertEqual("<!doctype html>" in html, surface == "default")
 
+    def test_finish_reuses_an_ordinary_decision_after_the_look(self):
+        finish = json.loads((ROOT / "examples/finish.json").read_text())["decisions"][0]
+        look = json.loads((ROOT / "examples/look.json").read_text())
+        look["decisions"].append(finish)
+        self.assertEqual(finish["id"], "finish")
+        self.assertFalse(finish.get("look", False))
+        self.assertEqual([option["id"] for option in finish["options"]], ["focused", "fixes", "checks"])
+        errors, warnings, _ = pages.check(look)
+        self.assertEqual((errors, warnings), ([], []))
+
     def test_claude_and_chatgpt_share_identical_pare_fragments(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("decisions", "preview", "look", "today"):
+            for name in ("decisions", "preview", "look", "today", "finish"):
                 source = str(ROOT / f"examples/{name}.json")
                 claude, chatgpt = Path(tmp) / "claude.html", Path(tmp) / "chatgpt.html"
                 self.assertEqual(pages.main([source, str(claude), "--fragment"]), 0)
@@ -174,6 +185,45 @@ class PageTests(unittest.TestCase):
                 for name in ("templates/page.js", "templates/page.html", "scripts/run_state.py", "shared/codex.md"):
                     self.assertIn(name, archive.namelist())
                 self.assertIsNone(archive.testzip())
+
+    def test_candidate_manifest_versions_agree(self):
+        manifests = ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
+        versions = [json.loads((ROOT / name).read_text())["version"] for name in manifests]
+        self.assertEqual(versions, [versions[0]] * len(manifests))
+        self.assertTrue(versions[0])
+
+    def test_project_runs_are_excluded_from_archive_and_opencode_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "source"
+            for folder in ("adapters", "agents", "examples", "scripts", "shared", "skills", "templates",
+                           ".claude-plugin", ".codex-plugin"):
+                shutil.copytree(ROOT / folder, root / folder)
+            for name in ("plugin.json", "LICENSE", "README.md"):
+                shutil.copy2(ROOT / name, root / name)
+            run = root / "docs/pare/synthetic-run/nested"
+            run.mkdir(parents=True)
+            (run.parent / "run.json").write_text('{"private": "synthetic-ledger-sentinel"}')
+            (run / "private-path.txt").write_text("/synthetic/local/session.jsonl")
+            shutil.copy2(ROOT / "docs/guide.md", root / "docs/guide.md")
+
+            subprocess.run([sys.executable, str(root / "scripts/pack.py"), "--target", "openai",
+                            "--output", tmp], check=True)
+            extracted = Path(tmp) / "extracted"
+            with zipfile.ZipFile(Path(tmp) / "pare-openai.zip") as archive:
+                archive.extractall(extracted)
+            self.assertTrue((extracted / "docs/guide.md").is_file())
+            self.assertFalse((extracted / "docs/pare").exists())
+
+            config = Path(tmp) / "opencode"
+            subprocess.run([sys.executable, str(root / "adapters/opencode/install.py"),
+                            "--config-dir", str(config)], check=True)
+            self.assertFalse(list(config.rglob("run.json")))
+            self.assertFalse(list(config.rglob("private-path.txt")))
+            bundle = config / "skills/pare-start/pare"
+            for relative in ("scripts/usage.py", "scripts/run_state.py", "shared/codex.md",
+                             "shared/rules.md", "shared/trial-contract.md", "shared/reviewer-contract.md"):
+                for runtime in (extracted, bundle):
+                    self.assertEqual((runtime / relative).read_bytes(), (root / relative).read_bytes())
 
     def test_trial_contract_and_skill_packaged_and_installed(self):
         with tempfile.TemporaryDirectory() as tmp:

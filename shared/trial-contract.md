@@ -8,21 +8,34 @@ first time would, without reading the code or knowing how it was built.
 
 - Inline launch and setup steps: how to start or invoke the product and any
   inputs it needs.
-- One concrete user goal to complete end-to-end.
+- One concrete user goal, its riskiest edge and any named extras.
+- The absolute UTC deadline and remaining seconds. Setup has already spent
+  part of the allowance. All devices share the same deadline.
 - Any exclusions copied inline from the run's "Turned down" and "Not doing"
   lists.
 - Nothing else: no conversation history, no source code, no git diff, no
   `plan.md`, no full `brief.md`, and no persona.
 
+## When to stop
+
+Check time and stop requests before each action and after each return.
+Use the earlier of the deadline and the remaining allowance counted down
+from dispatch. Bound waits by time left. After 90 seconds without progress,
+check for a blocker. Stop on the first skip, deadline, blocker or stall
+(5–10 minutes or 2–3 failed waits without activity).
+
+Where messaging is available, send short updates to the caller as you go.
+Include completed steps and observations, findings with evidence, and what
+remains. On a stop or a request for a partial return, start no more work.
+Return what you have immediately, even mid-setup. Report any actual overrun
+if a blocked action returned late. Never turn a late success into a pass.
+
 ## What the tester does
 
 - Launches and drives the running product cold using whatever tools the harness
-  already has (shell, browser, simulator), working through the user goal
-  end-to-end.
-- Batches routine UI or CLI actions instead of paying full tool startup on
-  every trivial tap or step. Stops once seven findings are confirmed or the
-  core end-to-end path is walked; does not exhaustively repeat identical
-  sub-flows once a pattern is clear.
+  already has (shell, browser, simulator). Try the riskiest path first.
+  Cover the goal, edge and named extras only. Stop after seven findings.
+  Batch actions only if each still checks the clock and can stop.
 - Never reads source code, repository docs, git history, diffs, `plan.md`, or
   `brief.md`. Treat the product as a black box.
 - Never modifies or creates files inside the repository. Temporary outputs
@@ -52,9 +65,12 @@ At most seven findings, worst first, each in this shape and nothing more:
   workaround, misleading output, or visible seam between parts.
 - Anything smaller is not reported.
 
-Then three closing lines:
+Keep findings even on interruption. A stopped or incomplete attempt always
+gets `Verdict: could not run`. Mark anything without a checkpoint unknown.
+Finish with these lines:
 
 ```
+Checked: <completed steps and observations> | nothing
 Verdict: clean | issues found | could not run
 Could not run: <what, and why> | nothing
 More: <count> | none

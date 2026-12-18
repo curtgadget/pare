@@ -5,10 +5,11 @@ usage: pack.py --target openai --output DIR
 
 Writes DIR/pare-openai.zip holding the runtime files only: the portable and
 Codex manifests, skills, reviewers, shared rules, the decision page and its
-script. Claude Code's manifests, the marketplace catalogs and development
-files are left out. Standard library only.
+script. Claude Code's manifests, the marketplace catalogs, project runs under
+docs/pare/ and development files are left out. Standard library only.
 """
 import json
+import os
 import pathlib
 import sys
 import zipfile
@@ -44,7 +45,14 @@ def main(argv):
     spec = TARGETS[target]
     paths = [ROOT / f for f in spec["files"]]
     for folder in spec["folders"]:
-        paths += sorted(p for p in (ROOT / folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+        for parent, directories, files in os.walk(ROOT / folder):
+            directory = pathlib.Path(parent)
+            directories[:] = sorted(name for name in directories if name != "__pycache__"
+                                    and directory / name != ROOT / "docs" / "pare")
+            for name in sorted(files):
+                path = directory / name
+                if path.is_file() and not path.is_symlink():
+                    paths.append(path)
     output.mkdir(parents=True, exist_ok=True)
     archive = output / f"pare-{target}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:

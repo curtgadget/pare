@@ -26,19 +26,11 @@ read the reasons and change only the answers they disagree with.
    why. If "their call" is over budget, the direction is not settled enough.
    Decide more yourself, or split the work in two.
 
-   Three things have a fixed place:
+   Two things have a fixed place:
 
    - **The size of the job** is always the first "decided for you" item:
      the size, why, and what follows from it ("Large: three reviewers will
      read the plan once"). Inside a Pare run, Start has chosen it.
-   - **Whether the run ends with a fresh-eyes trial and tuning phase** also
-     goes under "decided for you": on by default for look-first runs and any
-     run with a runnable user-facing flow (screens, CLI, or interactive flows
-     launchable locally), and off for pure backend work, docs, or internal
-     refactors. Write one line with your reason (for example, `"End with a
-     fresh-eyes trial and tuning phase."` or `"Skip the fresh-eyes trial and
-     tuning phase."`) so the person can opt out or reopen it to opt in without
-     adding a stop.
    - **The look**, when the work is judged by looking, is always the first
      "their call" decision, marked `"look": true` in `decisions.json`. Its
      options are two or three directions, each a picture of the first screen
@@ -65,6 +57,33 @@ read the reasons and change only the answers they disagree with.
      to.
 
 4. Write each "their call" decision.
+
+   In a Pare run, include one ordinary decision with `id: finish` and the
+   question “How should this run finish?” Keep it within the twelve decisions,
+   after the first-look choice when there is one. The example at
+   `<Pare root>/examples/finish.json` uses these three options.
+
+   - `focused` · **Focused walkthrough and fixes.** Try one task and its
+     riskiest edge, then fix verified issues and known problems. Show the
+     total allowance, including setup and all devices, and what it leaves out.
+   - `fixes` · **Known fixes only.** Work through the list we have and skip the
+     walkthrough. State the known scope and that fixes and required checks
+     still take time.
+   - `checks` · **Finish after phase checks.** Keep required checks and leave
+     optional polish for later. Name what will be deferred.
+
+   Recommend `focused` for visual work or a runnable user-facing flow, and
+   `checks` for internal work. Keep “Something else” and notes available. In
+   the focused option, invite the person to name extra devices or screens in
+   the note. They share the same allowance (default five minutes for browser
+   or CLI, twenty for simulator). A later change uses the same choice and
+   goes through the existing change route.
+
+   When there is no page, present the same IDs, choices, costs and pick in
+   chat, with the copyable answer `finish = <id>` and a note for extras. Use
+   the existing file fallback when it is available. The first-look choice
+   here still requires approval of the first built screen at the usual gate.
+
 
    - The question, in words a non-specialist would use, about what people will
      see or what it will cost. Ask about internals only when the internals are
@@ -126,7 +145,15 @@ read the reasons and change only the answers they disagree with.
    the direction, say what changed in a sentence. Do not issue a second full
    page for it.
 
-9. Write `brief.md`, within budget:
+   An actual reply or submitted answer is needed. A selected recommendation,
+   restored widget state or saved decision file carries no approval. Apply a
+   reply accepting the picks to the current page's recommendations. For
+   “Something else”, settle the requested scope before planning.
+
+9. Write `brief.md`, within budget. Record the submitted finish ID and label,
+   who chose it and the agreed scope, including any named extras. Keep required
+   checks, known blockers, first-look approval and deployment conditions on
+   every route.
 
    ```
    # <name>

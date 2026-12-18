@@ -59,6 +59,19 @@ class RunStateTests(unittest.TestCase):
         self.assertEqual(updated["phases"][0]["release"]["status"], "unknown")
         self.assertEqual(updated["phases"][1], self.state["phases"][1])
 
+    def test_original_schema_one_without_deployment_fields_round_trips(self):
+        phase = self.state["phases"][0]
+        release = {"status": "held", "target": "store", "reason": "Awaiting store approval"}
+        phase["release"] = release
+        saved = run.write(self.path, self.state)
+        self.assertEqual(run.main(["validate", str(self.path)]), 0)
+        self.assertEqual(run.load(self.path), saved)
+        updated = run.reconcile(saved, self.facts())
+        round_trip = run.write(self.path, updated, expected=saved["revision"])
+        self.assertEqual(run.load(self.path), round_trip)
+        self.assertEqual(round_trip["schema_version"], 1)
+        self.assertEqual(round_trip["phases"][0]["release"], release)
+
     def deployment(self, automatic=False):
         phase = self.state["phases"][0]
         phase["implementation"] = "verified"
@@ -343,6 +356,82 @@ class RunStateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plan missing or changed"):
             run.handoff(updated, self.path, 2)
 
+    def test_finish_after_blank_header_lines_reaches_both_handoff_forms(self):
+        plan = self.path.with_name("plan.md")
+        finish = "Finish: Known fixes only · no tester or walkthrough clock."
+        for index, (before, after) in enumerate((("", "\n"), ("\n", "\n"), (" \t\r\n", " \t\r\n\r\n"))):
+            with self.subTest(before=before, after=after):
+                plan.write_bytes(f"# Plan\n{before}Brief: ./brief.md\n{after}{finish}\r\n\n## Phase 1\n".encode())
+                self.state["plan_sha256"] = run.digest(plan)
+                prompt = run.handoff(self.state, self.path, 1)
+                self.assertEqual(prompt.splitlines()[1], finish)
+                state_path = plan.with_name(f"state-{index}.json")
+                run.write(state_path, self.state)
+                page = plan.with_name("handoff.json")
+                self.assertEqual(run.main(["handoff", str(state_path), "--phase", "1", "--page", str(page)]), 0)
+                self.assertEqual(run.load(page)["handoff"]["prompt"], prompt.replace(str(self.path), str(state_path)))
+
+    def test_legacy_handoff_ignores_finish_text_outside_the_header(self):
+        plan = self.path.parent / "plan.md"
+        plan.write_text("# Plan\nBrief: ./brief.md\n\n## Phase 1\nFinish: Old prose\n")
+        self.state["plan_sha256"] = run.digest(plan)
+        prompt = run.handoff(self.state, self.path, 1)
+        self.assertEqual(prompt, (
+            f"Build phase 1 of {plan.resolve()}.\n"
+            f"Read {self.path.resolve()} and reconcile live PR facts first; "
+            f"plan SHA-256 {self.state['plan_sha256']}. Repository: example/repo; base: main including main.\n"
+            "Build model: chosen-model. Confirm this exact plan is accessible in the target checkout; "
+            "plan commit: local only—transfer the run files before starting.\n"
+            "Build only. Merge: unknown (not evaluated). Release: unknown (not recorded). "
+            "Read the ledger for monitoring ownership and scoped user decisions; "
+            "creation does not authorize merging or release."
+        ))
+
+    def test_skip_refreshes_both_handoff_forms_and_keeps_deployment_requirements(self):
+        plan = self.path.parent / "plan.md"
+        phase = self.deployment(automatic=True)
+        closing = self.state["phases"][2]
+        closing["depends_on"] = [1]
+        closing["checks"]["pending"] = ["Required checks", "Fix verified login issue"]
+        self.state["monitoring"] = [{
+            "owner_chat": "watcher", "target": "managed-prod", "status": "running", "pending": ["rollout"],
+        }]
+        plan.write_text("# Plan\nBrief: ./brief.md\nFinish: Focused walkthrough and fixes.\n")
+        self.state["plan_sha256"] = run.digest(plan)
+        self.state["plan_commit"] = "approved-plan"
+        saved = run.write(self.path, run.reconcile(self.state, self.facts()))
+        self.assertIn("Finish: Focused walkthrough and fixes.", run.handoff(saved, self.path, 3))
+
+        new_finish = "Finish: Focused walkthrough and fixes · Walkthrough skipped. Fix verified login issue."
+        plan.write_text(f"# Plan\nBrief: ./brief.md\n{new_finish}\n")
+        with self.assertRaisesRegex(ValueError, "plan missing or changed"):
+            run.handoff(saved, self.path, 3)
+
+        candidate = self.path.with_name("candidate.json")
+        saved["decisions"].append({
+            "source": "Tester owner's user instruction",
+            "decision": "Skip the walkthrough and keep the known fixes.",
+            "phases": [3],
+        })
+        candidate.write_text(json.dumps(saved))
+        self.assertEqual(run.main(["save", str(self.path), str(candidate), "--expected-revision", "0",
+                                   "--refresh-plan"]), 0)
+        updated = run.load(self.path)
+        prompt = run.handoff(updated, self.path, 3)
+        page = self.path.with_name("handoff.json")
+        self.assertEqual(run.main(["handoff", str(self.path), "--phase", "3", "--page", str(page)]), 0)
+        self.assertEqual(run.load(page)["handoff"]["prompt"], prompt)
+        self.assertEqual(prompt.splitlines()[1], new_finish)
+        self.assertIn("Phase 1 merged without confirmed release readiness", prompt)
+        self.assertEqual(updated["phases"][0]["release"], phase["release"])
+        self.assertEqual(updated["phases"][2], closing)
+        self.assertEqual(updated["monitoring"], self.state["monitoring"])
+        self.assertIsNone(updated["plan_commit"])
+        self.assertEqual(updated["phases"][0]["release"]["status"], "held")
+        updated["phases"][0]["release"]["status"] = "ready"
+        with self.assertRaisesRegex(ValueError, "missing matching target evidence for switch identity"):
+            run.validate(updated)
+
     def test_uncertain_dispatch_cannot_duplicate_chat(self):
         self.state["phases"][0]["handoff"] = {"status": "dispatching", "authorization": "User turn 12",
             "attempt_id": "run-phase1-001", "requested_at": "2026-11-17T22:00:00Z", "target_host": "local", "target_path": "/tmp/checkout"}
@@ -373,11 +462,13 @@ class RunStateTests(unittest.TestCase):
 
     def test_closed_run_retains_release_monitoring_without_plan(self):
         self.state["monitoring"] = [{"owner_chat": "chat-1", "target": "run-url", "status": "running", "pending": ["health"]}]
+        phase = self.deployment()
         (self.path.parent / "plan.md").unlink()
         run.write(self.path, self.state)
         updated = run.reconcile(run.load(self.path), self.facts())
         run.write(self.path, updated, expected=0)
         self.assertEqual(run.load(self.path)["monitoring"], self.state["monitoring"])
+        self.assertEqual(run.load(self.path)["phases"][0]["release"], phase["release"])
 
     def drop(self, phase_id=1, reason="Energy is only asked behind Health sleep sync"):
         phase = self.state["phases"][phase_id - 1]

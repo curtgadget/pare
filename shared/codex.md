@@ -39,7 +39,10 @@ hand-over. Never swap in a cheaper one silently.
 you are really in (repository, branch, commit; fetch if needed) and the live
 state of this phase's pull request and the one before it. A stale local plan
 does not outrank the plan on the base branch or a later instruction from the
-person. Settle any difference before editing. An older run with no record is
+person. Check the current `base_ref` and confirm every required merge is in
+the target checkout. A prerequisite's merge commit in the prompt does not
+replace this check, especially when several siblings can merge in either
+order. Settle any difference before editing. An older run with no record is
 not blocked: create one and fill in what you observe.
 
 The script does not sign in, query the code host or start a chat. Fetch the
@@ -176,7 +179,13 @@ establish what actually deployed.
 
 ## Starting the next chat
 
-Only after bringing the record up to date:
+Only after bringing the record up to date. When the approved plan has a
+`Finish:` line as the next nonblank line after `Brief:`, both direct and fallback
+prompts carry that line verbatim after the hash check. A saved answer grants
+no consent to dispatch. On a later scope change, forward the instruction to
+the owner as in `handing-on.md`. Update the brief, plan and scoped decision,
+then use `save --refresh-plan` deliberately. Keep phase IDs, proof
+requirements, monitoring and warnings.
 
 - When the person presses **"Go ahead and build"** on the preview page, or
   reports a merge (**"Phase N merged"**, **"merged"**) that you confirm on
@@ -224,10 +233,20 @@ to get round the script.
 
 ## Watching and closing
 
+Keep the private summary in the home as “Private run summary” in
+`shared/rules.md` describes. Use a private host channel for observations
+and authorized read keys. Never place counts, keys or source references
+in `run.json`, a handoff page or a chat prompt. Lost continuity means
+partial coverage. At closure report gaps even if counting was declined.
+
 Record each rollout or long check in `monitoring`: `owner_chat`, `target`,
 `status`, `pending`. The chat that started it keeps it unless the person
 moves it. Another phase may build meanwhile if its dependencies allow. Two
 chats never poll one job, and one deployment gets no recurring automation.
+Check the current owner before starting a wait. On transfer stop the old
+watcher, save the new owner against the latest revision, then resume.
+Keep independent work moving. Revalidate changed heads and target evidence
+as above even when an unrelated capture can be reused.
 
 Follow a chat with `wait_threads` and its cursor, not by re-reading
 transcripts. Follow a deployment through the service's own status. Speak when

@@ -23,8 +23,8 @@ also proves the plan can stand on its own.
 
 2. Read `<Pare root>/shared/rules.md`, `brief.md`, the "Phases at a
    glance" table and this phase's section of `plan.md`. For a tuning phase,
-   also read `## Trial brief` (if present) and the run's tuning list. The
-   project's own rules for branches, tests and deploys apply.
+   also read `## Trial brief` (if present). Read the run's tuning list for any
+   closing route. The project's own rules for branches, tests and deploys apply.
 
 3. Before writing anything, find out where the phase before this one
    stands: merged, open, or not started. Follow the plan's "Shipping" line.
@@ -38,12 +38,30 @@ also proves the plan can stand on its own.
 
 4. Build the phase and write the tests it names. Use the plan's "Wording"
    for any text people will see, and build to the picture the phase names,
-   if it names one.
+   if it names one. Before any optional setup, read the approved finish scope
+   and any newer scoped instruction from the home. For an older plan with no
+   `Finish:` line, follow its existing instructions.
 
-   In a tuning phase whose `plan.md` has `## Trial brief`, run one fresh-eyes
-   trial first before editing code: invoke `pare:trial` (`pare-trial` where
-   skills carry no plugin prefix, falling back to `<Pare root>/skills/trial/SKILL.md`
-   only when skill invocation is unavailable). Merge any verified blockers and
+   Follow “Private run summary” in the house rules. Report the phase start
+   from invocation, model and known effort to the coordinator privately.
+   Return end times, waits, requested and achieved coverage, scoped counts
+   if available, submitted decisions and distinct verified outcomes. Separate
+   trial, fixes and required checks. On interruption send the last checkpoint.
+   Leave writing and any count offer to the coordinator.
+
+   With “Known fixes only” or “Finish after phase checks”, start no tester
+   or walkthrough clock. Keep known blockers, required verification, and
+   first-look approval on both routes. The closing implementation PR may
+   open alongside its peers. At closure, verify the peers' disposition live,
+   bring in their merged work, repeat affected and required checks, and
+   finish in that PR. Keep the closing merge waiting for siblings even
+   though they could all start independently. For known fixes, process the
+   verified list. For phase checks, record optional leftovers with reasons.
+
+   In a tuning phase whose `plan.md` has `## Trial brief`, unless the person
+   has skipped the walkthrough, run one fresh-eyes trial before editing code.
+   Invoke `pare:trial` (`pare-trial` where skills carry no plugin prefix), or
+   follow `<Pare root>/skills/trial/SKILL.md` when the skill cannot be invoked. Merge any verified blockers and
    majors from the trial with the items on the tuning list. Fix clear-cut bugs
    and tuning items together in this phase's pull request, and never re-run
    the trial in a loop. Stop and ask (with your pick) only when a fix changes
@@ -53,6 +71,15 @@ also proves the plan can stand on its own.
    trial could not run and the tuning list is empty), make no unnecessary code
    changes and still close the run (`brief.md` Outcome and removing working
    files) in this phase's pull request.
+
+   Honor “skip the walkthrough” at the trial owner. If the session receiving
+   it is elsewhere, follow the forwarding instructions in
+   `shared/handing-on.md`. Before setup say “Walkthrough skipped.” During
+   the attempt follow the Trial stop procedure. Record “Walkthrough
+   incomplete · {reason}. Checked {covered}. Still untested · {remaining}.”
+   Keep coverage and verified findings so far, known fixes, the closing
+   phase and mandatory checks. The closing phase handles known fixes and
+   records skipped or incomplete coverage in Outcome.
 
    Commit on the phase's own branch, push it and open the pull request
    without asking. The go-ahead on the plan was the yes for all three, and
@@ -88,6 +115,15 @@ also proves the plan can stand on its own.
    or in the pull request. A check that passes is not a look. Do not save
    pictures into the run folder or commit them.
 
+   Assign one watcher per long check and continue independent work. After
+   edits rerun affected checks, the riskiest relevant edge and all required
+   checks. Reuse a passing optional result or capture only for unchanged
+   inputs, target, configuration, operation and coverage. Include dependencies,
+   role and artifact when comparing inputs. If equivalence is uncertain,
+   check again. Keep independent reproduction of findings. Avoid a second
+   screenshot catalogue for unchanged siblings. Follow Shipping for proof
+   on the current head regardless of earlier captures or measurements.
+
    When the phase reads data that something else records, exercise the
    real path that records it at least once: go through the screen or step
    as a person would, under the settings most people have, and see the data
@@ -112,15 +148,28 @@ also proves the plan can stand on its own.
    changed: what they said goes back to the look question in Decide. Do not
    go on to phase 2 and do not patch the look phase by phase.
 
-   A reaction to something an earlier phase built is not this phase's work.
-   Fix it here only if it is a line or two in a file you are already
-   changing, or it blocks the person. Otherwise add it to the run's tuning
-   list (see the Plan stage) and say so in one line. If the plan has no
-   tuning phase, say that it is a piece of work of its own and offer to
-   start it fresh.
+   For reactions to earlier phases, address blockers and required checks
+   immediately. Keep the run's tuning list up to date and tell the person
+   where the item will be handled.
 
-8. If this was the last phase, close the run as "Closing a run" in
-   `<Pare root>/shared/rules.md` describes.
+   - With “Focused walkthrough and fixes”, collect verified issues for
+     tuning even if the walkthrough is skipped. A small fix in a file
+     already being changed can be made now.
+   - With “Known fixes only”, add verified in-scope fixes to the list for
+     the closing implementation PR. If this is that PR, handle them here.
+   - With “Finish after phase checks”, record optional items as deferred
+     with reasons in the list and Outcome.
+
+   Offer separate work for new scope. On older plans without a finish
+   choice, follow their existing tuning instructions.
+
+8. In the closing phase, close the run as "Closing a run" in
+   `<Pare root>/shared/rules.md` describes. Include the finish used, any
+   skipped or incomplete coverage, fixes and deferred items with reasons,
+   and pending release work and its watcher in Outcome. In ChatGPT or Codex,
+   keep the ledger and its release and monitoring records. A pending
+   deployment check survives closure and still gates release and any merge
+   that would deploy.
 
 9. Report in under 100 words. Open with one line that the session handing
    the run on can act on without reading further: where this phase stands

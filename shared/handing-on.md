@@ -5,6 +5,17 @@ started the others, usually the one where the plan was agreed. This file is
 for the home. A phase that another session started offers no merge and
 starts nothing; it reports, as the build stage tells it.
 
+The home coordinates the private run summary across parallel phases.
+Collect each phase's observations privately, reconcile duplicates and
+replace the aggregate once. Share only the read key with authorized
+sessions over a private host channel. If the person transfers coordination,
+stop writes, rotate the ticket with one final save and privately transfer
+the new pair and observations to the successor. Discard the old copy.
+Without a safe transfer show partial continuity. Never put keys in a
+handoff. Keep one watcher per long check across all phases. On reassignment
+confirm the previous watcher stopped before the new one polls. Keep
+independent work moving while checks run.
+
 **The home** treats every report from a phase as its cue. Look the run up as
 the status stage does, never from the report alone, and work out what can
 start now: every phase whose dependencies have merged and that the
@@ -48,6 +59,30 @@ the plan does not hold: where the phase before it stands (merged, open,
 held) and anything the person has just decided. Better still, write that
 into `plan.md` first. Do not retell the plan: a retelling from memory is
 where a plan drifts.
+
+## Finish changes
+
+“Skip the walkthrough” goes to the chat running the walkthrough, using the
+host's message or cancellation tool when available and authorized. Forward
+the scoped instruction promptly. When forwarding is unavailable, tell the
+person which session needs it. Report a stop request as pending until the
+owner confirms the outcome. Avoid a new tester or watcher. Keep coverage
+already reported, the tuning list, mandatory checks and the closing phase.
+
+Apply the person's finish change to the brief and plan together, including
+the `Finish:` line. Record the instruction and phase scope in the run record
+when present and deliberately refresh the plan hash. Preserve existing phase
+IDs, first-look approval, required evidence, monitoring and warnings. For an
+active run, keep issued phase IDs and the closing phase on a walkthrough
+skip. Recheck the active base and forward the revised scope to affected
+sessions. Regenerate future handoffs from those approved bytes.
+
+For “Known fixes only” and “Finish after phase checks”, follow Shipping's
+closing PR rule. Start independent implementation phases as usual. Wait for
+siblings to merge or be explicitly dropped before offering the closing merge.
+Bring their work into the closing branch and verify the combined change
+there. Carry any outstanding deployment requirements and watcher into
+Outcome. Avoid a separate closeout PR.
 
 ## Merging from here
 

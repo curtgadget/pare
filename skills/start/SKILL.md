@@ -25,7 +25,10 @@ running product cold, with no code context, before tuning or on its own.
 
 1. Read `<Pare root>/shared/rules.md` and follow it for the whole run. It
    holds the house rules, the budgets, the settings and the layout of the run
-   folder.
+   folder. Use the time Pare was invoked as the first start. For a new run
+   this session coordinates the private run summary. For a resumed run,
+   reconnect to its coordinator before collecting anything. Mark any lost
+   interval partial and never search for old sessions.
 
 2. Find the project's settings, choose a short name for this piece of work and
    create the run folder.
@@ -46,7 +49,9 @@ running product cold, with no code context, before tuning or on its own.
      makes a job large.
 
    Medium and large jobs run all six stages. The size sets how many
-   reviewers Check uses.
+   reviewers Check uses. Check for scoped host totals. If missing, include
+   the optional count offer from the house rules with the next ordinary
+   question. Continue with counting off if unanswered.
 
    Then ask what the person will judge the result by. If the honest answer
    is "how it looks", as with a redesign, a visual style or a brand mark,

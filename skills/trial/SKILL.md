@@ -17,8 +17,27 @@ the work ships.
 
 1. Read `<Pare root>/shared/rules.md` if you have not this session.
 
-2. Gather the inline trial inputs: launch/setup steps, one concrete user goal,
-   and exclusions.
+2. If the person says “skip the walkthrough” before setup, report
+   “Walkthrough skipped.” List what was left out and stop without starting a
+   clock or tester. Required checks and known fixes still stand.
+
+   Otherwise start one clock before any optional setup, including gathering
+   inputs. Use the person's override in minutes or the primary task's default
+   (browser or CLI 5 minutes, simulator 20 minutes). Record the start and an
+   absolute UTC deadline. Time left is the deadline minus now. Never reset it
+   for the tester, a retry or another device. Only the person can extend it.
+
+   **From now through the final return**, check for a skip and check time before
+   each action and after each return. Bound every wait by time left, including
+   setup and cancellation. Follow step 5 immediately on a stop, even in setup.
+
+3. Check driver access first. Confirm the harness can spawn a fresh subagent
+   and has the browser, simulator or CLI and credentials the goal needs.
+   If a required driver or fresh tester is missing, stop as incomplete with
+   the reason. Identify unavailable extras up front so nobody retries them.
+
+   Gather one goal, its riskiest edge, named extras and exclusions. Try the
+   riskiest path first.
 
    - Inside a Pare run (called from tuning): read `## Trial brief` in `plan.md`
      for the launch/setup steps and user goal, and copy the items under
@@ -30,90 +49,80 @@ the work ships.
      reported as bugs. Ask only if the goal or how to launch the product is
      missing and cannot be seen from the prompt.
 
-   Start the app or local dev server yourself before spawning the tester (when
-   the product needs one) and confirm which browser, simulator, or CLI driver
-   works in this session. Pass the live URL, booted device, and working command
-   in the launch steps so the tester does not stall guessing how to open a
-   browser or start the server. When writing interaction steps for a simulator
-   or browser, prefer fast interaction tools or batched step examples over
-   single-tap cold-start CLI commands (such as one-action Maestro runs per
-   tap). If a secondary device, viewport, or posture cannot be driven here
-   (such as a folded simulator posture), note that upfront in the launch steps
-   so the tester records it under `Could not run` instead of retrying.
+   Start any needed server or device yourself. Provide the live URL, booted
+   device or working command. Prefer fast interaction tools to cold starts
+   per tap. Include unavailable extras under “Left out · {scope}”.
 
-   Pass all three inline in the tester's prompt. Never pass paths to `plan.md`,
-   `brief.md`, source files, or git diffs.
+4. Pick the first available tester model in this order:
 
-3. Check whether a cold trial can run in this environment.
+   1. `Pare trial model`
+   2. `Pare reviewer model`
+   3. The strongest from `Pare models` or a single-family harness
+   4. This session's model (also when providers have no clear order)
 
-   - If the harness cannot spawn subagents, report `Verdict: could not run`
-     with why (no subagent support) and stop. Trying the product yourself in
-     this context is not a fresh-eyes trial.
-   - If the launch steps clearly require a runtime unavailable here (such as a
-     physical device, missing credentials, or a browser/simulator the harness
-     lacks), report `Verdict: could not run` with why and stop.
+   Check availability before dispatch. Name the model in the call if supported.
+   Leave plan reviewers and effort unchanged. Report the actual selection and
+   any fallback: “{requested} is unavailable. The tester used {actual}.”
+   If the host forces inheritance or hides the model, say so. Never guess.
 
-4. Spawn one fresh general-purpose subagent. Do not use any of the read-only
-   reviewers under `agents/` (`pare:code-truth`, `pare:build-ready`,
-   `pare:smaller`), because the tester needs shell or browser tools to launch
-   and drive the running product.
+   Tell the person before dispatch:
 
-   Give it only:
+   > {model} · {minutes} min total, including setup and all devices
+   > Say “skip the walkthrough” to stop. Required checks still run.
 
-   - the full path to `<Pare root>/shared/trial-contract.md`, telling it to
-     read and follow that contract before doing anything else
-   - the inline launch/setup steps, concrete user goal, and exclusions from
-     step 2
+   Spawn one fresh general-purpose subagent with driver tools, never a
+   read-only reviewer. Turn off conversation inheritance (in Codex,
+   `fork_context: false` or `fork_turns: "none"`). Give it only:
 
-   Give it nothing from this conversation: no summary of what was built, no
-   persona, and no hint of what you expect it to find. If the subagent tool has
-   a setting for inheriting the conversation, turn it off (in Codex,
-   `fork_context: false` or `fork_turns: "none"`).
+   - The full path to `<Pare root>/shared/trial-contract.md` with instructions
+     to read and follow it first.
+   - Inline launch steps, goal, edge, named extras and exclusions. No file
+     references to the plan, brief or source, diffs, history or hints.
+   - The absolute UTC deadline and remaining seconds at dispatch, inline.
+     Ask for short coverage and finding updates as it goes where supported.
 
-   Name the model in the call: `Pare reviewer model` if set, otherwise the
-   strongest model from `Pare models` or a single-family harness. In a
-   multi-provider harness where neither `Pare reviewer model` nor `Pare models`
-   is set, stay on this session's provider and model rather than guessing a
-   model from another provider. If the harness does not let you pick a model,
-   note that in your report.
+5. Watch setup and the attempt. After 90 seconds without progress, check for
+   a blocker such as a permission prompt. Stop at the first skip, deadline,
+   confirmed blocker or stall (5–10 minutes or 2–3 failed waits without
+   activity). A progress update never extends the deadline.
 
-   When launching a live UI or simulator trial that may take several minutes,
-   say so in one line so the wait does not look hung. If the tester makes no
-   progress or hangs on a browser or permission prompt for several minutes
-   (roughly 5–10 minutes or 2–3 failed waits with no activity), interrupt it
-   rather than polling indefinitely and record `Verdict: could not run` with
-   why. Never re-run a timed-out trial, and never count an interrupted trial or
-   your own verification as a cold trial pass.
+   - Stop dispatching. If time remains, request a partial return with no
+     more testing. Interrupt safely when supported. Never wait past the
+     deadline. If cancellation is pending, say “Stop requested. Waiting for
+     the current action to return.” If a host blocks past the deadline, report
+     the actual overrun on return. Discard any late pass.
+   - Every stop after starting, including setup failure, means
+     `Verdict: could not run`. Report “Walkthrough incomplete · {reason}.
+     Checked {covered}. Still untested · {remaining}.” Keep completed
+     observations and all findings received. Mark work without a checkpoint
+     unknown. Never infer a clean result from silence.
+   - Run once. No second tester, substitute walkthrough or restart.
 
-   Run the trial once. Never re-run it in a loop.
+6. Verify findings separately, even after a stop. Fixes and mandatory checks
+   are outside the walkthrough clock.
 
-5. When the tester returns, verify before you believe.
-
-   - If it returned `Verdict: could not run`, check whether the stated blocker
-     is real; do not invent findings or inspect code as a substitute.
+   - For `Verdict: could not run`, check the stated blocker where possible
+     without resuming the walkthrough. Keep the cold verdict unchanged.
+     Never substitute a code inspection for observed behavior.
    - For every reported finding, reproduce it yourself against the running
      product before accepting it. Testers can misread output or stumble on
      something outside scope. Note when a reproduced issue depends on local
      development flags or missing keys rather than production defaults, so fix
      priority is clear.
    - Drop false alarms, duplicates, and anything excluded by `Turned down` or
-     `Not doing`. Follow up any item on the `Could not run` line yourself if
-     this environment can actually run it.
+     `Not doing`.
    - Keep anything the person flagged outside the trial in a separate short
      "Also flagged by you" note rather than blending it into the tester's
      numbered findings or 7-finding cap.
 
-6. Write no file in the run folder. A trial leaves no saved report behind.
+7. Write no file in the run folder. A trial leaves no saved report behind.
 
-7. Report the verified result:
+8. Report coverage, omissions, verdict and verified findings together:
 
-   - Inside a tuning phase: hand the verified blockers and majors (or the plain
-     `could not run` reason) directly to tuning so clear bugs are fixed
-     alongside the tuning list.
+   - Inside a tuning phase: pass these to tuning so verified bugs are fixed
+     alongside the tuning list, even if the walkthrough was incomplete.
    - Standalone: report the verdict and each verified finding (at most 7, worst
-     first, with steps to reproduce and observed evidence)—or the plain
-     `could not run` reason—in chat without editing code. When issues are
-     found, end with one recommended next move: offer to fix them directly if
-     all are clear-cut bugs, or recommend starting `pare:start` (or
-     `pare:decide`) seeded from any findings that involve product or UX
-     choices, splitting out mechanical bug fixes if cleaner.
+     first, with steps to reproduce and observed evidence) in chat without
+     editing code. When issues are found, recommend one next move. Offer to
+     fix clear-cut bugs. For product or UX choices, suggest `pare:start`
+     or `pare:decide` with those findings as a starting point.

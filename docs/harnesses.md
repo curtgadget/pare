@@ -43,6 +43,26 @@ run of the decide stage, on OpenAI models, in a throwaway project.
 Update this table when a run is done. A tool counts as supported only after
 a whole run.
 
+## 0.14.0 candidate compatibility
+
+This table records the phase 5 checks before the combined run. See the
+[integration PR](https://github.com/curtgadget/pare/pull/24) for later
+results and the exact builds tested on each host.
+
+| Route | Candidate coverage | Pending |
+| --- | --- | --- |
+| ChatGPT desktop / Codex OpenAI archive | Unpacked runtime, isolated browser with both submission bridges stubbed, synthetic Codex and Claude usage, and archive contents. | Live archive upload, native submissions and handoff, and installed Codex usage proof. |
+| Codex marketplace | Clean tracked source inspection of manifest, catalog, runtime and run files. | Native marketplace install and run. |
+| Claude Code marketplace | Clean tracked source inspection of manifests, catalog and runtime. | Native marketplace install and run, and installed Claude Code usage proof. |
+| OpenCode | Installer run into a temporary config, with the installed files checked for the reader, contracts, release rules and absence of run data. | A live OpenCode run with this candidate. |
+| Antigravity | Clean tracked source inspection for the clone route. | Native load, submission and run. |
+
+The combined branch requires a real run before main. For release on macOS,
+the Codex desktop user and Claude Code user each need authorized positive and
+denied-read results for their own installed candidate digest. Use one disposable
+same-user session per host and compare the scoped counts with its usage events.
+Keep the proof redacted. A replaced artifact needs fresh proof for that route.
+
 ## Claude Code
 
 ```
@@ -97,6 +117,23 @@ python3 scripts/pack.py --target openai --output /tmp/pare-pack
 Then open **Plugins, Add, Upload plugin archive** and choose
 `/tmp/pare-pack/pare-openai.zip`. To update, pull the clone, rebuild the
 archive and upload it again.
+
+**For candidate verification**, export a clean tracked snapshot and package
+into a separate temporary directory:
+
+```sh
+scratch=$(mktemp -d)
+mkdir "$scratch/source"
+git archive HEAD | tar -x -C "$scratch/source"
+python3 "$scratch/source/scripts/pack.py" --target openai --output "$scratch/artifacts"
+shasum -a 256 "$scratch/artifacts/pare-openai.zip"
+```
+
+Unpack and test that archive. Keep the tested zip and digest together. Reuse
+prior evidence only for identical artifacts. The OpenAI archive excludes the
+whole `docs/pare/` tree, including local files under it. Source installs use the
+tracked tree directly. Review its run records separately for machine paths,
+session identifiers, transcripts and usage data before sharing a candidate.
 
 **Check the install:**
 
