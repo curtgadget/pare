@@ -180,7 +180,7 @@ establish what actually deployed.
 ## Starting the next chat
 
 Only after bringing the record up to date. When the approved plan has a
-`Finish:` line immediately below `Brief:`, both direct and fallback
+`Finish:` line as the next nonblank line after `Brief:`, both direct and fallback
 prompts carry that line verbatim after the hash check. A saved answer grants
 no consent to dispatch. On a later scope change, forward the instruction to
 the owner as in `handing-on.md`. Update the brief, plan and scoped decision,

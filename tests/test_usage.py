@@ -101,6 +101,53 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         self.assertIn("Measured total · input excluding cache reads + output 1286 · cache reads 114",
                       usage.render(report))
 
+    def test_claude_stream_is_partial_until_its_own_terminal_event_is_in_scope(self):
+        def event(key, output, stop):
+            record = claude(key, output)
+            record["message"]["stop_reason"] = stop
+            return record
+
+        events = [event("a", 1, None), event("b", 2, "tool_use"), event("a", 17, "end_turn")]
+        for last, coverage, total, reads, issues in (
+                (1, "partial", 18, 18, ["unfinished_message"]),
+                (2, "partial", 37, 36, ["unfinished_message"]),
+                (3, "complete", 53, 36, [])):
+            with self.subTest(last=last):
+                source = self.source("stream", "claude", events, dict(stage=1, first=1, last=last))
+                self.assert_stage(self.run_cli(source), 1, coverage, total, reads, *issues)
+
+    def test_claude_unapproved_update_and_legacy_record_cannot_close_a_stream(self):
+        start, end = claude("a", 1), claude("a", 17)
+        start["message"]["stop_reason"] = None
+        end["message"]["stop_reason"] = "end_turn"
+        source = self.source("gap", "claude", [start, end, claude("a", 9), end],
+                             dict(stage=1, first=1, last=1), dict(stage=1, first=3, last=3))
+        self.assert_stage(self.run_cli(source), 1, "partial", 26, 18, "unfinished_message")
+        source["ranges"][1]["last"] = 4
+        self.assert_stage(self.run_cli(source), 1, "complete", 34, 18)
+
+    def test_codex_unrelated_content_and_other_turns_cannot_taint_coverage(self):
+        unrelated = b'{"type":"response_item","payload":{"content":{"k":1,"k":2}}}'
+        outside = (b'{"type":"event_msg","payload":{"type":"token_usage_record",'
+                   b'"turn_id":"outside","usage":{"input_tokens":1,"input_tokens":2}}}')
+        source = self.source("codex", "codex", [codex("ok"), unrelated, outside],
+                             dict(stage=1, turns=[TURN]))
+        self.assert_stage(self.run_cli(source), 1, "complete", 110, 30)
+
+    def test_codex_bad_approved_usage_affects_only_its_stage(self):
+        broken = (b'{"type":"token_usage_record","payload":{"turn_id":"second","response_id":"bad",'
+                  b'"usage":{"input_tokens":1,"input_tokens":2,"output_tokens":1,"cached_input_tokens":0}}}')
+        source = self.source("codex", "codex", [codex("ok"), codex("other", turn="second"), broken],
+                             dict(stage=1, turns=[TURN]), dict(stage=2, turns=["second"]))
+        report = self.run_cli(source)
+        self.assert_stage(report, 1, "complete", 110, 30)
+        self.assert_stage(report, 2, "partial", 110, 30, "invalid_counters")
+
+    def test_codex_duplicate_turn_cannot_assign_usage_by_last_value(self):
+        event = json.dumps(codex("ambiguous")).replace('"turn_id":', '"turn_id":"outside","turn_id":')
+        source = self.source("codex", "codex", [codex("ok"), event.encode()], dict(stage=1, turns=[TURN]))
+        self.assert_stage(self.run_cli(source), 1, "partial", 110, 30, "missing_turn")
+
     def test_conflicts_truncation_and_invalid_counters_reduce_coverage(self):
         codex_file = self.source("codex", "codex", [
             codex("reused"), codex("reused", output_tokens=45),
@@ -347,6 +394,12 @@ class StorageTests(unittest.TestCase):
 class SummaryContractTests(unittest.TestCase):
     def instructions(self, path):
         return " ".join((CLI.parents[1] / path).read_text().split())
+
+    def test_earlier_reactions_follow_the_selected_finish(self):
+        build = self.instructions("skills/build/SKILL.md")
+        self.assertIn("Known fixes only”, add verified in-scope fixes to the list for the closing implementation PR", build)
+        self.assertIn("Finish after phase checks”, record optional items as deferred", build)
+        self.assertNotIn("If the plan has no tuning phase", build)
 
     def test_check_reuse_and_stale_proof(self):
         build = self.instructions("skills/build/SKILL.md")

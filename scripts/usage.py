@@ -10,7 +10,8 @@ Request fields: run (opaque string), approved (boolean), sources (list).
 Each source has run (same opaque string), host ("codex" or "claude"), path
 (absolute local path), and ranges. Each range has stage (integer slot 1–999)
 and either turns (list of exact Codex turn IDs) or first and last (inclusive,
-one-based physical Claude JSONL line numbers). Ranges within a file must be
+one-based physical Claude JSONL line numbers). Codex must scan the named file
+to locate turn IDs. Only matching usage records contribute counts. Ranges within a file must be
 disjoint. Supply sources in observation order when records repeat. The caller
 maps stage slots to labels. The output contains only slots, counts, coverage,
 and fixed reason codes.
@@ -161,8 +162,9 @@ class Tally:
         self.issues = {span["stage"]: set() for source in sources for span in source["ranges"]}
         self.stages = defaultdict(set)
         self.responses = {}
+        self.unfinished = set()
 
-    def record(self, host, stage, response_id, usage):
+    def record(self, host, stage, response_id, usage, *, finished=None):
         if not identifier(response_id):
             self.issues[stage].add("incomplete_record")
             return
@@ -183,6 +185,12 @@ class Tally:
             if host == "codex" or any(new < old for new, old in zip(counts, previous)):
                 self.issues[stage].add("conflicting_counters")
         self.responses[key] = counts
+        # A missing stop_reason in older records says nothing about a stream
+        # already known to be open. Only a valid terminal update closes it.
+        if finished is False:
+            self.unfinished.add(key)
+        elif finished is True:
+            self.unfinished.discard(key)
 
     def report(self):
         stage_counts = defaultdict(list)
@@ -191,7 +199,10 @@ class Tally:
                 for stage in stages:
                     self.issues[stage].add("ambiguous_stage")
             elif key in self.responses:
-                stage_counts[next(iter(stages))].append(self.responses[key])
+                stage = next(iter(stages))
+                if key in self.unfinished:
+                    self.issues[stage].add("unfinished_message")
+                stage_counts[stage].append(self.responses[key])
         results = []
         for stage, issues in sorted(self.issues.items()):
             counts = stage_counts[stage]
@@ -210,14 +221,33 @@ class Tally:
         return {"coverage": coverage, "stages": results, "reasons": []}
 
 
+_DUPLICATE = object()
+
+
+def codex_fields(pairs):
+    # Defer duplicate-key errors until we know which fields are in scope.
+    # Never silently select the last value of an ambiguous ID or counter.
+    fields = {}
+    for key, value in pairs:
+        fields[key] = _DUPLICATE if key in fields else value
+    return fields
+
+
 def codex_record(event):
+    require(isinstance(event, dict))
+    kind = event.get("type")
+    require(kind is not _DUPLICATE)
+    if kind not in ("token_usage_record", "event_msg"):
+        return None
     payload = event.get("payload")
+    require(payload is not _DUPLICATE)
     if not isinstance(payload, dict):
         payload = {}
-    if (event.get("type") == "token_usage_record"
-            or (event.get("type") == "event_msg" and payload.get("type") == "token_usage_record")):
-        return payload
-    return None
+    if kind == "event_msg":
+        require(payload.get("type") is not _DUPLICATE)
+        if payload.get("type") != "token_usage_record":
+            return None
+    return payload
 
 
 def read_codex(stream, ranges, tally):
@@ -226,8 +256,9 @@ def read_codex(stream, ranges, tally):
     seen = set()
     for line in stream:
         try:
-            payload = codex_record(decode(line))
+            payload = codex_record(json.loads(line, object_pairs_hook=codex_fields))
         except (ValueError, RecursionError):
+            # No reliable envelope or turn to attribute the gap to.
             for stage in stages:
                 tally.issues[stage].add("unreadable_event")
             continue
@@ -263,7 +294,8 @@ def read_claude(stream, ranges, tally):
                     message = event.get("message")
                     if not isinstance(message, dict):
                         message = {}
-                    tally.record("claude", stage, message.get("id"), message.get("usage"))
+                    finished = identifier(message["stop_reason"]) if "stop_reason" in message else None
+                    tally.record("claude", stage, message.get("id"), message.get("usage"), finished=finished)
             if number == span["last"]:
                 break
         else:

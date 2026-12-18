@@ -319,12 +319,13 @@ def handoff(data, state_path, phase_id):
     require(plan.is_file(), error)
     approved_plan = plan.read_bytes()
     require(hashlib.sha256(approved_plan).hexdigest() == data["plan_sha256"], error)
-    header = approved_plan.split(b"\n", 3)
+    header = approved_plan.splitlines()
     finish = ""
-    if len(header) >= 3 and header[1].startswith(b"Brief: ") and header[2].startswith(b"Finish: "):
-        line = header[2].rstrip(b"\r").decode("utf-8")
-        if line.removeprefix("Finish: ").strip():
-            finish = line + "\n"
+    if len(header) >= 2 and header[1].startswith(b"Brief: "):
+        # Only the next nonblank line belongs to this optional header.
+        line = next((row for row in header[2:] if row.strip()), b"")
+        if line.startswith(b"Finish: ") and line.removeprefix(b"Finish: ").strip():
+            finish = line.decode("utf-8") + "\n"
     phase = next((p for p in data["phases"] if p["id"] == phase_id), None)
     require(phase is not None, "unknown phase")
     require(phase["implementation"] != "dropped", f"phase {phase_id} was dropped: {phase.get('dropped_reason')}")

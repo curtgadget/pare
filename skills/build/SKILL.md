@@ -148,12 +148,20 @@ also proves the plan can stand on its own.
    changed: what they said goes back to the look question in Decide. Do not
    go on to phase 2 and do not patch the look phase by phase.
 
-   A reaction to something an earlier phase built is not this phase's work.
-   Fix it here only if it is a line or two in a file you are already
-   changing, or it blocks the person. Otherwise add it to the run's tuning
-   list (see the Plan stage) and say so in one line. If the plan has no
-   tuning phase, say that it is a piece of work of its own and offer to
-   start it fresh.
+   For reactions to earlier phases, address blockers and required checks
+   immediately. Keep the run's tuning list up to date and tell the person
+   where the item will be handled.
+
+   - With “Focused walkthrough and fixes”, collect verified issues for
+     tuning even if the walkthrough is skipped. A small fix in a file
+     already being changed can be made now.
+   - With “Known fixes only”, add verified in-scope fixes to the list for
+     the closing implementation PR. If this is that PR, handle them here.
+   - With “Finish after phase checks”, record optional items as deferred
+     with reasons in the list and Outcome.
+
+   Offer separate work for new scope. On older plans without a finish
+   choice, follow their existing tuning instructions.
 
 8. In the closing phase, close the run as "Closing a run" in
    `<Pare root>/shared/rules.md` describes. Include the finish used, any

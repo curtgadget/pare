@@ -97,6 +97,13 @@ saved settings grant no read permission. When the host already provides totals
 for the exact work, Pare can use them without reading session files. Declined,
 missing, unsupported or incomplete sources leave coverage unknown or partial.
 
+To locate approved Codex turns, the reader scans the named file. It counts
+only matching usage events. Unrelated content and other turns do not change
+the totals. If a broken record cannot be attributed to a turn, coverage may
+be partial. For Claude Code, the reader decodes only approved line ranges.
+An explicitly unfinished message stays partial until its final update appears
+within those ranges.
+
 The run summary reports elapsed time, waits, submitted decisions and verified
 outcomes separately. Available token figures show input excluding cache reads
 plus output, with cache reads reported separately. The opt-in reader works

@@ -95,7 +95,8 @@ and the builder has to decide. Too long, and nobody can hold it.
    Five lines at most.
    ```
 
-   **Finish.** Immediately below `Brief:`, use one optional `Finish:` line.
+   **Finish.** Use one optional `Finish:` line as the next nonblank line
+   after `Brief:`.
    Start with the chosen label. Include scope and what is skipped. For a
    walkthrough include the planned tester model, total minutes covering setup
    and all devices, and named extras. For either shorter route say that there

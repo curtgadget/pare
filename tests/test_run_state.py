@@ -356,6 +356,21 @@ class RunStateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plan missing or changed"):
             run.handoff(updated, self.path, 2)
 
+    def test_finish_after_blank_header_lines_reaches_both_handoff_forms(self):
+        plan = self.path.with_name("plan.md")
+        finish = "Finish: Known fixes only · no tester or walkthrough clock."
+        for whitespace in ("\n", " \t\r\n\r\n"):
+            with self.subTest(whitespace=whitespace):
+                plan.write_bytes(f"# Plan\nBrief: ./brief.md\n{whitespace}{finish}\r\n\n## Phase 1\n".encode())
+                self.state["plan_sha256"] = run.digest(plan)
+                prompt = run.handoff(self.state, self.path, 1)
+                self.assertEqual(prompt.splitlines()[1], finish)
+                state_path = plan.with_name(f"state-{len(whitespace)}.json")
+                run.write(state_path, self.state)
+                page = plan.with_name("handoff.json")
+                self.assertEqual(run.main(["handoff", str(state_path), "--phase", "1", "--page", str(page)]), 0)
+                self.assertEqual(run.load(page)["handoff"]["prompt"], prompt.replace(str(self.path), str(state_path)))
+
     def test_legacy_handoff_ignores_finish_text_outside_the_header(self):
         plan = self.path.parent / "plan.md"
         plan.write_text("# Plan\nBrief: ./brief.md\n\n## Phase 1\nFinish: Old prose\n")
