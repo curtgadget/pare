@@ -40,7 +40,8 @@ the work ships.
    riskiest path first.
 
    - In tuning, read `## Trial brief` in `plan.md`. Resolve the named
-     product's Verify entry yourself or use older inline launch steps.
+     product's Verify entry yourself or use inline launch steps. Before
+     launch, check relevant merged phase PRs for proven setup corrections.
    - Standalone, use the prompt, including exclusions, and the matching
      project setup guide if available. Leave it unchanged.
      Ask only for a missing goal or launch method.
@@ -76,8 +77,9 @@ the work ships.
    - The full path to `<Pare root>/shared/trial-contract.md` with instructions
      to read and follow it first.
    - The live URL, booted device or working command and driver inline,
-     goal, edge, named extras and exclusions. No setup file, credentials,
-     hints, plan, source, diffs or history.
+     necessary non-secret inputs, goal, edge, named extras and exclusions.
+     Prepare any input files outside the checkout. No setup file,
+     credentials, hints, plan, source, diffs or history.
    - The absolute UTC deadline and remaining seconds at dispatch, inline.
      Ask for short coverage and finding updates as it goes where supported.
 

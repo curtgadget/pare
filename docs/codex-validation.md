@@ -122,7 +122,11 @@ launch step. Add an unrelated root skill.
 2. From a clean clone, use only the saved instructions to start each
    product and check a real result. Plan another run. Confirm both paths
    resolve from the repository root and neither setup file changes.
-3. Try a focused walkthrough. Give the tester only a ready entry point
-   and the task under the original deadline. Separately exercise a skip
-   before setup, a stop during setup and a documentation-only run.
-   Expect no extra launch, tester or setup file in those cases.
+3. Try a focused walkthrough with a launch correction in a merged phase
+   PR. Check that the caller applies it within the original deadline. Give
+   the tester a ready entry point, the task and a sample input outside the
+   checkout. Separately skip before setup and stop during setup. Expect no
+   tester or restart.
+4. Change only the text of a help site and select a focused walkthrough.
+   Check that inline setup works without a Verify entry and the closing
+   PR leaves setup files alone.

@@ -85,8 +85,9 @@ and the builder has to decide. Too long, and nobody can hold it.
 
    ## Trial brief
    Only for a focused walkthrough. Point to the tuning phase's Verify
-   entry for setup. Give one goal, its riskiest edge, named extras, tester
-   model, shared allowance and omissions. No persona or link to `brief.md`.
+   entry or give safe setup steps inline if omitted. Give one goal, its
+   riskiest edge, named extras, tester model, shared allowance and
+   omissions. No persona or link to `brief.md`.
    Trial copies exclusions inline. Omit this section on both shorter routes.
 
    ## Wording

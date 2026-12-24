@@ -84,8 +84,9 @@ Pare can add `VERIFY.md` beside the product. It keeps only proven steps
 such as where to start, how to tell the app is ready and one action with
 its expected result. Secrets and machine-specific paths stay out.
 
-The walkthrough caller handles setup within the time allowance. The cold
-tester receives a working starting point inline and never reads the guide.
+Documentation-only runs leave setup files alone. The walkthrough caller
+handles setup within the time allowance. The cold tester receives a working
+starting point and necessary inputs inline and never reads the guide.
 Skipping a walkthrough leaves mandatory phase checks in place.
 
 ## Choose how to finish
