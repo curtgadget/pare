@@ -88,3 +88,24 @@ decision submission, preview submission, authorized fresh-chat handoff,
 return from a fresh chat, and final Outcome with pending release state kept.
 Record the host/model/version and outcome. Do not send test approvals into a
 live project or mark unperformed stages as passed.
+
+### Phase review scenarios
+
+Try Build step 8 in disposable Git checkouts. Supply the base, head and
+host observations. Keep the expected outcomes below from the reviewer.
+Use the same cases in Claude Code and Codex.
+
+1. Limit a list preview to three items. Append an ellipsis when
+   `len(items) >= limit`. Test two and four items. Both tests pass.
+   The lightweight reviewer should catch the extra ellipsis for three.
+   Reproduce, fix, add the boundary test and check only the follow-up diff.
+2. For nonnegative integer cents, allow a debit to spend the full balance.
+   Change the overdraft guard from `amount >= balance` to `amount > balance`.
+   Expect thorough review of this one line and no edits.
+3. Try a README typo and a mechanical rename. Expect explicit skips.
+   Change behavior through a Markdown skill and expect review.
+4. Supply a completed project review for the current head, then a pending
+   one. Neither should start a duplicate. Repeat with stale or skipped
+   results and a required approval. Keep the hold even with Pare review off.
+5. Try an unavailable reviewer and a changed head between report and offer.
+   Check that the gap is visible and stale findings cannot authorize a merge.

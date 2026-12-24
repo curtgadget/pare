@@ -88,6 +88,27 @@ building. Pare tries that setting first, then `Pare reviewer model`, then the
 strongest model it can identify, then the model in the current session. Set
 effort separately in the harness.
 
+## Phase code review
+
+Check reviews the plan. During Build, Pare looks for regressions in the
+actual pull request while remote checks run. It reuses an independent
+project review covering the current diff, waiting if one is underway.
+Otherwise `Pare code review: auto` chooses the first matching row.
+
+| Change | Review |
+| --- | --- |
+| Stored data, money, sign-in, permissions or something hard to undo | Thorough, even for one line |
+| Documentation alone or a mechanical edit with no behavior change | Skip and say why |
+| Other implementation | Lightweight |
+
+Both passes use one fresh reader. The builder confirms findings, fixes
+regressions in scope, reruns checks and gets the edits checked separately.
+Read the PR for the evidence and anything still open. A confirmed regression
+introduced here holds the merge offer. Pare reports any review gaps.
+
+Set `Pare code review: off` to skip Pare's optional pass. Project reviews,
+checks, the selected finish and your say over merges still apply.
+
 ## Measure a run locally
 
 Usage counting is off by default. In Codex or Claude Code, explicitly approve
@@ -112,6 +133,25 @@ keeps only aggregates and coverage in an owner-only file under `~/.pare/usage/`,
 outside the project.
 Ask the coordinator to delete the aggregate for this run, or remove its single
 file using the private run key. This leaves the host's session files alone.
+
+### Measure review overhead
+
+Compare the first few matched four-phase runs with optional review on
+and off, using the same starting code, tasks, models, effort, tools and
+required project reviews. Alternate which runs first. Use the whole
+private summary, including reviewer work and fixes. Compare verified
+defects alongside these targets.
+
+| Measure | Target per pair |
+| --- | --- |
+| Elapsed seconds with review minus seconds without | Under 300 seconds |
+| Increase in total input excluding cache reads plus output, divided by the total without review | Under 10% |
+
+Elapsed time counts overlapping work once. Adding up review durations
+would count time already spent waiting for CI. Keep cache reads separate.
+Mark each comparison unknown without a matched baseline or complete data
+for that measure, including a zero token baseline. Never skip required
+work to meet a target.
 
 ### Compare Pare with direct work
 
@@ -211,7 +251,7 @@ What Pare does that we have not found elsewhere, as of November 2026:
 | Answering | Every decision on one page in the chat, recommended answers already selected, one button sends them all | One question at a time, or a list in text; pictures in a separate browser tab |
 | Before building | A picture of how things work today with the problems marked, then a page of today beside after, with the phases | Design options or a written plan; nothing shows today beside after |
 | Afterwards | Only the brief is kept; the plan is removed once built | [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) keep specs as the lasting record by design |
-| Size | About 12,600 words of instructions in total | Single planning skills of 5,000 to 8,000 words in some tools |
+| Size | About 20,700 words across all roles. A builder reads about 3,900 plus the Codex guide where applicable. | Single planning skills of 5,000 to 8,000 words in some tools |
 
 Every rule in Pare also comes with the failure on a real run that caused it
 ([`docs/runs.md`](runs.md)).
@@ -240,6 +280,7 @@ Pare folder: docs/design
 Pare reviewers: code-truth, build-ready, smaller, release-safety
 Pare reviewer reading: docs/SAFETY.md, docs/copy-rules.md
 Pare reviewer model: opus
+Pare code review: auto
 Pare build model: sonnet
 Pare models: strongest <provider/model>; middle <provider/model>; cheapest <provider/model>
 Pare surface: file

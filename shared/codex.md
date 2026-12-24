@@ -105,8 +105,11 @@ if the work stands without it, or drop that phase too. Mark the phase
 `--refresh-plan`. `reconcile` still records its pull request, which may merge
 with the dropped work taken out, but never changes its state.
 
-Take holds from the approved "Shipping" line. Never invent one because some
-other check is pending. Report what will clear a hold, with the evidence.
+Keep Shipping and project holds. Never invent one for an unrelated check.
+Say what clears each hold. Record a confirmed phase regression as
+`merge.status: held` with the reason until verified fixed. Build's diff
+review belongs in the PR. Only actual project approval can set `review`
+to `approved`. Verify it live even if the head is unchanged.
 Where merging deploys by itself, follow the project's rule in judging whether
 a merge is eligible.
 
@@ -233,11 +236,8 @@ to get round the script.
 
 ## Watching and closing
 
-Keep the private summary in the home as “Private run summary” in
-`shared/rules.md` describes. Use a private host channel for observations
-and authorized read keys. Never place counts, keys or source references
-in `run.json`, a handoff page or a chat prompt. Lost continuity means
-partial coverage. At closure report gaps even if counting was declined.
+Follow “Private run summary” in `shared/rules.md`. Never place counts,
+keys or source references in `run.json`, a handoff page or a chat prompt.
 
 Record each rollout or long check in `monitoring`: `owner_chat`, `target`,
 `status`, `pending`. The chat that started it keeps it unless the person

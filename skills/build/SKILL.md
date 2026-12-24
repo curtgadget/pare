@@ -1,20 +1,15 @@
 ---
 name: build
-description: Pare stage 6 of 6. Builds one phase of a Pare plan.md in a fresh session, verifies it against that phase's "done when" list, and reports briefly. Use when the user says "build phase N of path/to/plan.md" or asks to build from a Pare plan.
+description: Pare stage 6 of 6. Builds, verifies and reviews one phase in a fresh session. Use when the user says "build phase N of path/to/plan.md" or asks to build from a Pare plan.
 ---
 
 # Build: one phase, one fresh session
 
 Pare root, written `<Pare root>` below: `${CLAUDE_PLUGIN_ROOT}`. If that is a
-placeholder and not a real
-folder, it is the folder two levels above this skill's folder. If
+placeholder, use the folder two levels above this skill's folder. If
 `<Pare root>/shared/rules.md` is not there, Pare is only partly installed:
 stop and tell the person so, and do not carry on without it. In ChatGPT or
 Codex, read `<Pare root>/shared/codex.md` first.
-
-A phase built in a fresh session, reading only the brief and the plan, costs
-a fraction of the same phase built at the end of a long conversation. It
-also proves the plan can stand on its own.
 
 1. If this session already holds a long design conversation or an earlier
    phase, say so and suggest starting this phase fresh with its start prompt,
@@ -42,12 +37,9 @@ also proves the plan can stand on its own.
    and any newer scoped instruction from the home. For an older plan with no
    `Finish:` line, follow its existing instructions.
 
-   Follow “Private run summary” in the house rules. Report the phase start
-   from invocation, model and known effort to the coordinator privately.
-   Return end times, waits, requested and achieved coverage, scoped counts
-   if available, submitted decisions and distinct verified outcomes. Separate
-   trial, fixes and required checks. On interruption send the last checkpoint.
-   Leave writing and any count offer to the coordinator.
+   Follow “Private run summary” from invocation. Include model, known
+   effort, submitted decisions and requested versus achieved coverage.
+   Separate trial, code review, fixes and required checks.
 
    With “Known fixes only” or “Finish after phase checks”, start no tester
    or walkthrough clock. Keep known blockers, required verification, and
@@ -163,13 +155,43 @@ also proves the plan can stand on its own.
    Offer separate work for new scope. On older plans without a finish
    choice, follow their existing tuning instructions.
 
-8. In the closing phase, close the run as "Closing a run" in
-   `<Pare root>/shared/rules.md` describes. Include the finish used, any
-   skipped or incomplete coverage, fixes and deferred items with reasons,
-   and pending release work and its watcher in Outcome. In ChatGPT or Codex,
-   keep the ledger and its release and monitoring records. A pending
-   deployment check survives closure and still gates release and any merge
-   that would deploy.
+8. **Review the phase diff.** After the builder's checks pass, include
+   any closing changes from “Closing a run” in the push. Review while
+   remote CI runs. Check the PR's actual base and head on the host.
+
+   - Reuse a completed independent project review of that diff. Wait for
+     one in progress without starting another. A skipped, stale or missing
+     result proves nothing. With `Pare code review: off`, skip only Pare's
+     pass. Keep project requirements on every route.
+   - With `auto` and no project review covering the change, use a thorough
+     pass for stored data, money, authentication, permissions or anything
+     hard to reverse, even one line.
+     Otherwise skip documentation-only or purely mechanical edits and
+     use a lightweight pass for everything else. Judge behavior, including
+     executable instructions, regardless of file extension.
+   - For either pass, dispatch one fresh read-only subagent without
+     conversation history (Codex `fork_turns: "none"` or equivalent).
+     Tell it to follow `<Pare root>/shared/code-review.md`. Give only
+     depth, checkout, base and head commits, intent and required project rules
+     (including `Pare reviewer reading`). Leave effort to the user.
+     If unavailable, say so. Never substitute self-review or the tester.
+
+   Verify each finding. Fix confirmed in-scope regressions, following
+   step 5 for decisions and step 7 for unrelated items and retesting.
+   Push fixes and have the reviewer check just the follow-up diff once.
+   Report any further unreviewed edits as incomplete. Revalidate project
+   requirements on the new head.
+   Hold the merge offer for any open regression introduced here.
+
+   In the PR record base, head, review source and outcome, fixes, open
+   items and reasons for deferrals or dismissals. Distinguish completed,
+   skipped (why), off, pending, incomplete and unavailable. Never call an
+   unread diff clean. Include one review line in the report.
+
+   At closure update Outcome for the finish, coverage gaps, fixes,
+   deferrals with reasons and pending release work with its watcher.
+   Keep the Codex ledger. Deployment holds survive closure. Include any
+   final edits in the follow-up check before ending the private summary.
 
 9. Report in under 100 words. Open with one line that the session handing
    the run on can act on without reading further: where this phase stands

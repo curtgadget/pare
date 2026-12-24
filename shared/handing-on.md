@@ -5,14 +5,8 @@ started the others, usually the one where the plan was agreed. This file is
 for the home. A phase that another session started offers no merge and
 starts nothing; it reports, as the build stage tells it.
 
-The home coordinates the private run summary across parallel phases.
-Collect each phase's observations privately, reconcile duplicates and
-replace the aggregate once. Share only the read key with authorized
-sessions over a private host channel. If the person transfers coordination,
-stop writes, rotate the ticket with one final save and privately transfer
-the new pair and observations to the successor. Discard the old copy.
-Without a safe transfer show partial continuity. Never put keys in a
-handoff. Keep one watcher per long check across all phases. On reassignment
+Follow the private summary rules in `shared/rules.md`.
+Keep one watcher per long check across all phases. On reassignment
 confirm the previous watcher stopped before the new one polls. Keep
 independent work moving while checks run.
 
@@ -36,9 +30,10 @@ of these that applies:
    - If phases became ready without a fresh go-ahead or merge message from the
      person (for example on a live status check), offer them and start them
      when the person says so.
-2. A pull request is open, and its merge would let phases start. Make the
-   offer in "Merging from here", or one from "Where that offer does not
-   fit". Such a turn never ends with nothing to press. Never auto-merge or
+2. A pull request is open, and its merge would let phases start. Check
+   "Merging from here" before any merge offer, including a first look.
+   While held, name what clears the hold and offer only a safe next
+   action under "Where that offer does not fit". Never auto-merge or
    auto-release, and while a look-first phase 1 pull request is still open,
    wait for the person's look before merging or starting later phases.
 3. Nothing has changed that the person can act on. Say so in one line. Do
@@ -86,11 +81,16 @@ Outcome. Avoid a separate closeout PR.
 
 ## Merging from here
 
-Most harnesses cannot tell a session when someone merges a pull request
-elsewhere, so the person ends up coming back to say "merged, start the
-next". Save them that. When a phase's pull request is open, the home ends
-its turn with one offer: "Merge it and start phases 3 and 4", naming the
-phases its merge lets start.
+For an eligible PR, offer “Merge it and start phases 3 and 4”, naming
+the phases its merge lets start.
+
+Before offering and again before merging, check the live base and head,
+Build's review result, required project approvals and CI separately.
+Hold for a draft, a pending review, missing required approval or a
+confirmed regression from this phase. If the diff changed, return it to
+Build step 8 for the changed portion. Never carry approval forward.
+Disclose optional review gaps in the offer. A skipped review, green CI
+or Pare's own findings cannot grant approval.
 
 Before offering a merge that deploys, and again before merging, check the
 target evidence required by "Shipping" against the current role, operation

@@ -132,9 +132,10 @@ For larger changes it runs six stages.
 4. **Check** gives fresh reviewers the plan and code. Pare fixes clear
    mistakes and brings judgment calls back to you.
 5. **Preview** shows the proposed changes and asks for your go-ahead.
-6. **Build** checks each phase against its own acceptance criteria. For
-   visual work, Pare builds one real screen and waits for your reaction
-   before building the rest.
+6. **Build** checks each phase against its acceptance criteria and
+   [reviews its changes](docs/guide.md#phase-code-review) before offering
+   a merge. For visual work, Pare builds one real screen and waits for
+   your reaction before building the rest.
 
 Ask “where are we?” or use `/pare:status` to see what can start and
 what's waiting.

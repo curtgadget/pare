@@ -3,6 +3,13 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
+## Unreleased
+
+Build reuses an independent project review or requests one focused on
+the phase's risk. It reports gaps and holds the merge offer for confirmed
+regressions. `Pare code review: off` disables the optional pass. The private
+summary separates code review from plan review.
+
 ## 0.14.0 (2026-12-17)
 
 Choose how a run finishes on the decision page. Preview repeats the choice
