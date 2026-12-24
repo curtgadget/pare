@@ -39,19 +39,19 @@ the work ships.
    Gather one goal, its riskiest edge, named extras and exclusions. Try the
    riskiest path first.
 
-   - Inside a Pare run (called from tuning): read `## Trial brief` in `plan.md`
-     for the launch/setup steps and user goal, and copy the items under
-     `Turned down` and `Not doing` from `brief.md` inline as exclusions.
-   - Standalone: build the launch/setup steps, user goal, and any exclusions
-     from the person's prompt. If the repository already has a recent
-     `brief.md` for that feature in the Pare folder, copy its `Turned down` and
-     `Not doing` items inline as exclusions so intentional trade-offs are not
-     reported as bugs. Ask only if the goal or how to launch the product is
-     missing and cannot be seen from the prompt.
+   - In tuning, read `## Trial brief` in `plan.md`. Resolve the named
+     product's Verify entry yourself or use inline launch steps. Before
+     launch, check relevant merged phase PRs for proven setup corrections.
+   - Standalone, use the prompt, including exclusions, and the matching
+     project setup guide if available. Leave it unchanged.
+     Ask only for a missing goal or launch method.
+   - Copy `Turned down` and `Not doing` from the run's `brief.md` inline
+     as exclusions. For standalone use only a recent, matching brief if present.
 
-   Start any needed server or device yourself. Provide the live URL, booted
-   device or working command. Prefer fast interaction tools to cold starts
-   per tap. Include unavailable extras under “Left out · {scope}”.
+   Respect project permissions. Start any server or device yourself.
+   Confirm readiness and a working driver within the same deadline or
+   stop as incomplete. Avoid cold starts per tap. Include unavailable
+   extras under “Left out · {scope}”.
 
 4. Pick the first available tester model in this order:
 
@@ -76,8 +76,10 @@ the work ships.
 
    - The full path to `<Pare root>/shared/trial-contract.md` with instructions
      to read and follow it first.
-   - Inline launch steps, goal, edge, named extras and exclusions. No file
-     references to the plan, brief or source, diffs, history or hints.
+   - The live URL, booted device or working command and driver inline,
+     necessary non-secret inputs, goal, edge, named extras and exclusions.
+     Prepare any input files outside the checkout. No setup file,
+     credentials, hints, plan, source, diffs or history.
    - The absolute UTC deadline and remaining seconds at dispatch, inline.
      Ask for short coverage and finding updates as it goes where supported.
 

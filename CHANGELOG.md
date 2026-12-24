@@ -5,6 +5,10 @@ that showed it, is in [`docs/runs.md`](docs/runs.md).
 
 ## Unreleased
 
+Pare reuses setup instructions per product. The closing PR preserves
+newly proven steps for the next run. The cold tester still sees only
+the running product and the task.
+
 Build reuses an independent project review or requests one focused on
 the phase's risk. It reports gaps and holds the merge offer for confirmed
 regressions. `Pare code review: off` disables the optional pass. The private

@@ -6,8 +6,8 @@ first time would, without reading the code or knowing how it was built.
 
 ## What the tester is given
 
-- Inline launch and setup steps: how to start or invoke the product and any
-  inputs it needs.
+- A ready URL, device or command, working driver and necessary inputs
+  inline. The caller handles setup. Never open verification instructions.
 - One concrete user goal, its riskiest edge and any named extras.
 - The absolute UTC deadline and remaining seconds. Setup has already spent
   part of the allowance. All devices share the same deadline.

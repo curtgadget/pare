@@ -65,6 +65,30 @@ If you change your mind once the build has started, say so. Pare either
 amends the run in place, when what is built still stands, or closes it as
 "replaced by" and starts a new one that keeps your earlier answers.
 
+## Reuse verification steps
+
+Pare looks for one reliable way to run each product. Look checks the
+package and repository root for project guides, scripts and existing
+`verify` or `run-<name>` skills. Plan points to the file directly, so
+Claude Code and Codex can use the same steps. For example, two phases
+in one repository might use different entries.
+
+| Product | Verify | Done when |
+| --- | --- | --- |
+| CLI | `tools/cli/.claude/skills/run-cli/SKILL.md` | An empty search returns zero results and exits successfully |
+| Web | `apps/web/VERIFY.md` | Removing the last filter restores the full list |
+
+When a run discovers a missing step or proves a correction, the closing
+PR updates the project's instructions. If no suitable source exists,
+Pare can add `VERIFY.md` beside the product. It keeps only proven steps
+such as where to start, how to tell the app is ready and one action with
+its expected result. Secrets and machine-specific paths stay out.
+
+Documentation-only runs leave setup files alone. The walkthrough caller
+handles setup within the time allowance. The cold tester receives a working
+starting point and necessary inputs inline and never reads the guide.
+Skipping a walkthrough leaves mandatory phase checks in place.
+
 ## Choose how to finish
 
 The decision page offers three choices. Preview repeats the chosen scope and

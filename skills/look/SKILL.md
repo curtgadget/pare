@@ -26,9 +26,13 @@ starts from something both of you can point at.
    - **A look**: what there is to build to. A mock-up, a design file,
      reference art, the brand's own material.
 
-   As you go, write `reading-list.md` in the run folder: each file worth
-   reading, including anything found for a look, and one line on why. Later
-   stages and the reviewers work from this list, which keeps them cheap.
+   In `reading-list.md`, list useful files and visual references with
+   one line on why. For each runnable product in scope, check its package
+   and the repository root for setup docs (including `VERIFY.md`), scripts
+   and `verify` or `run-<name>` skills in `.claude/skills` or `.agents/skills`.
+   List one authoritative tracked source per product by repo-relative
+   path. Prefer a matching package guide over generic root instructions.
+   Flag ignored or local-only guides without copying private content.
 
    When the work relies on data the product already records ("the evening
    check-in already asks for energy"), find the screen or step that records

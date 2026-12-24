@@ -15,6 +15,54 @@ CALLER = instructions("skills/trial/SKILL.md")
 TESTER = instructions("shared/trial-contract.md")
 RULES = instructions("shared/rules.md")
 REVIEW = instructions("skills/check/SKILL.md")
+LOOK = instructions("skills/look/SKILL.md")
+PLAN = instructions("skills/plan/SKILL.md")
+BUILD = instructions("skills/build/SKILL.md")
+
+
+class VerificationTests(unittest.TestCase):
+    def test_product_specific_source_reaches_fresh_builders(self):
+        for source in ("package", "repository root", "VERIFY.md", "scripts",
+                       ".agents/skills", ".claude/skills", "`verify`", "`run-<name>`"):
+            self.assertIn(source, LOOK)
+        self.assertIn("one authoritative tracked source per product", LOOK)
+        self.assertIn("ignored or local-only", LOOK)
+        phase, trial = PLAN.split("## Trial brief")
+        self.assertIn("repo-relative setup path", phase)
+        self.assertIn("known safe steps inline", phase)
+        self.assertIn("tuning phase's Verify entry", trial)
+        self.assertIn("safe setup steps inline if omitted", trial)
+        self.assertIn("Omit this section on both shorter routes", trial)
+        self.assertIn("Use the phase's Verify entry", BUILD)
+        self.assertIn("prove a fallback or report the gap", BUILD)
+
+    def test_only_the_closing_pr_persists_reusable_setup_before_review(self):
+        handoff = BUILD.index("Pass newly proven setup steps")
+        close = BUILD.index("**In the closing PR**", handoff)
+        review = BUILD.index("**Review the phase diff.**", close)
+        self.assertIn("Never record secrets, personal paths or unverified commands",
+                      BUILD[handoff:close])
+        for guard in ("documentation-only runs", "reported by merged phases",
+                      "outside the run folder", "Correct proven errors",
+                      "only when no suitable source exists", "never force-add",
+                      "a real action and expected result", "Never restart a walkthrough"):
+            self.assertIn(guard, BUILD[close:review])
+
+    def test_setup_stays_with_the_caller_inside_one_deadline(self):
+        setup = CALLER.index("product's Verify entry yourself")
+        self.assertLess(CALLER.index("start one clock before any optional setup"), setup)
+        self.assertLess(CALLER.index("Check driver access first"), setup)
+        spawn = CALLER.index("Spawn one fresh")
+        self.assertIn("within the same deadline or stop as incomplete", CALLER[setup:spawn])
+        launch = CALLER.index("Start any server or device yourself", setup)
+        self.assertIn("or use inline launch steps", CALLER[setup:launch])
+        self.assertIn("merged phase PRs for proven setup corrections", CALLER[setup:launch])
+        self.assertIn("working command and driver inline", CALLER[spawn:])
+        self.assertIn("necessary non-secret inputs", CALLER[spawn:])
+        self.assertIn("input files outside the checkout", CALLER[spawn:])
+        self.assertIn("No setup file, credentials", CALLER[spawn:])
+        self.assertIn("Never open verification instructions", TESTER)
+        self.assertIn("Never reads source code, repository docs", TESTER)
 
 
 class TrialContractTests(unittest.TestCase):

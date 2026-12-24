@@ -69,9 +69,13 @@ and the builder has to decide. Too long, and nobody can hold it.
    - Relies on: each fact about existing code this phase depends on,
      with path:line.
    - Tests: the cases to add or change, by name.
+   - Verify: name each relevant product and its repo-relative setup path
+     from the reading list (including SKILL.md for a skill). If none fits,
+     give known safe steps inline and flag gaps. Omit credentials, personal
+     paths and guesses. Leave this out for documentation-only work.
    - Done when: checks someone can actually perform, including one in the
-     running product. Name the check, not today's number: "the full check
-     passes", not "14 of 14 pass". A check that needs the person's own
+     running product. Give this phase's action, edge case and expected
+     result. Name the check, not today's count. A check on the person's
      phone or other device names the command that puts the build on it,
      the checkout that command runs from, and what the person will see.
    - Builds to: the picture this phase follows, if there is one.
@@ -80,11 +84,11 @@ and the builder has to decide. Too long, and nobody can hold it.
      for example "Build phase 2 of docs/pare/<name>/plan.md".
 
    ## Trial brief
-   For the focused walkthrough, give concrete launch and setup steps, one
-   goal, its riskiest edge, named extras, tester model, shared allowance and
-   what's left out. Include no persona and no link to `brief.md` (`pare:trial`
-   copies `Turned down` and `Not doing` inline as exclusions). Leave the
-   section out for either shorter route.
+   Only for a focused walkthrough. Point to the tuning phase's Verify
+   entry or give safe setup steps inline if omitted. Give one goal, its
+   riskiest edge, named extras, tester model, shared allowance and
+   omissions. No persona or link to `brief.md`.
+   Trial copies exclusions inline. Omit this section on both shorter routes.
 
    ## Wording
    | Where | Words |

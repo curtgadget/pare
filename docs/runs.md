@@ -165,6 +165,7 @@ something we measured or something that went wrong.
 
 | Rule | Where it comes from |
 | --- | --- |
+| [Reuse verification steps per product](guide.md#reuse-verification-steps) | One device build took four tries. Another run lost 30 minutes to a browser the tester could not use. Preserve the setup that worked and check it again in the current environment. |
 | Every question comes with a recommended answer and a reason | Asked one at a time with no recommendation, 134 of 144 prompts were answered with the first option, usually within a minute |
 | Decisions are batched on one page | Every single prompt makes the model re-read the whole conversation |
 | Small choices are made for you and listed | Most of those 144 prompts had one sensible answer |

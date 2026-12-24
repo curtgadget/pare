@@ -51,28 +51,22 @@ Codex, read `<Pare root>/shared/codex.md` first.
    though they could all start independently. For known fixes, process the
    verified list. For phase checks, record optional leftovers with reasons.
 
-   In a tuning phase whose `plan.md` has `## Trial brief`, unless the person
-   has skipped the walkthrough, run one fresh-eyes trial before editing code.
+   For tuning with a `## Trial brief`, unless skipped, run one cold trial
+   before editing code.
    Invoke `pare:trial` (`pare-trial` where skills carry no plugin prefix), or
-   follow `<Pare root>/skills/trial/SKILL.md` when the skill cannot be invoked. Merge any verified blockers and
-   majors from the trial with the items on the tuning list. Fix clear-cut bugs
-   and tuning items together in this phase's pull request, and never re-run
-   the trial in a loop. Stop and ask (with your pick) only when a fix changes
-   product behavior or reopens a decision in `brief.md`. If the trial returned
-   `Verdict: could not run`, note why and carry on with the tuning list. If
-   both the verified trial findings and the tuning list are empty (or the
-   trial could not run and the tuning list is empty), make no unnecessary code
-   changes and still close the run (`brief.md` Outcome and removing working
-   files) in this phase's pull request.
+   follow `<Pare root>/skills/trial/SKILL.md` directly. Fix verified blockers
+   and majors alongside the tuning list in this PR. Ask with your pick if a
+   fix changes product behavior or reopens a brief decision. For
+   `Verdict: could not run`, note why and continue with known fixes. With
+   nothing to fix, still close the run in this PR.
 
    Honor “skip the walkthrough” at the trial owner. If the session receiving
    it is elsewhere, follow the forwarding instructions in
    `shared/handing-on.md`. Before setup say “Walkthrough skipped.” During
    the attempt follow the Trial stop procedure. Record “Walkthrough
    incomplete · {reason}. Checked {covered}. Still untested · {remaining}.”
-   Keep coverage and verified findings so far, known fixes, the closing
-   phase and mandatory checks. The closing phase handles known fixes and
-   records skipped or incomplete coverage in Outcome.
+   Keep observations, verified findings, known fixes, closure and mandatory
+   checks. Record skipped or incomplete coverage in Outcome.
 
    Commit on the phase's own branch, push it and open the pull request
    without asking. The go-ahead on the plan was the yes for all three, and
@@ -103,11 +97,16 @@ Codex, read `<Pare root>/shared/codex.md` first.
 6. Decide small questions yourself as they come up. Collect the rest and ask
    them together at the end of the phase, unless one blocks you.
 
-7. Verify every "Done when" line for real: run it and look at it. Report each
-   as passed, failed or could not check. Never round up. When the phase
-   changes what people see, put a picture of the real screen in your report
-   or in the pull request. A check that passes is not a look. Do not save
-   pictures into the run folder or commit them.
+7. Use the phase's Verify entry for setup when present. Read the named
+   file directly in any harness. Check commands against project rules and
+   permissions. If stale or missing, prove a fallback or report the gap.
+   Exercise every "Done when" and report passed, failed or could not check.
+   For visual changes show the real screen in chat or the PR. Never commit
+   captures or save them in the run folder.
+
+   Pass newly proven setup steps to the closing phase in the phase PR.
+   Share only portable instructions. Reference approved test access by
+   name. Never record secrets, personal paths or unverified commands.
 
    Assign one watcher per long check and continue independent work. After
    edits rerun affected checks, the riskiest relevant edge and all required
@@ -156,6 +155,16 @@ Codex, read `<Pare root>/shared/codex.md` first.
 
    Offer separate work for new scope. On older plans without a finish
    choice, follow their existing tuning instructions.
+
+   **In the closing PR**, skip setup edits for documentation-only runs.
+   Use only steps still proven for the combined product, including those
+   reported by merged phases. Keep one source per product outside the run
+   folder. Correct proven errors or add missing reusable steps to the
+   existing guide or skill. Link scripts by path.
+   Create `VERIFY.md` beside the product only when no suitable source exists
+   and the run proved useful steps. Flag ignored paths and never force-add.
+   Include relevant prerequisites, working directory, launch, readiness,
+   driver, a real action and expected result. Never restart a walkthrough.
 
 8. **Review the phase diff.** After the builder's checks pass, push the
    implementation. Review while remote CI runs. Check the PR's actual
