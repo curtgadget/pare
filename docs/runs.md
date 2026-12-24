@@ -2,6 +2,15 @@
 
 Every real run of Pare, what went wrong, and the rule each failure produced.
 
+## Reviewing the built change
+
+The [0.14.0 integration PR](https://github.com/curtgadget/pare/pull/24)
+passed its tests and focused walkthrough. Independent review then found
+four issues in token counting, finish handoff and routing known fixes.
+The [run record](pare/run-efficiency/brief.md#outcome) documents the fixes
+and recheck. This prompted [phase code review](guide.md#phase-code-review).
+That single review gives us no measurement of typical per-phase overhead.
+
 ## Feedback from an adapted review
 
 In [issue #16](https://github.com/curtgadget/pare/issues/16), a local

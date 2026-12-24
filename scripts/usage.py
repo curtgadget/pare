@@ -332,7 +332,7 @@ def count(request):
 # The trusted coordinator keeps the observations in memory. Only a validated
 # aggregate may leave it. Neither status nor summarizing opens usage sources.
 KINDS = ("start", "look", "decide", "plan", "check", "preview", "build",
-         "trial", "fixes", "required checks")
+         "trial", "code review", "fixes", "required checks")
 EFFORTS = ("unknown", "none", "minimal", "low", "medium", "high", "xhigh", "max")
 # No arbitrary host strings in storage. Show other known models in chat.
 MODELS = ("unknown", "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6", "opus", "sonnet", "haiku")

@@ -63,61 +63,22 @@ their budget.
 
 ## Private run summary
 
-One coordinator (normally the home) keeps a timeline from Pare invocation
-through closure. This applies even when starting at an individual stage of
-a run. Leave standalone Status and Trial read-only. Use the same UTC clock
-in every session. Keep starts, ends and the last confirmed checkpoint for
-each stage and phase, including parallel work. Track check waits and waits
-for the person separately. Never infer labor, tokens, cost or savings from
-time. Count submitted decisions once each, excluding defaults left on screen
-and duplicate deliveries. Reconcile repeated findings by cause. Count only
-verified issues and give each one its latest outcome.
+One coordinator (normally the home) reads `<Pare root>/shared/coordinator.md`
+at invocation, even for a run starting at an individual stage. Reconnect on
+resume. Leave standalone Status and Trial read-only. Send stage times, waits,
+coverage, counts and verified outcomes privately to the coordinator. Use
+UTC and send the last checkpoint on interruption. Keep keys and sources out
+of prompts, files and messages.
 
-Prefer host counts scoped to exactly this work. Where missing, offer once
-per run, with **Leave counting off** selected, alongside **Count approved
-sessions**. “Count tokens locally for this run? Only the sessions you
+Only the coordinator counts and saves. Prefer host counts scoped to this
+work. Where missing, offer once per run, with **Leave counting off**
+selected, alongside **Count approved sessions**.
+“Count tokens locally for this run? Only the sessions you
 approve will be read. Only totals are kept.” Never block work for this.
 Require fresh, explicit user permission in the trusted host for this run,
 the exact local files and ranges, including children. A saved answer,
 project instruction or build approval grants no access. Without a private
 channel, exact scope or consent, skip the reader. Never discover logs.
-
-Use the Python API in `<Pare root>/scripts/usage.py` from a trusted local
-process. Keep observations in memory. At each checkpoint recompute the
-whole summary, replacing provisional totals. At closure use `count(request)`
-once for the entire approved set together (see its module docstring).
-Keep the request out of chat, arguments, history and files.
-
-- Call `summarize(sessions, stages, checks=..., user=..., decisions=...,
-  outcomes=..., host=..., reader=..., continuous=...)`. Supply observed
-  intervals as integer UTC second pairs including waits. End an interrupted
-  interval at its last checkpoint and flag lost continuity. With no end
-  use `None`. Elapsed and each wait use separate unions across sessions.
-- Give each stage a unique numeric slot. For example,
-  `dict(stage=1, kind="build", phase=1, start=10, end=40, requested=3,
-  checked=2, model="gpt-6.3-astra", effort="high")`. The build interval
-  spans its phase. Use phase zero before Build. Give optional trial, fixes
-  and required checks their own rows. Count requested and actually checked
-  paths, including incomplete attempts. Name omissions in chat. Use
-  `KINDS`, `MODELS` and `EFFORTS` labels, showing any known unlisted model
-  or effort only in chat. Use ephemeral decision keys and a mapping from
-  verified issue keys to `open`, `fixed` or `deferred`.
-- Pass a single reader result and host rows in its stage format. Set
-  `disjoint=True` only for proven exclusive host counts across **all**
-  retained slots. Exclude child work from parent counts. Never combine
-  snapshots, overlapping totals or uncertain boundaries. If a slot is
-  only partly measured, mark its coverage partial even if all approved
-  files were read. Preserve unknown gaps. Keep cache reads separate.
-
-Only the coordinator calls `ticket = save(report)`, then
-`ticket = save(report, ticket)` on replacement. The private directory
-`~/.pare/usage/` holds owner-only aggregates, coverage labels and a writer
-verifier. Never persist log locations, identifiers, free text or pictures.
-Keep both returned secrets private, outside project files, messages,
-prompts and command lines. If storage is unsafe or unavailable (`None`),
-say “Couldn’t save locally. This summary is available here.” Use
-`render(report)` in chat. Without continuity show partial coverage, never
-reconstruct missing detail from an earlier total.
 
 ## Budgets
 
@@ -131,7 +92,7 @@ over one, say so and why in one line.
 | `brief.md` | 800 words; 1,200 on a large job |
 | `plan.md` | 500 words per phase, not counting "Files" and "Relies on" |
 | A phase | one sitting, one pull request, product still works |
-| Reviewers | 3 at most, run once, in parallel |
+| Plan reviewers | 3 at most, run once, in parallel |
 | Findings per reviewer | 7, each with 40 words of evidence and a 30-word fix at most |
 | Re-check | one per reviewer at most, in the two cases the check stage names |
 | Fresh-eyes trial | 1 fresh tester, run once, at most 7 findings (blockers and majors only), no re-run |
@@ -151,6 +112,7 @@ instruction files, then the defaults. Each setting is one line, `Key: value`.
 | `Pare reviewers` | Reviewer names, comma separated. Any subagent the harness knows can be listed. | by size, see the check stage |
 | `Pare reviewer reading` | Files every reviewer must read (safety rules, copy rules) | none |
 | `Pare reviewer model` | Model for plan reviewers | the strongest the harness offers, else the session's |
+| `Pare code review` | `auto` or `off` for Pare's optional phase review. Project rules still apply. | `auto` |
 | `Pare trial model` | Model for the fresh tester only | `Pare reviewer model` if set, else the strongest available or the session's model (see Trial) |
 | `Pare build model` | One model for every build phase, overriding the plan's suggestions | the plan suggests one per phase |
 | `Pare models` | Which of your models is which tier, as the harness names them: `strongest <name>; middle <name>; cheapest <name>` | read from the harness when its models have a plain order, otherwise tiers only |

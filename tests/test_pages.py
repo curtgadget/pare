@@ -221,7 +221,8 @@ class PageTests(unittest.TestCase):
             self.assertFalse(list(config.rglob("private-path.txt")))
             bundle = config / "skills/pare-start/pare"
             for relative in ("scripts/usage.py", "scripts/run_state.py", "shared/codex.md",
-                             "shared/rules.md", "shared/trial-contract.md", "shared/reviewer-contract.md"):
+                             "shared/rules.md", "shared/trial-contract.md", "shared/reviewer-contract.md",
+                             "shared/coordinator.md", "shared/code-review.md"):
                 for runtime in (extracted, bundle):
                     self.assertEqual((runtime / relative).read_bytes(), (root / relative).read_bytes())
 

@@ -59,8 +59,10 @@ knows.
    record gives. A dropped phase is finished business: leave it out of the
    merge order and the next move, and do not count it as left to do.
    "Waiting on" names who or what: you to merge, phase 2 to merge first, the
-   checks, your reaction to the first screen. For a closing PR, list sibling
-   merges still required by Shipping. For a deployment hold, name
+   checks, your reaction to the first screen. Show any review hold,
+   open regression or gap in coverage for the live PR head separately
+   from CI. For a closing PR, list sibling merges still required by
+   Shipping. For a deployment hold, name
    the missing evidence and whether it also holds merge. Check the current
    target, role and artifact against the cited result before saying it cleared.
 

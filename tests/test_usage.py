@@ -242,6 +242,21 @@ def scoped(slot=1, **changes):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_phase_review_overlaps_ci_and_keeps_child_usage_separate(self):
+        stages = [stage(end=30), stage(2, "code review", start=10, end=25),
+                  stage(3, "fixes", start=25, end=30)]
+        report = usage.summarize([(1, 30), (10, 25)], stages, checks=[(7, 21)],
+                                 host=[scoped(), scoped(2, input_plus_output=6), scoped(3)],
+                                 outcomes={"regression": "fixed"})
+        self.assertEqual((report["elapsed"], report["checks"], report["fixed"]), (29, 14, 1))
+        text = usage.render(report)
+        self.assertIn("Phase 1 · code review · input excluding cache reads + output 6", text)
+        self.assertIn("Measured total · input excluding cache reads + output 32 · cache reads 9", text)
+
+        partial = usage.summarize([(1, 30)], stages, host=[scoped(), scoped(3)])
+        self.assertIn("Phase 1 · code review · Unknown · missing", usage.render(partial))
+        self.assertIn("Partial total", usage.render(partial))
+
     def test_parallel_time_and_distinct_outcomes(self):
         report = usage.summarize(
             [(1, 12), (3, 10), (10, 15), (17, 20)],
