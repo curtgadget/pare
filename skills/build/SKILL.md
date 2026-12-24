@@ -16,9 +16,10 @@ Codex, read `<Pare root>/shared/codex.md` first.
    in a new session or after clearing the context. Carry on here only if the
    person prefers that.
 
-2. Read `<Pare root>/shared/rules.md`, `brief.md`, the "Phases at a
-   glance" table and this phase's section of `plan.md`. For a tuning phase,
-   also read `## Trial brief` (if present). Read the run's tuning list for any
+2. Read `<Pare root>/shared/rules.md`, `brief.md`, the approved plan
+   header, "Phases at a glance" and this phase in `plan.md`. Treat
+   `Pare code review` in the header as the run message's setting.
+   For tuning also read `## Trial brief` if present. Read the tuning list for any
    closing route. The project's own rules for branches, tests and deploys apply.
 
 3. Before writing anything, find out where the phase before this one
@@ -77,7 +78,8 @@ Codex, read `<Pare root>/shared/codex.md` first.
    without asking. The go-ahead on the plan was the yes for all three, and
    the project's own rules for them still apply. Only the merge waits for
    the person. Put this line in the pull request's description, so the run
-   can be found later: `Pare: <run name>, phase N`.
+   can be found later: `Pare: <run name>, phase N`. Mark phase review
+   pending until step 8 reports its outcome.
 
 5. When the plan turns out to be wrong, for example a "Relies on" fact is
    false:
@@ -155,9 +157,9 @@ Codex, read `<Pare root>/shared/codex.md` first.
    Offer separate work for new scope. On older plans without a finish
    choice, follow their existing tuning instructions.
 
-8. **Review the phase diff.** After the builder's checks pass, include
-   any closing changes from “Closing a run” in the push. Review while
-   remote CI runs. Check the PR's actual base and head on the host.
+8. **Review the phase diff.** After the builder's checks pass, push the
+   implementation. Review while remote CI runs. Check the PR's actual
+   base branch, merge base and head on the host.
 
    - Reuse a completed independent project review of that diff. Wait for
      one in progress without starting another. A skipped, stale or missing
@@ -176,22 +178,27 @@ Codex, read `<Pare root>/shared/codex.md` first.
      (including `Pare reviewer reading`). Leave effort to the user.
      If unavailable, say so. Never substitute self-review or the tester.
 
-   Verify each finding. Fix confirmed in-scope regressions, following
-   step 5 for decisions and step 7 for unrelated items and retesting.
-   Push fixes and have the reviewer check just the follow-up diff once.
-   Report any further unreviewed edits as incomplete. Revalidate project
-   requirements on the new head.
-   Hold the merge offer for any open regression introduced here.
+   Verify each finding. Fix confirmed in-scope regressions. Follow step 5
+   for decisions and step 7 for unrelated items and retesting. Hold the
+   merge offer for any open regression introduced here.
 
-   In the PR record base, head, review source and outcome, fixes, open
-   items and reasons for deferrals or dismissals. Distinguish completed,
+   Keep `plan.md` until review decisions are settled. Only then apply
+   “Closing a run” in the closing phase. Include finish, coverage
+   gaps, fixes, deferrals with reasons and pending release work with its
+   watcher in Outcome. Keep the Codex ledger and deployment holds.
+
+   Push fixes and closure together. For a reviewed change, have the same
+   reviewer check the follow-up diff once, including cleanup. Supply both
+   targets, merge bases and heads. On retarget, changed merge base or
+   rewritten history, review the whole current diff instead. Revalidate
+   project requirements on the final head. Mark unread edits incomplete.
+   End the closing summary after these checks.
+
+   In the PR record base branch, merge base, head, review source and
+   outcome, fixes, open items and reasons for deferrals or dismissals.
+   Distinguish completed,
    skipped (why), off, pending, incomplete and unavailable. Never call an
    unread diff clean. Include one review line in the report.
-
-   At closure update Outcome for the finish, coverage gaps, fixes,
-   deferrals with reasons and pending release work with its watcher.
-   Keep the Codex ledger. Deployment holds survive closure. Include any
-   final edits in the follow-up check before ending the private summary.
 
 9. Report in under 100 words. Open with one line that the session handing
    the run on can act on without reading further: where this phase stands

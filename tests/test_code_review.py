@@ -47,6 +47,24 @@ class PhaseReviewTests(unittest.TestCase):
         self.assertIn("Never carry approval forward", home)
         self.assertIn("review hold", instructions("skills/status/SKILL.md"))
 
+    def test_review_setting_survives_a_fresh_phase(self):
+        plan = instructions("skills/plan/SKILL.md")
+        self.assertIn("starting message sets `Pare code review`", plan)
+        self.assertIn("plan header after Shipping", plan)
+        self.assertIn("header as the run message's setting", BUILD)
+
+    def test_early_pr_and_retargeting_cannot_bypass_review(self):
+        home = instructions("shared/handing-on.md")
+        self.assertIn("missing or pending Build result", home)
+        self.assertIn("match the target branch, merge base and head", home)
+        contract = instructions("shared/code-review.md")
+        self.assertIn("reviewed head is an ancestor", contract)
+        self.assertIn("Otherwise compare the full current PR diff", contract)
+
+    def test_cleanup_waits_for_review_decisions_and_gets_checked(self):
+        self.assertIn("Keep `plan.md` until review decisions are settled", REVIEW)
+        self.assertIn("follow-up diff once, including cleanup", REVIEW)
+
     def test_accounting_is_only_for_the_coordinator(self):
         rules = instructions("shared/rules.md")
         self.assertIn("shared/coordinator.md", rules)

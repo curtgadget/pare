@@ -86,9 +86,10 @@ the phases its merge lets start.
 
 Before offering and again before merging, check the live base and head,
 Build's review result, required project approvals and CI separately.
-Hold for a draft, a pending review, missing required approval or a
-confirmed regression from this phase. If the diff changed, return it to
-Build step 8 for the changed portion. Never carry approval forward.
+Hold for a draft, a missing or pending Build result, pending project
+review, missing required approval or a confirmed regression from this phase.
+Require the PR's result to match the target branch, merge base and head.
+Return changes to Build step 8. Never carry approval forward.
 Disclose optional review gaps in the offer. A skipped review, green CI
 or Pare's own findings cannot grant approval.
 

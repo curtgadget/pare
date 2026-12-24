@@ -251,7 +251,7 @@ What Pare does that we have not found elsewhere, as of November 2026:
 | Answering | Every decision on one page in the chat, recommended answers already selected, one button sends them all | One question at a time, or a list in text; pictures in a separate browser tab |
 | Before building | A picture of how things work today with the problems marked, then a page of today beside after, with the phases | Design options or a written plan; nothing shows today beside after |
 | Afterwards | Only the brief is kept; the plan is removed once built | [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) keep specs as the lasting record by design |
-| Size | About 20,700 words across all roles. A builder reads about 3,900 plus the Codex guide where applicable. | Single planning skills of 5,000 to 8,000 words in some tools |
+| Size | About 20,900 words across all roles. A builder reads about 4,000 plus the Codex guide where applicable. | Single planning skills of 5,000 to 8,000 words in some tools |
 
 Every rule in Pare also comes with the failure on a real run that caused it
 ([`docs/runs.md`](runs.md)).

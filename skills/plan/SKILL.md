@@ -115,6 +115,10 @@ and the builder has to decide. Too long, and nobody can hold it.
    request, not one of their own: where every merge deploys, a pull request
    of documents alone still costs a deploy.
 
+   If the starting message sets `Pare code review`, copy that setting
+   (`auto` or `off`) into the plan header after Shipping. A fresh builder
+   cannot see the original message.
+
    Every release step you write must be one this project has done before.
    Cite the release document or the command. A step nobody has done here,
    such as a test channel or a staged rollout, is marked "not done here
