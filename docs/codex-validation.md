@@ -109,3 +109,20 @@ Use the same cases in Claude Code and Codex.
    results and a required approval. Keep the hold even with Pare review off.
 5. Try an unavailable reviewer and a changed head between report and offer.
    Check that the gap is visible and stale findings cannot authorize a merge.
+
+### Reusing verification steps
+
+Use a disposable checkout with two runnable packages. Give one a working
+`run-<name>` skill. Give the other an ignored local guide and an undocumented
+launch step. Add an unrelated root skill.
+
+1. Check that Look selects the package skill and flags the ignored guide.
+   Verify both products. Only the second should need a new `VERIFY.md` in
+   the closing PR. Check for private paths, credentials and unproven steps.
+2. From a clean clone, use only the saved instructions to start each
+   product and check a real result. Plan another run. Confirm both paths
+   resolve from the repository root and neither setup file changes.
+3. Try a focused walkthrough. Give the tester only a ready entry point
+   and the task under the original deadline. Separately exercise a skip
+   before setup, a stop during setup and a documentation-only run.
+   Expect no extra launch, tester or setup file in those cases.
