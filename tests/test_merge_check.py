@@ -53,13 +53,25 @@ class MergeCheckTests(unittest.TestCase):
         host = DirectMergeHost()
         original = offer()
         self.assertEqual(original["mode"], "wait")
-        self.assertEqual(recheck(original), {"wait": True})
+        self.assertEqual(recheck(original), original)
         self.assertFalse(host.merged)
         receipt = host.merge(**recheck(original, checks=PASSED))
         self.assertEqual(host.merged, [42])
         self.assertEqual(host.heads, {43: HEAD})
         self.assertEqual(decide(dict(step="confirm", offer=original, active=True, live=receipt)),
                          {"handoff": [3]})  # 4 still blocked, 5 never named
+
+    def test_check_first_seen_during_wait_must_also_finish(self):
+        original = offer(checks={"build": "running"})
+        waiting = recheck(original, checks={"build": "passed", "test": "running"})
+        self.assertEqual(waiting, dict(original, checks=["build", "test"]))
+        self.assertEqual(original["checks"], ["build"])
+        with self.assertRaisesRegex(ValueError, "missing check"):
+            recheck(waiting, checks={"build": "passed"})
+        finished = {"build": "passed", "test": "passed"}
+        with self.assertRaises(ValueError):
+            recheck(waiting, head=NEW, checks=finished)
+        self.assertEqual(recheck(waiting, checks=finished)["expected_head"], HEAD)
 
     def test_push_after_final_read_is_rejected_by_host(self):
         host = DirectMergeHost()

@@ -142,17 +142,21 @@ error, unknown or hold, stop, cancel approval and explain why.
    new hold, uncertainty or interruption. Losing the session ends consent.
    Never extend an immediate yes to wait.
 
-   Immediately before merging, repeat every live check above. Send
-   `{"step":"recheck","offer":<original output>,"active":true,"live":<fresh facts>}`.
+   Repeat the live checks on acceptance, when new checks appear and
+   immediately before merging. Send
+   `{"step":"recheck","offer":<latest output>,"active":true,"live":<fresh facts>}`.
    Set `active` only while that yes and uninterrupted ownership still hold.
-   On `wait`, keep watching. Only a result with `expected_head` allows
-   one direct call using that repo, PR, method and expected commit
-   (GitHub REST `sha`). Never substitute a newer head or retry.
+   Start with the offer output. On `wait`, use that result as `offer` next
+   time. Only the list of checks can grow. Losing that list cancels approval.
+   Only a result with `expected_head` allows one direct call using that
+   repo, PR, method and expected commit (GitHub REST `sha`). Never substitute
+   a newer head or retry.
 
 3. **Confirm.** A rejected, queued, pending or uncertain result starts
-   nothing. After success, verify the merge on the host. With the same
-   offer and active session, use `step: confirm` and live `repo`, `pr`, `target`, `head`,
-   `state`, `merge_commit` and `ready` (phase numbers still unstarted and
+   nothing. After success, verify the merge on the host. Keep `offer` from
+   the final recheck input and verify `active` again. Send `step: confirm`
+   with live `repo`, `pr`, `target`, `head`, `state`, `merge_commit` and
+   `ready` (phase numbers still unstarted and
    unblocked after checking dependencies, Alongside, Shipping and holds).
    Start only the returned `handoff` phases once, without asking again.
    Use the normal visible session or terminal prompt above. Report the

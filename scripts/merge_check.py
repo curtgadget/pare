@@ -85,7 +85,8 @@ def decide(request):
     require(set(offer["checks"]) <= set(current["checks"]), "missing check")
     if current["mode"] == "wait":
         require(offer["mode"] == "wait", "immediate offer cannot wait")
-        return {"wait": True}
+        # Retain every check seen, including jobs that start after approval.
+        return current
     return {"repo": scope["repo"], "pr": scope["pr"], "method": scope["method"],
             "expected_head": scope["head"]}
 
