@@ -33,9 +33,9 @@ of these that applies:
 2. A pull request is open, and its merge would let phases start. Check
    "Merging from here" before any merge offer, including a first look.
    While held, name what clears the hold and offer only a safe next
-   action under "Where that offer does not fit". Never auto-merge or
-   auto-release, and while a look-first phase 1 pull request is still open,
-   wait for the person's look before merging or starting later phases.
+   action under "Where that offer does not fit". Never merge without a
+   fresh explicit yes to the exact offer. Release needs separate permission.
+   Wait for first-look approval before merging or starting later phases.
 3. Nothing has changed that the person can act on. Say so in one line. Do
    not retell the report: they can read it where it was written.
 
@@ -81,9 +81,6 @@ Outcome. Avoid a separate closeout PR.
 
 ## Merging from here
 
-For an eligible PR, offer “Merge it and start phases 3 and 4”, naming
-the phases its merge lets start.
-
 Before offering and again before merging, check the live base and head,
 Build's review result, required project approvals and CI separately.
 Hold for a draft, a missing or pending Build result, pending project
@@ -93,26 +90,77 @@ Return changes to Build step 8. Never carry approval forward.
 Disclose optional review gaps in the offer. A skipped review, green CI
 or Pare's own findings cannot grant approval.
 
-Before offering a merge that deploys, and again before merging, check the
-target evidence required by "Shipping" against the current role, operation
-and artifact. If any is missing, stale or failed, say what is needed and
-use "The merge is not this session's to make" below. A merge observed on
-the host still counts as merged. Report a bypassed hold and check the
-rollout separately.
+At both points, if merging deploys, verify Shipping evidence for the
+current target, role, operation and artifact. Missing, stale or failed
+proof holds merge. If someone merges anyway, report the bypass and
+check rollout separately.
 
-When the person takes the offer:
+**Only the home** makes the offer. Use `python3 <Pare root>/scripts/merge_check.py`
+at the three decisions below. Pipe one JSON object on stdin. It compares
+observations locally. Only the home verifies facts and consent. On any
+error, unknown or hold, stop, cancel approval and explain why.
 
-- Look at the pull request first. If its checks have not all passed on its
-  latest commit, or it cannot merge cleanly, say so and stop. Nothing is
-  merged.
-- Merge it the way the project merges, then start the named phases without
-  asking again.
-- Say in one line what was merged and what started. If the project checks
-  something after every merge, such as a deploy, do that too or say who is
-  doing it.
+1. **Offer.** Supply fresh facts like these, with full commits.
 
-Taking the offer is leave for this one merge only, never for the next
-phase's.
+   ```json
+   {"step":"offer","live":{"repo":"owner/repo","pr":42,"target":"main",
+    "head":"<full head>","merge_base":"<full merge base>","method":"squash",
+    "deploys":true,"destination":"production","phases":[3],"state":"open","draft":false,
+    "mergeable":true,"head_guard":true,"review":"complete","approvals":true,
+    "holds_clear":true,"checks":{"build":"passed","test":"running"}}}
+   ```
+
+   - Require a clean merge and host enforcement of the expected head
+     using the project's direct merge method. Otherwise leave it to the
+     person. No queue, bypass, batch merge or host auto-merge.
+   - `review` requires completed independent review of this diff or
+     Build's documented optional `off` or `skipped` route. Verify all
+     project reviews and required approvals separately. `holds_clear`
+     requires project rules, Shipping, first look, sibling order,
+     deployment evidence and all other merge holds satisfied. A saved
+     `eligible` never suffices.
+   - List **all** applicable checks and statuses on this head by unique
+     identity, including ordinary CI even with no required checks.
+     Use `"none"` only for confirmed absence of configured checks.
+     Empty, partial, stale or inaccessible results are unknown.
+   - Show the repository, PR, target branch, full head, method, deployment
+     target (or say it does not deploy) and exact next phases. For `wait`,
+     only CI may remain. Offer “Merge #42 when checks pass, then start
+     phase 3. This merge deploys to production. Any push cancels approval.”
+     For `now` or `no-checks`, offer an immediate merge instead. Say
+     “No checks configured” for the latter.
+
+2. **Recheck.** Require the person's fresh explicit yes to this offer
+   in this session. One yes covers one PR, one attempt and only the
+   named starts. Never save, resume or transfer permission.
+
+   Check host events since the offer on acceptance and before acting.
+   For `wait`, keep one watcher here after any previous watcher stops.
+   Follow live changes until all checks pass. Stop on any push (including
+   fixes, branch updates and pushes back to the old head), retarget,
+   draft, conflict, failure, cancellation, lost check, changed terms,
+   new hold, uncertainty or interruption. Losing the session ends consent.
+   Never extend an immediate yes to wait.
+
+   Repeat the live checks on acceptance, when new checks appear and
+   immediately before merging. Send
+   `{"step":"recheck","offer":<latest output>,"active":true,"live":<fresh facts>}`.
+   Set `active` only while that yes and uninterrupted ownership still hold.
+   Start with the offer output. On `wait`, use that result as `offer` next
+   time. Only the list of checks can grow. Losing that list cancels approval.
+   Only a result with `expected_head` allows one direct call using that
+   repo, PR, method and expected commit (GitHub REST `sha`). Never substitute
+   a newer head or retry.
+
+3. **Confirm.** A rejected, queued, pending or uncertain result starts
+   nothing. After success, verify the merge on the host. Keep `offer` from
+   the final recheck input and verify `active` again. Send `step: confirm`
+   with live `repo`, `pr`, `target`, `head`, `state`, `merge_commit` and
+   `ready` (phase numbers still unstarted and
+   unblocked after checking dependencies, Alongside, Shipping and holds).
+   Start only the returned `handoff` phases once, without asking again.
+   Use the normal visible session or terminal prompt above. Report the
+   merge, starts, omissions and owner of any post-merge checks.
 
 ## Where that offer does not fit
 
@@ -120,9 +168,9 @@ Say why in a line, and end with one of these.
 
 **The phase waits on the person's own look or yes.** A look is answered
 once, here: the phase did not ask. Show the picture, from the files or the
-pull request its report names, and ask. Put the merge and the next phases
-behind the yes: "Yes, merge it and start phases 3 and 4". If they do not
-like a first screen, nothing merges: see the build stage's step 7.
+pull request its report names, and ask. A yes to the look alone never
+approves a merge. If they do not like a first screen, nothing merges.
+See the build stage's step 7.
 
 **The merge is not this session's to make.** The project does not let a
 session merge; or the "Shipping" line or the project says this phase merges
@@ -142,5 +190,5 @@ closed. A closed run's `plan.md` is gone, so read the recipe, which lists
 the batches in order, and find on the code host the pull requests carrying
 its line, `Pare batch: <recipe name>, <batch>`. The next batch is the first
 with none; start it with the recipe's start prompt. Each time a batch
-reports, the offer is "Merge it and start the next batch", or the one above
-that fits.
+reports, use the same merge rules with the named batch number in place
+of the next phase.

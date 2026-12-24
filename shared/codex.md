@@ -193,12 +193,12 @@ requirements, monitoring and warnings.
 - When the person presses **"Go ahead and build"** on the preview page, or
   reports a merge (**"Phase N merged"**, **"merged"**) that you confirm on
   the code host, that message authorizes starting every newly unblocked phase
-  in a fresh chat immediately via `create_thread`—do not stop for a separate
-  handoff card. Run `scripts/run_state.py handoff <run>/run.json --phase N`
+  immediately via `create_thread`. For the home's own confirmed merge,
+  start only the named, unblocked phases under `handing-on.md`.
+  Run `scripts/run_state.py handoff <run>/run.json --phase N`
   to generate the exact prompt, then call `create_thread` directly.
-- Use the handoff page (`--page`) only when `create_thread` is unavailable,
-  or when phases are ready without a fresh go-ahead or merge report from the
-  person:
+- Use the handoff page (`--page`) only without `create_thread` or a fresh
+  instruction covering the start:
 
 ```sh
 python3 <Pare root>/scripts/run_state.py handoff <run>/run.json --phase 2 --page <scratch>/handoff.json
