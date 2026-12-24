@@ -40,7 +40,7 @@ Runtime scripts use Python's standard library. Unit tests exercise stale
 writers, lock recovery, plan hashes, predecessor facts, independent review /
 merge / release state, changed-head invalidation, pending release checks,
 target evidence, merge-triggered deployments, changes to approved requirements,
-duplicate-dispatch prevention, page generation, identical Claude/ChatGPT
+guarded merge decisions, duplicate-dispatch prevention, page generation, identical Claude/ChatGPT
 fragments and archive contents:
 
 ```sh
@@ -130,3 +130,23 @@ launch step. Add an unrelated root skill.
 4. Change only the text of a help site and select a focused walkthrough.
    Check that inline setup works without a Verify entry and the closing
    PR leaves setup files alone.
+
+### Waiting for a merge
+
+`tests/test_merge_check.py` feeds simulated observations to the local
+[merge check](../scripts/merge_check.py). Exercise the home session with
+a simulated host, keeping auto-merge off and required checks empty.
+
+1. Offer one of two open PRs while ordinary CI runs. Accept once. Check
+   for one watcher, one merge using the approved head and only the named,
+   still unblocked starts. In a terminal expect prompts instead.
+2. Change the head just after the final read. The host must reject the
+   old head. On GitHub the [direct merge request](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)
+   uses `sha`. Expect no retry or handoff. Repeat with a queued result.
+3. Separately revoke approval, interrupt the session, switch to draft,
+   remove review, fail CI or add a hold. Expect a stop with the reason.
+   Check that an empty result cannot stand in for confirmed absence of CI.
+
+The caller supplies live facts and verifies consent. The helper cannot
+authenticate observations, contact a host, retain approval or perform a
+merge. These simulations do not exercise a live merge or chat dispatch.

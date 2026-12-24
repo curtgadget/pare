@@ -133,6 +133,30 @@ introduced here holds the merge offer. Pare reports any review gaps.
 Set `Pare code review: off` to skip Pare's optional pass. Project reviews,
 checks, the selected finish and your say over merges still apply.
 
+## Merging while checks run
+
+If the only thing left is running checks, the session coordinating your
+run can offer to wait for them.
+
+> Merge #42 when checks pass, then start phase 3. This merge deploys to
+> production. Any push cancels approval.
+
+The offer identifies the repository, target branch, exact commit and merge
+method. Your yes covers that offer once. You can cancel while waiting.
+Checks include ordinary CI even when the project requires none. If Pare
+confirms no checks are configured, it says so and offers to merge now.
+Missing results leave the merge on hold.
+
+The same session watches and rechecks the PR, review, approvals and
+deployment evidence before acting. A push, changed target, failed check,
+new hold or interruption ends the wait. Pare never transfers permission
+to another session. If your project requires a queue or the host cannot
+enforce the approved commit, merge it yourself and tell Pare when it lands.
+
+Only a confirmed merge starts the named phases that are still ready.
+Terminals give you their start prompts. A separate release needs its own
+approval.
+
 ## Measure a run locally
 
 Usage counting is off by default. In Codex or Claude Code, explicitly approve
@@ -275,7 +299,7 @@ What Pare does that we have not found elsewhere, as of November 2026:
 | Answering | Every decision on one page in the chat, recommended answers already selected, one button sends them all | One question at a time, or a list in text; pictures in a separate browser tab |
 | Before building | A picture of how things work today with the problems marked, then a page of today beside after, with the phases | Design options or a written plan; nothing shows today beside after |
 | Afterwards | Only the brief is kept; the plan is removed once built | [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) keep specs as the lasting record by design |
-| Size | About 20,900 words across all roles. A builder reads about 4,000 plus the Codex guide where applicable. | Single planning skills of 5,000 to 8,000 words in some tools |
+| Size | About 21,300 words across all roles. A builder reads about 4,000 plus the Codex guide where applicable. | Single planning skills of 5,000 to 8,000 words in some tools |
 
 Every rule in Pare also comes with the failure on a real run that caused it
 ([`docs/runs.md`](runs.md)).

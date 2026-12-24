@@ -58,10 +58,11 @@ able to do and how to prove it. [Release waits for that evidence](docs/guide.md#
 If merging deploys the change, the merge waits too.
 
 Each phase gets a fresh session. Where your tool can open visible sessions,
-Pare starts the ready phases when you give the go-ahead. Tell Pare when a
-pull request merges and it checks the merge before starting the next phases.
-In a terminal, paste each start prompt into a new session. Pare never
-automatically merges or publishes.
+Pare starts the ready phases when you give the go-ahead. Merge a pull
+request yourself and tell Pare, or [approve one merge while checks run](docs/guide.md#merging-while-checks-run).
+Any push cancels that approval. Pare confirms the merge before starting
+the named phases. In a terminal, paste each start prompt into a new session.
+Publishing needs separate permission.
 
 ## Installation
 

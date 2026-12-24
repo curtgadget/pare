@@ -5,6 +5,11 @@ that showed it, is in [`docs/runs.md`](docs/runs.md).
 
 ## Unreleased
 
+When only CI is running, one explicit yes can cover the wait, one
+unchanged pull request and the named next phases. A push or interrupted
+wait cancels approval. Pare leaves the merge to you if the host cannot
+enforce the approved commit.
+
 Pare reuses setup instructions per product. The closing PR preserves
 newly proven steps for the next run. The cold tester still sees only
 the running product and the task.
