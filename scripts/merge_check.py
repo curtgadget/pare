@@ -38,7 +38,7 @@ def inspect_pr(live):
     require(type(live.get("pr")) is int and live["pr"] > 0, "missing PR number")
     require(commit(live.get("head")) and commit(live.get("merge_base")), "need full commits")
     require(phases(live.get("phases")), "unknown next phases")
-    require(live.get("state") != "merged", "already merged, verify it on the host then confirm")
+    require(live.get("state") != "merged", "already merged, follow Recheck in shared/handing-on.md")
     require(live.get("state") == "open" and live.get("draft") is False, "closed or draft")
     for key in ("mergeable", "head_guard", "approvals", "holds_clear"):
         require(live.get(key) is True, f"unconfirmed: {key}")

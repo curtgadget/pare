@@ -30,6 +30,8 @@ of these that applies:
    - If phases became ready without a fresh go-ahead or merge message from the
      person (for example on a live status check), offer them and start them
      when the person says so.
+   - If the person says it merged while an accepted offer was still waiting
+     on checks, follow Recheck's “Already merged” rule instead.
 2. A pull request is open, and its merge would let phases start. Check
    "Merging from here" before any merge offer, including a first look.
    While held, name what clears the hold and offer only a safe next
@@ -166,8 +168,9 @@ exception is “already merged” during Recheck, below.
    “Already merged” means someone merged it first. Skip the merge call.
    If the host shows the offered head merged into the offered target, the
    yes still covers the named starts. Its terms still apply: wait for the
-   remaining checks on that head, then go to Confirm. If a check failed or
-   a different head was merged, start nothing, say so and ask.
+   remaining checks on that head, then go to Confirm. Unless every
+   check passed (or none are configured), or if a different head was
+   merged, start nothing, say so and ask.
 
 3. **Confirm.** A rejected, queued, pending or uncertain result starts
    nothing. After success, verify the merge on the host. Keep `offer` from
