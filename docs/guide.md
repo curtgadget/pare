@@ -153,7 +153,8 @@ new hold or interruption ends the wait. Pare never transfers permission
 to another session. If your project requires a queue or the host cannot
 enforce the approved commit, merge it yourself and tell Pare when it lands.
 If you merge it yourself during the wait, Pare confirms that the approved
-commit landed and carries on.
+commit landed, waits for the remaining checks, then starts the named phases.
+If a check fails, it starts nothing and asks you.
 
 Only a confirmed merge starts the named phases that are still ready.
 Terminals give you their start prompts. If the Claude desktop app refuses to

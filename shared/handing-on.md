@@ -37,7 +37,8 @@ of these that applies:
    fresh explicit yes to the exact offer. Release needs separate permission.
    Wait for first-look approval before merging or starting later phases.
 3. Nothing has changed that the person can act on, which includes a phase
-   still waiting on its own review or checks. Say so in one line. Do
+   still waiting on its own review, or on checks with no wait to offer.
+   Say so in one line. Do
    not retell the report: they can read it where it was written.
 
 The person often merges on the code host themselves. Look there again
@@ -102,7 +103,8 @@ check rollout separately.
 **Only the home** makes the offer. Use `python3 <Pare root>/scripts/merge_check.py`
 at the three decisions below. Pipe one JSON object on stdin. It compares
 observations locally. Only the home verifies facts and consent. On any
-error, unknown or hold, stop, cancel approval and explain why.
+error, unknown or hold, stop, cancel approval and explain why. The one
+exception is “already merged” during Recheck, below.
 
 1. **Offer.** Supply fresh facts like these, with full commits.
 
@@ -162,7 +164,10 @@ error, unknown or hold, stop, cancel approval and explain why.
    a newer head or retry.
 
    “Already merged” means someone merged it first. Skip the merge call.
-   If the host shows the offered head merged, go to Confirm.
+   If the host shows the offered head merged into the offered target, the
+   yes still covers the named starts. Its terms still apply: wait for the
+   remaining checks on that head, then go to Confirm. If a check failed or
+   a different head was merged, start nothing, say so and ask.
 
 3. **Confirm.** A rejected, queued, pending or uncertain result starts
    nothing. After success, verify the merge on the host. Keep `offer` from

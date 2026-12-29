@@ -183,7 +183,8 @@ Codex, read `<Pare root>/shared/codex.md` first.
    - For either pass, dispatch one fresh read-only subagent without
      conversation history (Codex `fork_turns: "none"` or equivalent).
      Pick a type that can run `git diff`. If none can, save the full diff
-     outside the repository and give its path.
+     outside the repository and give its path. Save a new one for every
+     follow-up.
      Tell it to follow `<Pare root>/shared/code-review.md`. Give only
      depth, checkout, base and head commits, intent and required project rules
      (including `Pare reviewer reading`). Leave effort to the user.

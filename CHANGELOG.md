@@ -22,8 +22,8 @@ summary separates code review from plan review.
 Three runs on the trial build led to these fixes. In the Claude desktop app,
 the wait stays in the turn that got your yes, because the app refuses to
 start the next phase from a background wake-up. If you merge the pull
-request yourself, Pare confirms it and carries on. Reviewers that cannot
-run Git get a saved diff.
+request yourself, Pare confirms it, lets the checks finish and then starts
+the next phase. Reviewers that cannot run Git get a saved diff.
 
 ## 0.14.0 (2026-12-17)
 
