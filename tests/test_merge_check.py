@@ -93,6 +93,16 @@ class MergeCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recheck(deploy, checks=PASSED, deploys=True, destination="production")
 
+    def test_merge_by_the_person_during_the_wait_goes_to_confirm(self):
+        original = offer()
+        with self.assertRaisesRegex(ValueError, "already merged"):
+            recheck(original, checks=PASSED, state="merged")
+        with self.assertRaisesRegex(ValueError, "closed or draft"):
+            recheck(original, checks=PASSED, state="closed")
+        text = " ".join(HOME.split())
+        self.assertIn("If the host shows the offered head merged, go to Confirm", text)
+        self.assertIn("wait inside the turn that got the yes", text)
+
     def test_missing_evidence_or_new_hold_blocks_both_decisions(self):
         for change in (dict(draft=True), dict(state="closed"), dict(state="merged"),
                        dict(mergeable=False), dict(mergeable=None), dict(head_guard=False),

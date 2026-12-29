@@ -8,7 +8,7 @@ You also [choose how the build finishes](#choose-how-to-finish). Have a fresh
 tester try a key task, fix only known issues, or stop after the required
 checks. At the end, Pare shows you where the time went.
 
-**Public beta.** See [what's new in 0.14.0](CHANGELOG.md)
+**Public beta.** See [what's new in 0.15.0](CHANGELOG.md)
 and [what's been tested in each tool](docs/harnesses.md#what-has-been-tested).
 
 <img src="docs/images/decision-page.gif" width="700" alt="A Pare decision page being answered: two picks are changed, a note is typed, and one button sends every answer back to the chat.">

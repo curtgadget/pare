@@ -36,8 +36,12 @@ of these that applies:
    action under "Where that offer does not fit". Never merge without a
    fresh explicit yes to the exact offer. Release needs separate permission.
    Wait for first-look approval before merging or starting later phases.
-3. Nothing has changed that the person can act on. Say so in one line. Do
+3. Nothing has changed that the person can act on, which includes a phase
+   still waiting on its own review or checks. Say so in one line. Do
    not retell the report: they can read it where it was written.
+
+The person often merges on the code host themselves. Look there again
+before you call a pull request open, unmerged or ready, in any message.
 
 Make every offer a button at the end of your turn where the harness has
 one, and a card only where it has none: a card cannot be seen from a
@@ -142,6 +146,11 @@ error, unknown or hold, stop, cancel approval and explain why.
    new hold, uncertainty or interruption. Losing the session ends consent.
    Never extend an immediate yes to wait.
 
+   In the Claude desktop app, wait inside the turn that got the yes, with
+   repeated foreground waits. A background wait wakes you in a new turn,
+   where the app refuses to start sessions. If a start is refused, keep
+   the merge, say the phase has not started and offer it as a button.
+
    Repeat the live checks on acceptance, when new checks appear and
    immediately before merging. Send
    `{"step":"recheck","offer":<latest output>,"active":true,"live":<fresh facts>}`.
@@ -151,6 +160,9 @@ error, unknown or hold, stop, cancel approval and explain why.
    Only a result with `expected_head` allows one direct call using that
    repo, PR, method and expected commit (GitHub REST `sha`). Never substitute
    a newer head or retry.
+
+   “Already merged” means someone merged it first. Skip the merge call.
+   If the host shows the offered head merged, go to Confirm.
 
 3. **Confirm.** A rejected, queued, pending or uncertain result starts
    nothing. After success, verify the merge on the host. Keep `offer` from
