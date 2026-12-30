@@ -19,6 +19,10 @@ the phase's risk. It reports gaps and holds the merge offer for confirmed
 regressions. `Pare code review: off` disables the optional pass. The private
 summary separates code review from plan review.
 
+After the last merge, Pare tells you how long each pull request was open,
+looked up on your code host. The README no longer promises a full account of
+where the time went, because finished runs ended without one.
+
 ## 0.14.0 (2026-12-17)
 
 Choose how a run finishes on the decision page. Preview repeats the choice
