@@ -424,6 +424,21 @@ class SummaryContractTests(unittest.TestCase):
         self.assertIn("unchanged siblings", build)
         self.assertIn("Revalidate changed heads and target evidence", self.instructions("shared/codex.md"))
 
+    def test_closing_times_come_from_the_code_host_not_memory(self):
+        home = self.instructions("shared/handing-on.md")
+        self.assertIn("follow “After the last merge” below", home.split("**The home**")[0])
+        self.assertIn("## After the last merge", home)
+        closing = home.split("## After the last merge")[1].split("## Batches")[0]
+        self.assertIn("even if token counting is off", closing)
+        self.assertIn("Look up every phase's pull request again on the code host", closing)
+        self.assertIn("Never fill a gap from memory", closing)
+        self.assertIn("“After the last merge”", self.instructions("shared/rules.md"))
+        # Promise only what the closing step can look up.
+        readme = self.instructions("README.md")
+        self.assertNotIn("where the time went", readme)
+        self.assertNotIn("how long Pare waited for you", readme)
+        self.assertIn("how long each pull request was open", readme)
+
     def test_one_owner_and_read_only_status(self):
         home = self.instructions("shared/handing-on.md")
         self.assertIn("one watcher per long check across all phases", home)

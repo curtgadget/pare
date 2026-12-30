@@ -5,7 +5,8 @@ started the others, usually the one where the plan was agreed. This file is
 for the home. A phase that another session started offers no merge and
 starts nothing; it reports, as the build stage tells it.
 
-Follow the private summary rules in `shared/rules.md`.
+Follow the private summary rules in `shared/rules.md`. When the last
+phase merges, follow “After the last merge” below.
 Keep one watcher per long check across all phases. On reassignment
 confirm the previous watcher stopped before the new one polls. Keep
 independent work moving while checks run.
@@ -182,6 +183,21 @@ host that the pull request has really merged first; if it has not, say so and
 start nothing; if it has, immediately start the newly unblocked phases where
 the harness can open a visible session (or hand over the start prompt in a
 terminal).
+
+## After the last merge
+
+Once every phase has merged or been dropped, tell the person how long the
+pull requests took, even if token counting is off. Look up every phase's
+pull request again on the code host, as the status stage does, and work
+the times out with a command:
+
+- from the first one opened to the last one merged
+- for each phase, how long its pull request was open
+
+Say that this leaves out planning and any building before a pull request
+opened, and that an open one may be waiting on review, checks or the
+person. Name any phase whose times you could not find. Never fill a gap
+from memory.
 
 ## Batches from a recipe
 
