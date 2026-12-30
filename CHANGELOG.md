@@ -3,7 +3,7 @@
 One entry for each version, newest first. Every rule's reason, with the run
 that showed it, is in [`docs/runs.md`](docs/runs.md).
 
-## Unreleased
+## 0.15.0 (2026-12-29)
 
 When only CI is running, one explicit yes can cover the wait, one
 unchanged pull request and the named next phases. A push or interrupted
@@ -18,6 +18,12 @@ Build reuses an independent project review or requests one focused on
 the phase's risk. It reports gaps and holds the merge offer for confirmed
 regressions. `Pare code review: off` disables the optional pass. The private
 summary separates code review from plan review.
+
+Three runs on the trial build led to these fixes. In the Claude desktop app,
+the wait stays in the turn that got your yes, because the app refuses to
+start the next phase from a background wake-up. If you merge the pull
+request yourself, Pare confirms it, lets the checks finish and then starts
+the next phase. Reviewers that cannot run Git get a saved diff.
 
 After the last merge, Pare tells you how long each pull request was open,
 looked up on your code host. The README no longer promises a full account of

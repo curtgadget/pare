@@ -93,6 +93,25 @@ class MergeCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recheck(deploy, checks=PASSED, deploys=True, destination="production")
 
+    def test_merge_by_the_person_during_the_wait_goes_to_confirm(self):
+        original = offer()
+        with self.assertRaisesRegex(ValueError, "already merged"):
+            recheck(original, checks=PASSED, state="merged")
+        with self.assertRaisesRegex(ValueError, "closed or draft"):
+            recheck(original, checks=PASSED, state="closed")
+        receipt = dict(repo="owner/repo", pr=42, target="main", head=HEAD,
+                       state="merged", merge_commit="d" * 40, ready=[3])
+        confirm = dict(step="confirm", offer=original, active=True, live=receipt)
+        self.assertEqual(decide(confirm), {"handoff": [3]})
+        with self.assertRaisesRegex(ValueError, "different PR, target or head"):
+            decide(dict(confirm, live=dict(receipt, head=NEW)))
+        text = " ".join(HOME.split())
+        self.assertIn("follow Recheck's “Already merged” rule instead", text)
+        self.assertIn("The one exception is “already merged” during Recheck", text)
+        self.assertIn("wait for the remaining checks on that head, then go to Confirm", text)
+        self.assertIn("Unless every check passed (or none are configured), or if a different head was merged, start nothing", text)
+        self.assertIn("wait inside the turn that got the yes", text)
+
     def test_missing_evidence_or_new_hold_blocks_both_decisions(self):
         for change in (dict(draft=True), dict(state="closed"), dict(state="merged"),
                        dict(mergeable=False), dict(mergeable=None), dict(head_guard=False),

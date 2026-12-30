@@ -61,6 +61,11 @@ class PhaseReviewTests(unittest.TestCase):
         self.assertIn("reviewed head is an ancestor", contract)
         self.assertIn("Otherwise compare the full current PR diff", contract)
 
+    def test_reviewer_without_git_gets_a_saved_diff_or_reports_a_gap(self):
+        self.assertIn("can run `git diff`", REVIEW)
+        self.assertIn("save the full diff outside the repository", REVIEW)
+        self.assertIn("Return incomplete if it is missing, unreadable or not for the supplied commits", instructions("shared/code-review.md"))
+
     def test_cleanup_waits_for_review_decisions_and_gets_checked(self):
         self.assertIn("Keep `plan.md` until review decisions are settled", REVIEW)
         self.assertIn("follow-up diff once, including cleanup", REVIEW)

@@ -31,14 +31,21 @@ of these that applies:
    - If phases became ready without a fresh go-ahead or merge message from the
      person (for example on a live status check), offer them and start them
      when the person says so.
+   - If the person says it merged while an accepted offer was still waiting
+     on checks, follow Recheck's “Already merged” rule instead.
 2. A pull request is open, and its merge would let phases start. Check
    "Merging from here" before any merge offer, including a first look.
    While held, name what clears the hold and offer only a safe next
    action under "Where that offer does not fit". Never merge without a
    fresh explicit yes to the exact offer. Release needs separate permission.
    Wait for first-look approval before merging or starting later phases.
-3. Nothing has changed that the person can act on. Say so in one line. Do
+3. Nothing has changed that the person can act on, which includes a phase
+   still waiting on its own review, or on checks with no wait to offer.
+   Say so in one line. Do
    not retell the report: they can read it where it was written.
+
+The person often merges on the code host themselves. Look there again
+before you call a pull request open, unmerged or ready, in any message.
 
 Make every offer a button at the end of your turn where the harness has
 one, and a card only where it has none: a card cannot be seen from a
@@ -99,7 +106,8 @@ check rollout separately.
 **Only the home** makes the offer. Use `python3 <Pare root>/scripts/merge_check.py`
 at the three decisions below. Pipe one JSON object on stdin. It compares
 observations locally. Only the home verifies facts and consent. On any
-error, unknown or hold, stop, cancel approval and explain why.
+error, unknown or hold, stop, cancel approval and explain why. The one
+exception is “already merged” during Recheck, below.
 
 1. **Offer.** Supply fresh facts like these, with full commits.
 
@@ -143,6 +151,11 @@ error, unknown or hold, stop, cancel approval and explain why.
    new hold, uncertainty or interruption. Losing the session ends consent.
    Never extend an immediate yes to wait.
 
+   In the Claude desktop app, wait inside the turn that got the yes, with
+   repeated foreground waits. A background wait wakes you in a new turn,
+   where the app refuses to start sessions. If a start is refused, keep
+   the merge, say the phase has not started and offer it as a button.
+
    Repeat the live checks on acceptance, when new checks appear and
    immediately before merging. Send
    `{"step":"recheck","offer":<latest output>,"active":true,"live":<fresh facts>}`.
@@ -152,6 +165,13 @@ error, unknown or hold, stop, cancel approval and explain why.
    Only a result with `expected_head` allows one direct call using that
    repo, PR, method and expected commit (GitHub REST `sha`). Never substitute
    a newer head or retry.
+
+   “Already merged” means someone merged it first. Skip the merge call.
+   If the host shows the offered head merged into the offered target, the
+   yes still covers the named starts. Its terms still apply: wait for the
+   remaining checks on that head, then go to Confirm. Unless every
+   check passed (or none are configured), or if a different head was
+   merged, start nothing, say so and ask.
 
 3. **Confirm.** A rejected, queued, pending or uncertain result starts
    nothing. After success, verify the merge on the host. Keep `offer` from

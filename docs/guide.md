@@ -152,10 +152,14 @@ deployment evidence before acting. A push, changed target, failed check,
 new hold or interruption ends the wait. Pare never transfers permission
 to another session. If your project requires a queue or the host cannot
 enforce the approved commit, merge it yourself and tell Pare when it lands.
+If you merge it yourself during the wait, Pare confirms that the approved
+commit landed, waits for the remaining checks, then starts the named phases.
+Unless they all pass, it starts nothing and asks you.
 
 Only a confirmed merge starts the named phases that are still ready.
-Terminals give you their start prompts. A separate release needs its own
-approval.
+Terminals give you their start prompts. If the Claude desktop app refuses to
+start one, Pare says so and gives you a button. A separate release needs its
+own approval.
 
 ## Measure a run locally
 
@@ -438,9 +442,8 @@ is for one or two people who need to get to a good plan quickly.
 
 ## Status
 
-Pare 0.14.0 includes the deployment checks developed for 0.13.0.
 See the [release notes](../CHANGELOG.md) and
-[compatibility record](harnesses.md#0140-candidate-compatibility).
+[compatibility record](harnesses.md#0150-trial-build).
 
 What is proven where is one table, with one word for each tool:
 [What has been tested](harnesses.md#what-has-been-tested). **Proven** means
@@ -448,8 +451,8 @@ several whole runs with a person, from start to the last merged phase, on
 real work; **ran once**, one such run; **loads**, the tool lists Pare's
 skills and built a page, and nobody has finished a run in it.
 
-- **Proven in the Claude desktop app:** about twenty-five runs on real
-  work, more than 100 phases, on three models. Medium jobs with two
+- **Proven in the Claude desktop app:** about twenty-eight runs on real
+  work, more than 120 phases, on four models. Medium jobs with two
   reviewers and large ones with three. A trial phase before the build. The
   wording section, the shipping line and the release route as a decision.
   The look as the first decision, in pictures, and the stop after the first

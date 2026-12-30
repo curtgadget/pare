@@ -30,18 +30,31 @@ Pare's skills and built a page; nobody has finished a run in it.
 
 | Tool | Status | Note |
 | --- | --- | --- |
-| Claude desktop app | proven | About twenty-five runs on real work, more than 100 phases, on three models. Both pages shown inside the chat and answered there; reviewers run as named subagents. The runs are in [`docs/runs.md`](runs.md). |
+| Claude desktop app | proven | About twenty-eight runs on real work, more than 120 phases, on four models. Both pages shown inside the chat and answered there; reviewers run as named subagents. The runs are in [`docs/runs.md`](runs.md). |
 | Claude Code in a terminal | loads | On 2026-11-29 a dry run in Claude Code 2.1.314 (`claude -p`, a throwaway to-do project, a medium job), with nobody able to answer a permission prompt, went from `/pare:start` through the decision page, a two-phase plan, two fresh reviewers and the preview page to an accepted go-ahead in three turns, with each page's own answer text pasted back. Nothing was built. Making a temporary folder outside the project needs an approval there; with nobody to give one, the pages were built into a folder inside the project that git ignores, and the run said so. |
 | ChatGPT desktop | proven | Two whole runs on real work: a four-phase phone feature (17–18 November 2026) and a seven-phase web and video feature (11–12 December 2026, 0.12.0) through the maintained `build_page.py` widgets, `run.json` (52 revisions), fresh reviewers, and a Phase 7 trial/closeout. See [Codex validation](codex-validation.md). |
 | Antigravity | proven | Two whole runs on real work on Gemini models: a two-phase phone feature (21 November 2026) and a four-phase look-first layout redesign (11 December 2026, 0.12.0) with `today.json`, `decisions.json`, `preview.json`, parallel Phases 2 & 3, and a Phase 4 cold trial that caught and fixed three real majors. |
 | Codex CLI | loads | Version 0.166, bundled with ChatGPT desktop: skills listed as `pare:<stage>`, and the decide stage ran once unattended up to the built page, choosing the inside-the-chat surface. Send was not pressed and no reviewer was run. |
 | OpenCode | loads | Version 1.19 (loading also checked on 1.2): skills listed as `pare-<stage>` and the three reviewers as read-only subagents. Ran a full Pare planning-and-build run on Pare itself (`blind-review`, 2 phases) and a standalone live `pare-trial` on a phone app (6/6 real bugs reproduced). |
 
-Last checked 2026-12-12. The Codex CLI line was one unattended
+The Claude desktop app row was updated 2026-12-29. The others were last
+checked 2026-12-12. The Codex CLI line was one unattended
 run of the decide stage, on OpenAI models, in a throwaway project.
 
 Update this table when a run is done. A tool counts as supported only after
 a whole run.
+
+## 0.15.0 trial build
+
+Three runs built 20 phases with `0.15.0-rc.1` in the Claude desktop app
+between December 24 and 27, 2026, through to their last merge. Codex ran
+planning and build phases with it, but has not yet used the merge offer.
+The fixes made after those runs have tests but no real run yet. OpenCode,
+Antigravity and terminals have not run this version.
+
+Pending: the macOS usage-count checks described below have not been repeated
+for 0.15.0. The counting code is unchanged since 0.14.0; the lists of stage
+and model names gained one entry each.
 
 ## 0.14.0 candidate compatibility
 

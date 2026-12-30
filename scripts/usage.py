@@ -335,7 +335,7 @@ KINDS = ("start", "look", "decide", "plan", "check", "preview", "build",
          "trial", "code review", "fixes", "required checks")
 EFFORTS = ("unknown", "none", "minimal", "low", "medium", "high", "xhigh", "max")
 # No arbitrary host strings in storage. Show other known models in chat.
-MODELS = ("unknown", "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6", "opus", "sonnet", "haiku")
+MODELS = ("unknown", "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6", "fable", "opus", "sonnet", "haiku")
 GAPS = ("missing", "overlap", "declined", "incomplete", "unavailable")
 
 
