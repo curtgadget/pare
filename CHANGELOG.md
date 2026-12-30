@@ -25,6 +25,10 @@ start the next phase from a background wake-up. If you merge the pull
 request yourself, Pare confirms it, lets the checks finish and then starts
 the next phase. Reviewers that cannot run Git get a saved diff.
 
+After the last merge, Pare tells you how long each pull request was open,
+looked up on your code host. The README no longer promises a full account of
+where the time went, because finished runs ended without one.
+
 ## 0.14.0 (2026-12-17)
 
 Choose how a run finishes on the decision page. Preview repeats the choice

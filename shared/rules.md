@@ -158,6 +158,8 @@ ends the clock, replaces the provisional summary and shows `render(report)`
 in chat, including any gaps. Keep the summary out of Outcome, the ledger,
 pull requests and packages. Close even when counting was declined or storage
 failed. Measurements never satisfy a test, approval or release requirement.
+With no recorded observations, skip that summary. The home still gives the
+pull request times in “After the last merge” in `handing-on.md`.
 
 A finished plan left in the repository gets read as current, by someone or
 by a model. The brief only gets more useful. So when the last phase has been

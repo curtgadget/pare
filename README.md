@@ -6,7 +6,7 @@ plan against your code before you decide whether to build it.
 
 You also [choose how the build finishes](#choose-how-to-finish). Have a fresh
 tester try a key task, fix only known issues, or stop after the required
-checks. At the end, Pare shows you where the time went.
+checks. At the end, Pare shows how long each pull request was open.
 
 **Public beta.** See [what's new in 0.15.0](CHANGELOG.md)
 and [what's been tested in each tool](docs/harnesses.md#what-has-been-tested).
@@ -169,9 +169,10 @@ visual approvals and [deployment checks](docs/guide.md#deployment-checks).
 
 ## Time and token usage
 
-At the end of a run, Pare shows a private summary in chat. You see the
-total elapsed time, how long Pare waited for you or for checks, the
-decisions you made and the issues Pare verified.
+After the last merge, Pare tells you in chat how long each pull request was
+open, and the time from the first one opened to the last one merged. It looks
+these times up on your code host. They leave out planning and any building
+before a pull request opened.
 
 **Local token counting is off by default.** In Codex and Claude Code, you
 can approve specific sessions and ranges for one run. Approving the build

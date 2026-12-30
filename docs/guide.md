@@ -177,9 +177,12 @@ be partial. For Claude Code, the reader decodes only approved line ranges.
 An explicitly unfinished message stays partial until its final update appears
 within those ranges.
 
-The run summary reports elapsed time, waits, submitted decisions and verified
-outcomes separately. Available token figures show input excluding cache reads
-plus output, with cache reads reported separately. The opt-in reader works
+After the last merge, Pare looks up how long each pull request was open. The
+fuller run summary adds elapsed time, waits, submitted decisions and verified
+outcomes, but only if the coordinating session recorded them. It keeps them in
+its conversation, so a long run usually ends without them. Available token
+figures show input excluding cache reads plus output, with cache reads
+reported separately. The opt-in reader works
 locally with the approved ranges. If local storage is available, the coordinator
 keeps only aggregates and coverage in an owner-only file under `~/.pare/usage/`,
 outside the project.
